@@ -1,0 +1,58 @@
+# Fencing Mind
+
+Prywatna aplikacja PWA do treningu koncentracji i reakcji w szermierce. Zestawy, ustawienia i historia są przechowywane lokalnie w IndexedDB.
+
+## Reakcje ruchowe
+
+- Sesja ma od 1 do 10 rund. Czas rundy wynosi od 00:30 do 05:00, a przerwa od 00:00 do 03:00. Czas ustawia się w osobnych polach minut i sekund. Zestawy przechowują go w sekundach.
+- Aktywny trening wypełnia ekran bieżącym kolorem. Czerwień używana w treningu i jego konfiguracji ma wartość `#E85B65`. Nagłówek pokazuje numer rundy i licznik `MM:SS`. Przerwa ma duży licznik centralny.
+- Sygnały dźwiękowe oznaczają początek rundy, koniec rundy, ostatnie pięć sekund przerwy i koniec sesji. Krótsza przerwa wykorzystuje tylko odpowiednie sekundy. Spóźnione ostrzeżenia są pomijane. Pauza wstrzymuje odliczanie i przerywa zaplanowane dźwięki.
+- Konfiguracja zawiera przełącznik dźwięku, suwak 0–100% i próbkę sygnału startowego. Domyślna głośność to 70%. Zestawy bez zapisanego poziomu dostają wartość domyślną przy odczycie.
+- Ukończenie sesji zapisuje w historii faktyczny przebieg treningu. Wyjście z rozpoczętej sesji przyciskiem „Zakończ” wymaga potwierdzenia.
+
+## GO / NO-GO
+
+Domyślnie sesja ma 30 prób, poziom normalny i opcjonalny żółty wyłączony. Dostępne są 20, 30, 50 oraz własna liczba od 10 do 100. Zielony wymaga dotknięcia, czerwony i żółty wymagają powstrzymania reakcji. Pula docelowa to 70% GO i 30% NO-GO, po zaokrągleniu liczby prób NO-GO. Przy włączonym żółtym różnica liczby czerwonych i żółtych prób wynosi najwyżej jeden. Losowanie ogranicza serie do czterech prób GO i trzech NO-GO.
+
+| Poziom | Okno odpowiedzi | Losowe oczekiwanie na bodziec |
+| --- | ---: | ---: |
+| Łatwy | 1100 ms | 1000–1800 ms |
+| Normalny | 900 ms | 650–1550 ms |
+| Trudny | 650 ms | 450–1800 ms |
+
+Między próbami dochodzi neutralna przerwa 280–450 ms. Parametry są wartościami projektowymi aplikacji. Dźwięk jest opcjonalny i towarzyszy ukończeniu sesji. Głośność domyślna wynosi 70%.
+
+## Stop-Signal
+
+Tryb ekranowy domyślnie używa 30 prób i 25% prób STOP. Liczbę prób można ustawić w zakresie 10–100, a udział STOP w zakresie 20–40%. Zielony oznacza GO. W próbie STOP czerwony pojawia się po zielonym. Pierwsze dotknięcie w próbie STOP pozostaje w historii także wtedy, gdy nastąpiło przed zmianą koloru.
+
+Opóźnienie jest regulowane od 100 do 600 ms co 25 ms. Domyślne opóźnienie wynosi 250 ms. Skończone liczby są zaokrąglane do najbliższego kroku i ograniczane do zakresu, a brak wartości lub wartość nienumeryczna daje 250 ms. Reguła obowiązuje przy odczycie ustawień i przy tworzeniu silnika sesji.
+
+W trybie adaptacyjnym udane powstrzymanie wydłuża kolejne opóźnienie STOP o 25 ms, a dotknięcie w próbie STOP skraca je o 25 ms, w granicach 100–600 ms. Okno próby wynosi 1000 ms, z co najmniej 300 ms widoczności STOP w razie spóźnionego renderowania. Neutralna przerwa wynosi 280–450 ms, a oczekiwanie na sygnał 650–1500 ms.
+
+Tryb ruchowy używa stałego opóźnienia. Zielony nakazuje rozpocząć ruch, a czerwony go przerwać. Podsumowanie zapisuje liczbę wyświetlonych sygnałów według typu próby.
+
+## Pomiar i historia prób
+
+- Aplikacja używa zegara monotonicznego. Znacznik prezentacji bierze z momentu zatwierdzenia sygnału w klatce przeglądarki, a czas odpowiedzi ze zdarzenia dotknięcia. Wyświetlacz i przetwarzanie wejścia ograniczają dokładność pomiaru. [Cykl renderowania przeglądarki](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)
+- Statystyki czasu GO obejmują odpowiedzi w próbach bez zaplanowanego STOP. Poprawność to udział poprawnych reakcji GO i prawidłowych powstrzymań w ukończonych próbach. Średnia, mediana i minimum są wyliczane z historii prób.
+- Ukończona sesja zachowuje faktyczną kolejność prób, znaczniki prezentacji GO i STOP oraz znacznik pierwszej odpowiedzi, jeśli wystąpiła.
+- W ekranowym Stop-Signal przydział dotknięcia zależy od znacznika zdarzenia. Ostatnia chwila okna jest włączona. Przeglądarka może dostarczyć dotknięcie po przełączeniu ekranu na neutralny lub pokazaniu następnego bodźca. Podczas sesji silnik może wtedy uzupełnić wcześniejszą próbę i uwzględnić korektę przy ustalaniu opóźnienia kolejnych, jeszcze nierozpoczętych prób STOP. Pierwszeństwo ma najwcześniejszy dopuszczalny znacznik, także przy innej kolejności dostawy.
+- Po ostatniej próbie ekranowy Stop-Signal pozostaje neutralny przez 300 ms, by zebrać zdarzenia już wykonane w jej oknie. Po utrwaleniu sesji wynik jest zamknięty. Zdarzenia niedostarczone do tego czasu lub pozbawione znacznika porównywalnego z zegarem sesji pozostają poza pomiarem.
+- Pauza po przejściu w tło lub przy potwierdzaniu wyjścia odkłada pokazaną próbę Stop-Signal jako przerwaną. Taka próba jest wyłączona z wyniku i adaptacji. Przed wznowieniem silnik losuje kolejność pozostałych prób z tej samej puli GO/STOP. Gdy w puli pozostał tylko jeden możliwy typ, następna próba wynika z kwoty.
+- Podczas Stop-Signal przycisk Zakończ, standardowe Wstecz w historii bieżącej aplikacji i przejście do innego jej ekranu proszą o potwierdzenie. Anulowanie pozostawia sesję na pauzie z przyciskiem Wznów. Potwierdzone przerwanie odrzuca sesję w toku. Opuszczanie dokumentu korzysta z mechanizmu przeglądarki, którego dostępność zależy od przeglądarki i gestu systemowego. [Ograniczenia `beforeunload`](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event)
+
+## Tablice Schultego
+
+- Tablice 4×4, 5×5 i 6×6 zawierają odpowiednio wszystkie liczby od 1 do 16, 25 i 36. Każda liczba pojawia się raz, a kolejność w siatce jest losowana osobno dla każdej tablicy. W ćwiczeniu wybiera się liczby rosnąco.
+- Pierwsze wyświetlenie tablicy rozpoczyna pomiar na zegarze monotonicznym. Ostatnie poprawne dotknięcie od razu kończy próbę. Wynik jest prezentowany do 0,01 s. Stoper widoczny i ukryty korzystają z tego samego zegara. Gdy aplikacja przechodzi w tło, zasłania tablicę i pauzuje pomiar do świadomego wznowienia.
+- Błędne dotknięcie zwiększa licznik błędów i na krótko zmienia wygląd dotkniętej komórki. Oczekiwana liczba pozostaje ta sama. Wynik czasowy nie zawiera kar.
+- W sesji trzech tablic każda tablica jest zapisywana i oceniana w rankingu od razu. Po trzeciej aplikacja pokazuje trzy czasy i ich średnią.
+
+## Rankingi i nagrody
+
+- Każdy rozmiar tablicy ma osobny TOP 10. Czas jest porównywany do 0,01 s. Przy równym czasie rozstrzyga mniejsza liczba błędów. Tryb stopera i długość sesji nie zmieniają rankingu.
+- GO / NO-GO ma osobne zestawienia według trudności, liczby prób i ustawienia żółtego NO-GO. Kwalifikuje się ukończona sesja z poprawnością co najmniej 90% i co najmniej pięcioma poprawnymi odpowiedziami GO. Sortowanie uwzględnia średni czas reakcji GO do 0,01 ms, a przy remisie wyższą poprawność. Starsze sesje bez pełnej konfiguracji pozostają w historii.
+- Przy pełnym remisie w obu modułach pierwszeństwo zachowuje wcześniej zapisany wynik. Pierwsze trzy pozycje w momencie zapisu dają odpowiednio złoty, srebrny lub brązowy medal. Medale są przyznawane także przy ponownym wejściu do TOP 3. Napis **Nowy rekord!** oznacza poprawę istniejącej pierwszej pozycji.
+- Każde miejsce na podium ma krótki dźwięk. Przełącznik **Dźwięki nagród** działa niezależnie od dźwięków treningu. Dźwięk korzysta z interakcji rozpoczęcia lub wznowienia sesji i jest odtwarzany, gdy przeglądarka udostępnia aktywny kontekst audio. Medale respektują ograniczenie animacji.
+- Ranking jest przechowywany niezależnie od historii. Zapis wyniku i aktualizacja rankingu w IndexedDB są jedną transakcją. Etap 04B obejmie zasady utrzymania historii oraz eksport i import.

@@ -1,0 +1,77 @@
+.schulte-session:has(.schulte-game) { overflow: hidden; }
+.schulte-game {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: .55rem;
+  height: 100%;
+  padding: max(.65rem, env(safe-area-inset-top)) max(.55rem, env(safe-area-inset-right))
+    max(.6rem, env(safe-area-inset-bottom)) max(.55rem, env(safe-area-inset-left));
+  user-select: none;
+  -webkit-user-select: none;
+}
+.schulte-header, .schulte-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  flex-wrap: wrap;
+  width: min(100%, 34rem);
+  margin-inline: auto;
+}
+.schulte-header h1 { font-size: .86rem; font-weight: 850; }
+.schulte-target {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .33rem;
+  padding: .18rem .48rem;
+  border-radius: .45rem;
+  background: #1b2b47;
+  color: #b6dafe;
+  font-size: .78rem;
+  font-weight: 720;
+}
+.schulte-target strong { color: #e0efff; font-size: 1.16rem; }
+.schulte-timer { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.schulte-grid-slot {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+}
+.schulte-grid {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: .24rem;
+  inline-size: min(100%, calc(100dvh - 8rem), 34rem);
+  inline-size: min(100cqw, 100cqh, 34rem);
+  aspect-ratio: 1;
+}
+.schulte-cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #354764;
+  border-radius: .52rem;
+  background: #19253d;
+  color: #f3f7ff;
+  font: 700 clamp(1.37rem, 6cqw, 2.45rem)/1 var(--font-display);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.schulte-cell:focus-visible { outline-offset: -3px; }
+.schulte-cell[data-found] { border-color: #293d5d; background: #121b2d; color: #94a8c7; }
+.schulte-cell[data-error] { border-color: #e2938c; background: #3a2b3b; }
+.schulte-paused { display: grid; justify-items: center; gap: 1rem; text-align: center; }
+.schulte-paused h2 { font: 700 clamp(2rem, 7vw, 3.2rem)/1 var(--font-display); text-transform: uppercase; }
+.schulte-footer > span, .schulte-summary > p { color: var(--color-muted); font-weight: 730; }
+.schulte-result-time { font: 700 clamp(3rem, 14vw, 5.4rem)/1 var(--font-display); font-variant-numeric: tabular-nums; color: #acd0ff; }
+.schulte-results { text-align: left; }
+
+@media (orientation: landscape) and (max-height: 470px) {
+  .schulte-game { grid-template-columns: minmax(6.7rem, 1fr) minmax(0, 3fr) minmax(5.3rem, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .schulte-header, .schulte-footer { flex-direction: column; justify-content: center; }
+  .schulte-header h1 { text-align: center; }
+  .schulte-cell { font-size: clamp(1.25rem, 5.5cqh, 2rem); }
+}

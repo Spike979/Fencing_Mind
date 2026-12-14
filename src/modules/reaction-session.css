@@ -1,0 +1,47 @@
+.reaction-layout { height: 100%; }
+.trial-count { display: grid; gap: .75rem; }
+.reaction-legend li { grid-template-columns: auto minmax(0, 1fr) minmax(0, auto); }
+.reaction-legend li > span:last-child { text-align: right; overflow-wrap: anywhere; }
+.reaction-layout .session-header h1 { font: inherit; }
+.reaction-layout .session-header span { flex-shrink: 0; }
+.reaction-layout .phase-copy h2 {
+  color: var(--color-ink);
+  font: 700 clamp(2.4rem, 9vw, 4rem)/1 var(--font-display);
+  text-transform: uppercase;
+}
+
+.reaction-pad {
+  display: grid;
+  place-items: center;
+  width: min(100%, 66rem);
+  min-height: 0;
+  margin-inline: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: #171f33;
+  color: #081322;
+  font: 800 italic clamp(3.2rem, 16vw, 9rem)/1 var(--font-display);
+  text-align: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reaction-pad[data-signal] { border-color: transparent; }
+.reaction-pad:focus-visible { outline-offset: -6px; }
+.reaction-pad[data-signal]:focus-visible { outline-color: #081322; }
+.reaction-summary > p { color: var(--color-muted); font-weight: 720; }
+.session-summary .reaction-stats { width: 100%; text-align: left; }
+.reaction-details summary {
+  min-height: 44px;
+  padding: .67rem 0;
+  color: var(--color-muted);
+  font-size: .85rem;
+  font-weight: 750;
+}
+.reaction-details dl { margin-bottom: .35rem; }
+.reaction-summary .reaction-details summary { padding-inline: .35rem; }
+.reaction-summary .reaction-details dl { margin-top: 0; }
+
+@media (orientation: landscape) and (max-height: 460px) {
+  .reaction-pad { font-size: clamp(2.6rem, 23dvh, 6rem); }
+}

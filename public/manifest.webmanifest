@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Fencing Mind",
+  "short_name": "Fencing Mind",
+  "description": "Trenuj koncentrację. Kontroluj reakcję.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    { "src": "./icons/epee-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/epee-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/epee-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,63 @@
+.ranking-reward {
+  --medal-ink: #ffd68f;
+  --medal-surface: #352b23;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: .75rem;
+  margin: .25rem auto;
+  padding: .55rem .85rem;
+  border: 1px solid color-mix(in srgb, var(--medal-ink) 35%, transparent);
+  border-radius: .75rem;
+  background: var(--medal-surface);
+  color: var(--medal-ink);
+  text-align: left;
+  animation: medal-in 1.15s ease-out both;
+}
+.ranking-reward[data-medal='2'] { --medal-ink: #d7e5fa; --medal-surface: #252d43; }
+.ranking-reward[data-medal='3'] { --medal-ink: #f0b590; --medal-surface: #352a31; }
+.ranking-medal { position: relative; display: grid; flex: none; place-items: center; overflow: hidden; }
+.ranking-medal::after {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(110deg, transparent 38%, #fff8 50%, transparent 62%);
+  content: '';
+  pointer-events: none;
+  animation: medal-shine 1.25s ease-out both;
+}
+.ranking-reward strong, .ranking-reward small { display: block; }
+.ranking-reward small { color: var(--medal-ink); font-size: .73rem; font-weight: 850; letter-spacing: .035em; text-transform: uppercase; }
+.ranking-qualification { color: #a9ccff; font-weight: 750; }
+.ranking-list { display: grid; gap: .5rem; }
+.ranking-list li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .65rem;
+  padding: .66rem;
+  border: 1px solid var(--color-line);
+  border-radius: .7rem;
+  background: #10182a;
+}
+.ranking-position { color: #a7ccff; font-weight: 850; text-align: center; }
+.ranking-entry-copy { display: grid; gap: .12rem; min-width: 0; }
+.ranking-entry-copy time, .ranking-extra { color: var(--color-muted); font-size: .76rem; }
+.ranking-entry-copy strong { font-variant-numeric: tabular-nums; }
+.ranking-list li[data-podium='1'] .ranking-position { color: #ffd68f; }
+.ranking-list li[data-podium='2'] .ranking-position { color: #d7e5fa; }
+.ranking-list li[data-podium='3'] .ranking-position { color: #f0b590; }
+
+@keyframes medal-in {
+  0% { opacity: 0; transform: scale(.96); }
+  28%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes medal-shine {
+  0%, 28% { transform: translateX(-110%); opacity: 0; }
+  38% { opacity: 1; }
+  75%, 100% { transform: translateX(110%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ranking-reward, .ranking-medal::after { animation: none; }
+  .ranking-medal::after { content: none; }
+}
+body:has(.reduce-motion) .ranking-medal::after { content: none; }
