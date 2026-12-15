@@ -1,5 +1,13 @@
 # Status projektu
 
+## Etap 05B
+
+Wersja `0.2.0` rozszerza istniejący Service Worker o wykrywanie, odkładanie i ręczne zastosowanie aktualizacji. Publikację na GitHub Pages uruchamia workflow po wysłaniu zatwierdzonych zmian do `main`.
+
+- `npm test` zakończył się wynikiem 64/64. `npm run lint` i `npm run build` przeszły.
+- W Edge przy szerokości 320 px lokalny serwer przełączył dwa rzeczywiste buildy PWA z `0.2.0` na testową `0.2.1`. Sprawdzono pobranie po odzyskaniu sieci, odrzucenie niespójnego HTML, zablokowanie aktualizacji podczas treningu, odłożenie i późniejszą aktywację offline. Okno przeładowało się raz, trening w drugiej karcie pozostał otwarty, a eksport IndexedDB przed przeładowaniem i po nim zawierał te same dane.
+- Osobny test odtworzył przejście z commita `9f32a73` do `0.2.0` po zamknięciu starego klienta. Potwierdzono ponowne otwarcie offline i zachowanie ustawień. Fizyczne urządzenia pozostają do sprawdzenia.
+
 ## Etap 05A
 
 Historia Schultego, GO / NO-GO i ekranowego Stop-Signal obejmuje ostatnie 7 × 24 godziny. TOP 10, ustawienia i presety są poza retencją. Nowe sesje Reakcji ruchowych i ruchowego Stop-Signal mają podsumowanie bez zapisu historii. Starsze sesje obu trybów pozostają w archiwum kopii. Schemat IndexedDB nadal ma wersję 2.

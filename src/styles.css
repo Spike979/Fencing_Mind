@@ -349,6 +349,10 @@ input:checked + .switch-track::before { transform: translateX(18px); background:
 .text-input::placeholder { color: #95a5c1; }
 .preset-actions, .sequence-add { display: flex; flex-wrap: wrap; gap: .45rem; }
 .panel .preset-notice, .panel .offline-message { color: #a6dacd; }
+.pwa-update { margin-bottom: 1rem; border-color: #476486; }
+.pwa-update h2 { display: flex; align-items: center; gap: .55rem; }
+.pwa-update h2 svg { flex: 0 0 auto; color: var(--color-accent); }
+.panel .app-version { color: var(--color-ink); font-weight: 750; font-variant-numeric: tabular-nums; }
 .color-list { display: grid; }
 .color-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .25rem .55rem; padding-block: .28rem; }
 .color-row + .color-row { border-top: 1px solid var(--color-line); }

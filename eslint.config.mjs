@@ -15,7 +15,7 @@ export default defineConfig(
   {
     files: ['scripts/service-worker.js'],
     languageOptions: {
-      globals: { self: 'readonly', caches: 'readonly', fetch: 'readonly', __APP_FILES__: 'readonly' },
+      globals: { self: 'readonly', caches: 'readonly', fetch: 'readonly', Request: 'readonly', __APP_FILES__: 'readonly' },
     },
   },
 )

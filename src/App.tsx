@@ -4,6 +4,7 @@ import { History } from './components/History'
 import { Home } from './components/Home'
 import { Settings } from './components/Settings'
 import { GoRankings, Rankings } from './components/Rankings'
+import { UpdateBanner } from './components/PwaUpdate'
 import { pruneHistory } from './data/db'
 import { watchHistoryRefresh } from './data/history'
 import { useSetting } from './data/use-setting'
@@ -11,7 +12,7 @@ import { Schulte } from './modules/Schulte'
 import { GoNoGo, StopSignal } from './modules/ReactionModules'
 import { Movement } from './modules/Movement'
 import { holdTrainingRoute } from './modules/training-navigation'
-import { useOfflineStatus } from './pwa'
+import { usePwa } from './pwa'
 
 const pages = {
   '': Home,
@@ -36,7 +37,7 @@ export function App() {
   const [route, setRoute] = useState(currentRoute)
   const previous = useRef(route)
   const { value, loading, error, save, reload } = useSetting('preferences')
-  const offline = useOfflineStatus()
+  const pwa = usePwa()
   const Page = route === 'ustawienia' ? undefined : pages[route]
   const showingHistory = route === 'historia'
 
@@ -75,8 +76,9 @@ export function App() {
         </div>
       </header>
       <main className="shell site-main">
+        <UpdateBanner pwa={pwa} />
         {Page ? <Page key={route} /> : <Settings preferences={value} loading={loading} error={error} save={save}
-          offline={offline} onRestored={reload} />}
+          pwa={pwa} onRestored={reload} />}
       </main>
     </div>
   )

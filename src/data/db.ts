@@ -1,6 +1,7 @@
 import { withMovementDefaults, type MovementPreset, type StoredMovementConfig } from '../modules/movement-model.ts'
 import { normalizeStopDelay, normalizeStopShare } from '../modules/reaction-model.ts'
 import { insertRankingEntry, rankCandidate, rankingKey, type RankingBucket, type RankingPlacement } from '../modules/ranking-model.ts'
+import { protectUpdate } from '../update-protection.ts'
 import { backupFormat, backupVersion, validateBackup, type BackupV1 } from './backup.ts'
 import { hasSessionHistory, isExpiredSession } from './history.ts'
 import { defaults, type Settings, type TrainingSession } from './model.ts'
@@ -44,18 +45,21 @@ function openDatabase() {
   return connection
 }
 
-async function transaction<T>(
+function transaction<T>(
   name: StoreName,
   mode: IDBTransactionMode,
   run: (store: IDBObjectStore) => IDBRequest<T>,
 ): Promise<T> {
-  const database = await openDatabase()
-  return new Promise((resolve, reject) => {
-    const operation = database.transaction(name, mode)
-    const request = run(operation.objectStore(name))
-    operation.oncomplete = () => resolve(request.result)
-    operation.onabort = () => reject(operation.error ?? request.error)
-  })
+  async function execute() {
+    const database = await openDatabase()
+    return new Promise<T>((resolve, reject) => {
+      const operation = database.transaction(name, mode)
+      const request = run(operation.objectStore(name))
+      operation.oncomplete = () => resolve(request.result)
+      operation.onabort = () => reject(operation.error ?? request.error)
+    })
+  }
+  return mode === 'readwrite' ? protectUpdate(execute) : execute()
 }
 
 export function readSetting<K extends keyof Settings>(key: K): Promise<Settings[K] | undefined> {
@@ -135,9 +139,17 @@ export async function writeSession(session: TrainingSession, now = Date.now()): 
     return
   }
 
+  return protectUpdate(() => writeRankedSession(session, candidate, keepHistory))
+}
+
+async function writeRankedSession(
+  session: TrainingSession,
+  candidate: NonNullable<ReturnType<typeof rankCandidate>>,
+  keepHistory: boolean,
+) {
   const database = await openDatabase()
   const key = rankingKey(candidate.group)
-  return new Promise((resolve, reject) => {
+  return new Promise<RankingPlacement | undefined>((resolve, reject) => {
     const operation = database.transaction(['sessions', 'rankings'], 'readwrite')
     const sessions = operation.objectStore('sessions')
     const rankings = operation.objectStore('rankings')
@@ -201,7 +213,11 @@ export async function exportBackup(now = Date.now()): Promise<BackupV1> {
   })
 }
 
-export async function importBackup(input: unknown, now = Date.now()) {
+export function importBackup(input: unknown, now = Date.now()) {
+  return protectUpdate(() => restoreBackup(input, now))
+}
+
+async function restoreBackup(input: unknown, now: number) {
   const { data } = validateBackup(structuredClone(input))
   const database = await openDatabase()
   return new Promise<void>((resolve, reject) => {

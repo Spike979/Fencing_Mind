@@ -1,10 +1,11 @@
 import { ChevronDown, Download } from 'lucide-react'
 import type { Settings as StoredSettings } from '../data/model'
-import type { OfflineStatus } from '../pwa'
+import type { Pwa } from '../pwa'
 import { BackLink, ErrorText, Toggle } from './controls'
 import { BackupSettings } from './BackupSettings'
+import { VersionSettings } from './PwaUpdate'
 
-const offlineMessages: Record<OfflineStatus, string> = {
+const offlineMessages: Record<Pwa['offline'], string> = {
   preparing: 'Przygotowywanie do pracy offline…',
   ready: 'Gotowa do pracy offline',
   unavailable: 'Tryb offline wymaga wersji produkcyjnej uruchomionej przez HTTPS lub localhost.',
@@ -12,13 +13,13 @@ const offlineMessages: Record<OfflineStatus, string> = {
 }
 
 export function Settings({
-  preferences, loading, error, save, offline, onRestored,
+  preferences, loading, error, save, pwa, onRestored,
 }: {
   preferences: StoredSettings['preferences']
   loading: boolean
   error: string
   save: (value: StoredSettings['preferences']) => void
-  offline: OfflineStatus
+  pwa: Pwa
   onRestored: () => void
 }) {
   return (
@@ -43,13 +44,14 @@ export function Settings({
         </section>
         <section className="panel" aria-labelledby="offline-title">
           <h2 id="offline-title" className="flex items-center gap-2"><Download size={20} aria-hidden="true" /> Instalacja i tryb offline</h2>
-          <p className="offline-message" role="status">{offlineMessages[offline]}</p>
+          <p className="offline-message" role="status">{offlineMessages[pwa.offline]}</p>
           <details className="install-details">
             <summary>Jak zainstalować aplikację? <ChevronDown size={18} aria-hidden="true" /></summary>
             <p><strong>iPhone</strong> · w Safari otwórz menu udostępniania i wybierz „Dodaj do ekranu początkowego”.</p>
             <p><strong>Android</strong> · w menu Chrome wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.</p>
           </details>
         </section>
+        <VersionSettings pwa={pwa} />
         <BackupSettings onRestored={onRestored} />
       </div>
     </div>

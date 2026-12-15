@@ -40,6 +40,14 @@ Adres testowy GitHub Pages to [Fencing Mind](https://spike979.github.io/Fencing_
 - **Android.** Otwórz aplikację w Chrome i z menu wybierz **Zainstaluj aplikację** lub **Dodaj do ekranu głównego**.
 - **Offline.** Otwórz aplikację z dostępem do internetu. Poczekaj na komunikat **Gotowa do pracy offline** w ustawieniach.
 
+## Aktualizacje aplikacji
+
+- Fencing Mind sprawdza aktualizacje przy otwarciu z internetem, po odzyskaniu połączenia i po powrocie na pierwszy plan po co najmniej 15 minutach. Automatyczne sprawdzenia są ograniczone do jednego na 30 sekund na otwarte okno.
+- Gdy pojawi się **Dostępna aktualizacja Fencing Mind**, wybierz **Aktualizuj teraz** po zakończeniu treningu lub zapisu. Pobrana wersja może zostać uruchomiona także offline. **Później** ukrywa komunikat o tej wersji w bieżącym oknie i pozostawia aplikację otwartą.
+- W **Ustawienia → Wersja aplikacji** sprawdzisz aktualny numer i ponownie wyświetlisz oczekującą aktualizację przyciskiem **Sprawdź aktualizacje**. Jeśli nic nie czeka i brakuje połączenia, aplikacja poinformuje, że nie może sprawdzić wersji.
+- Na iPhonie i Androidzie system może wstrzymać aplikację w tle. Otwórz ją z ikony, aby umożliwić ponowne sprawdzenie. Na komputerze aktualizacja w jednej karcie pozostawia pozostałe karty otwarte. Mogą same zaproponować przeładowanie. [Cykl życia Service Workera](https://web.dev/articles/service-worker-lifecycle)
+- Pierwsze przejście z etapu 05A korzysta z mechanizmu przeglądarki. Otwórz aplikację online, aby przeglądarka mogła pobrać nową wersję. Po pobraniu zamknij wszystkie otwarte okna Fencing Mind i uruchom aplikację ponownie. Dane pozostają w IndexedDB, a dotychczasowa instalacja nadal działa.
+
 ## Historia i przenoszenie danych
 
 Historia, rankingi, ustawienia i zestawy są przechowywane lokalnie w IndexedDB dla danego adresu. GitHub Pages udostępnia pliki aplikacji. Dane między adresami, przeglądarkami i urządzeniami można przenieść za pomocą kopii zapasowej.
@@ -59,4 +67,4 @@ Do sprawdzenia wersji produkcyjnej lokalnie uruchom `npm run build` i `npm run p
 
 - `src/modules/` zawiera konfiguracje modułów, model kolorów i silnik rund. Silnik wyznacza terminy rund, przerw i sygnałów na zegarze monotonicznym. Odstępy przechowujemy jako całkowitą liczbę milisekund.
 - `src/data/` zawiera typy i obsługę IndexedDB. Ustawienia modułów, zestawy ruchowe, ukończone sesje i stałe rankingi mają osobne magazyny.
-- `scripts/` przygotowuje cache offline dla wersji produkcyjnej, łącznie z fontami oraz grafiką. Nowy Service Worker aktywuje się po zamknięciu kart korzystających ze starszej wersji.
+- `scripts/` przygotowuje cache offline dla wersji produkcyjnej, łącznie z fontami oraz grafiką. Numer widoczny w ustawieniach pochodzi z `package.json`, a wersja cache wynika z zawartości buildu.

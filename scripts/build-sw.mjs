@@ -12,9 +12,11 @@ const files = entries
 
 const version = createHash('sha256').update(template)
 for (const name of files) version.update(name).update(await readFile(new URL(name, output)))
+const indexIntegrity = createHash('sha256').update(await readFile(new URL('index.html', output))).digest('base64')
 
 await writeFile(
   new URL('sw.js', output),
   template.replace('__CACHE_VERSION__', version.digest('hex').slice(0, 20))
+    .replace('__INDEX_INTEGRITY__', `sha256-${indexIntegrity}`)
     .replace('__APP_FILES__', JSON.stringify(files.map((file) => `./${file}`))),
 )

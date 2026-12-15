@@ -1,51 +1,47 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPwaUpdater, initialPwaState } from './pwa-update'
+import { updateIsBlocked } from './update-protection'
 
-export type OfflineStatus = 'preparing' | 'ready' | 'unavailable' | 'failed'
-
-export function useOfflineStatus(): OfflineStatus {
+export function usePwa() {
   const supported = import.meta.env.PROD && 'serviceWorker' in navigator && window.isSecureContext
-  const [status, setStatus] = useState<OfflineStatus>(supported ? 'preparing' : 'unavailable')
+  const [state, setState] = useState(() => initialPwaState(supported))
+  const updater = useRef<ReturnType<typeof createPwaUpdater>>(undefined)
 
   useEffect(() => {
     if (!supported) return
-    let active = true
-    const workers = navigator.serviceWorker
-    const scope = new URL(import.meta.env.BASE_URL, window.location.origin)
-    const script = new URL('sw.js', scope)
-    let installing: ServiceWorker | null = null
-    let registration: ServiceWorkerRegistration | undefined
-
-    function inspect() {
-      if (!active) return
-      if (workers.controller?.state === 'activated' && workers.controller.scriptURL === script.href) setStatus('ready')
-      else if (installing?.state === 'redundant' && !registration?.active) setStatus('failed')
-    }
-
-    function watchInstall() {
-      installing?.removeEventListener('statechange', inspect)
-      installing = registration?.installing ?? null
-      installing?.addEventListener('statechange', inspect)
-      inspect()
-    }
-
-    workers.addEventListener('controllerchange', inspect)
-    workers.register(script, { scope: scope.pathname }).then((result) => {
-      if (!active) return
-      registration = result
-      result.addEventListener('updatefound', watchInstall)
-      watchInstall()
-      if (!result.installing && !result.waiting && !result.active) setStatus('failed')
-    }).catch(() => {
-      if (active) setStatus('failed')
+    const service = createPwaUpdater({
+      workers: navigator.serviceWorker,
+      scope: new URL(import.meta.env.BASE_URL, window.location.origin),
+      isOnline: () => navigator.onLine,
+      isBlocked: () => updateIsBlocked(document),
+      publish: setState,
+      reload: () => window.location.reload(),
     })
-
+    updater.current = service
+    function onVisibilityChange() { service.visibility(document.visibilityState === 'visible') }
+    function onPageHide() { service.visibility(false) }
+    window.addEventListener('online', service.reconnect)
+    window.addEventListener('pagehide', onPageHide)
+    window.addEventListener('pageshow', onVisibilityChange)
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    onVisibilityChange()
+    void service.check()
     return () => {
-      active = false
-      workers.removeEventListener('controllerchange', inspect)
-      registration?.removeEventListener('updatefound', watchInstall)
-      installing?.removeEventListener('statechange', inspect)
+      updater.current = undefined
+      window.removeEventListener('online', service.reconnect)
+      window.removeEventListener('pagehide', onPageHide)
+      window.removeEventListener('pageshow', onVisibilityChange)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+      service.dispose()
     }
   }, [supported])
 
-  return status
+  return {
+    ...state,
+    check: () => void updater.current?.check(true),
+    apply: () => updater.current?.apply(),
+    postpone: () => updater.current?.postpone(),
+  }
 }
+
+export type Pwa = ReturnType<typeof usePwa>

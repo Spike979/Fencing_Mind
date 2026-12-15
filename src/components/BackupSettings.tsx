@@ -84,7 +84,7 @@ export function BackupSettings({ onRestored }: { onRestored: () => void }) {
   }
 
   return (
-    <section className="panel" aria-labelledby="storage-title">
+    <section className="panel" aria-labelledby="storage-title" data-preserve-on-update={preview || busy ? '' : undefined}>
       <h2 id="storage-title" className="flex items-center gap-2"><ShieldCheck size={20} aria-hidden="true" /> Dane na urządzeniu</h2>
       <p>Kopia JSON zawiera ustawienia, zestawy, rankingi i historię. Możesz ją zachować lub przenieść dane na inne urządzenie.</p>
       <div className="preset-actions">
