@@ -1,6 +1,6 @@
 # Fencing Mind
 
-Aplikacja PWA do treningu koncentracji i reakcji w szermierce. **Reakcje ruchowe** prowadzą pełnoekranowy trening kolorami w rundach. **GO / NO-GO** i ekranowy **Stop-Signal** zapisują odpowiedzi, a **Stop-Signal ruchowy** prowadzi ćwiczenie sygnałami GO i STOP. **Tablice Schultego** mierzą czas odnajdywania liczb. Ukończone treningi trafiają do lokalnej historii, a Schulte i GO / NO-GO mają rankingi TOP 10.
+Aplikacja PWA do treningu koncentracji i reakcji w szermierce. **Reakcje ruchowe** prowadzą pełnoekranowy trening kolorami w rundach. **GO / NO-GO** i ekranowy **Stop-Signal** zapisują odpowiedzi, a **Stop-Signal ruchowy** prowadzi ćwiczenie sygnałami GO i STOP. **Tablice Schultego** mierzą czas odnajdywania liczb. Schulte i GO / NO-GO mają rankingi TOP 10.
 
 ## Uruchomienie lokalne
 
@@ -11,18 +11,18 @@ npm ci
 npm run dev
 ```
 
-`npm test` sprawdza silniki treningu, losowanie bodźców i obliczanie wyników. `npm run lint` sprawdza kod za pomocą ESLint. `npm run build` sprawdza typy i tworzy w `dist/` gotowe pliki statyczne wraz z wersjonowanym Service Workerem.
+`npm test` sprawdza silniki treningu, obliczanie wyników, retencję i przywracanie danych. `npm run lint` sprawdza kod za pomocą ESLint. `npm run build` sprawdza typy i tworzy w `dist/` gotowe pliki statyczne wraz z wersjonowanym Service Workerem.
 
 ## Reakcje ruchowe
 
 - **Start** rozpoczyna pierwszą rundę. Trening automatycznie przechodzi przez przerwy i kolejne rundy. Po powrocie aplikacji z tła użyj **Wznów**.
 - Podczas treningu aplikacja prosi przeglądarkę o utrzymanie aktywnego ekranu. Gdy przeglądarka tego nie umożliwi, aplikacja pokazuje instrukcję zmiany ustawień telefonu. [Autoblokada na iPhonie](https://support.apple.com/pl-pl/guide/iphone/-iph7117338a8/ios)
-- Łączny czas sesji obejmuje aktywne rundy i automatyczne przerwy. Historia zapisuje też liczbę wyświetlonych sygnałów i różnych użytych kolorów.
+- Łączny czas sesji obejmuje aktywne rundy i automatyczne przerwy. Podsumowanie pokazuje również liczbę wyświetlonych sygnałów i użytych kolorów.
 - Zestawy z etapu 01 zachowują zapisane wartości. Nowe pola otrzymują ustawienia domyślne przy odczycie.
 
 ## GO / NO-GO i Stop-Signal
 
-- W trakcie sesji w trybie ekranowym dotykaj dużego obszaru reakcji. Na ekranie konfiguracji każdy tryb podaje reguły dla swoich sygnałów.
+- W trakcie sesji w trybie ekranowym dotykaj dużego obszaru reakcji. W Stop-Signal udział prób STOP ustawia się suwakiem od 10% do 50% co 5 punktów procentowych.
 - Po przejściu aplikacji w tło trening czeka na **Wznów**. Przerwana próba jest wyłączona z oceny, a Stop-Signal ponownie losuje kolejność pozostałych prób. Historia zachowuje kolejność wyświetleń i zarejestrowane odpowiedzi.
 - Czasy reakcji są pomiarem przeglądarkowym. Na odczyt wpływają urządzenie, ekran i opóźnienie obsługi wejścia.
 
@@ -40,7 +40,14 @@ Adres testowy GitHub Pages to [Fencing Mind](https://spike979.github.io/Fencing_
 - **Android.** Otwórz aplikację w Chrome i z menu wybierz **Zainstaluj aplikację** lub **Dodaj do ekranu głównego**.
 - **Offline.** Otwórz aplikację z dostępem do internetu. Poczekaj na komunikat **Gotowa do pracy offline** w ustawieniach.
 
-Historia, rankingi, ustawienia i zestawy są przechowywane lokalnie w IndexedDB dla danego adresu. GitHub Pages udostępnia pliki aplikacji. Dane zapisane pod `127.0.0.1` pozostają w lokalnym podglądzie, a adres GitHub Pages zaczyna z osobną bazą.
+## Historia i przenoszenie danych
+
+Historia, rankingi, ustawienia i zestawy są przechowywane lokalnie w IndexedDB dla danego adresu. GitHub Pages udostępnia pliki aplikacji. Dane między adresami, przeglądarkami i urządzeniami można przenieść za pomocą kopii zapasowej.
+
+- Historia obejmuje sesje Schultego, GO / NO-GO i ekranowego Stop-Signal przez 7 × 24 godziny od zakończenia. TOP 10, ustawienia i zestawy są przechowywane bezterminowo. Nowe Reakcje ruchowe i ruchowy Stop-Signal pokazują podsumowanie po treningu. Starsze wyniki tych trybów są nadal dostępne w archiwum kopii zapasowej.
+- W **Ustawienia → Dane na urządzeniu** wybierz **Eksportuj dane**. Plik JSON zawiera zapisane ustawienia, zestawy, rankingi i zachowane wyniki. Możesz go pobrać także offline.
+- Wybierz **Importuj dane** i otwórz plik JSON. Gdy aplikacja potwierdzi sprawdzenie pliku, przejrzyj podgląd i kliknij **Przywróć dane → Zastąp dane**. Import zastępuje komplet danych na bieżącym urządzeniu. Aby móc wrócić do wcześniejszego stanu, najpierw pobierz osobną kopię. Wygasłe sesje z kopii są pomijane.
+- Plik UTF-8 JSON w formacie `fencing-mind-backup` ma wersję `1` i datę eksportu. Przechowuje wyniki i ustawienia w czytelnej postaci. Szczegóły danych oraz zasady dodawania kolejnych wersji są w [specyfikacji](SPEC.md#retencja-i-kopie-zapasowe).
 
 ## Publikacja aktualizacji
 

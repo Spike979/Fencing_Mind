@@ -1,9 +1,12 @@
 import { withMovementDefaults, type MovementPreset, type StoredMovementConfig } from '../modules/movement-model.ts'
-import { normalizeStopDelay, type StopSignalConfig } from '../modules/reaction-model.ts'
+import { normalizeStopDelay, normalizeStopShare } from '../modules/reaction-model.ts'
 import { insertRankingEntry, rankCandidate, rankingKey, type RankingBucket, type RankingPlacement } from '../modules/ranking-model.ts'
+import { backupFormat, backupVersion, validateBackup, type BackupV1 } from './backup.ts'
+import { hasSessionHistory, isExpiredSession } from './history.ts'
 import { defaults, type Settings, type TrainingSession } from './model.ts'
 
-type StoreName = 'settings' | 'presets' | 'sessions' | 'rankings'
+const storeNames = ['settings', 'presets', 'sessions', 'rankings'] as const
+type StoreName = typeof storeNames[number]
 let connection: Promise<IDBDatabase> | undefined
 
 export function createRecordId() {
@@ -56,19 +59,16 @@ async function transaction<T>(
 }
 
 export function readSetting<K extends keyof Settings>(key: K): Promise<Settings[K] | undefined> {
-  return transaction<Settings[K] | undefined>('settings', 'readonly', (store) => store.get(key)).then((stored) => {
-    if (key === 'reakcje-ruchowe' && stored !== undefined) {
-      return withMovementDefaults(stored as StoredMovementConfig) as Settings[K]
-    }
-    if (key === 'stop-signal' && stored !== undefined) {
-      const options = { ...defaults[key], ...(stored as StopSignalConfig) }
-      return { ...options, stopDelay: normalizeStopDelay(options.stopDelay) } as Settings[K]
-    }
-    if ((key === 'go-no-go' || key === 'tablice-schultego' || key === 'preferences') && stored !== undefined) {
-      return { ...defaults[key], ...stored }
-    }
-    return stored
-  })
+  return transaction<Settings[K] | undefined>('settings', 'readonly', (store) => store.get(key))
+    .then((stored) => stored === undefined ? undefined : withSettingDefaults(key, stored))
+}
+
+function withSettingDefaults<K extends keyof Settings>(key: K, stored: Settings[K]): Settings[K] {
+  const options = { ...defaults[key], ...stored }
+  if (key === 'stop-signal' && 'stopDelay' in options && 'stopShare' in options) {
+    return { ...options, stopDelay: normalizeStopDelay(options.stopDelay), stopShare: normalizeStopShare(options.stopShare) }
+  }
+  return options
 }
 
 export function writeSetting<K extends keyof Settings>(key: K, value: Settings[K]) {
@@ -89,8 +89,36 @@ export function deletePreset(id: string) {
   return transaction('presets', 'readwrite', (store) => store.delete(id))
 }
 
-export async function readSessions(): Promise<TrainingSession[]> {
-  const sessions: TrainingSession[] = await transaction('sessions', 'readonly', (store) => store.getAll())
+async function maintainHistory(now: number, collect?: (session: TrainingSession) => void) {
+  const database = await openDatabase()
+  return new Promise<number>((resolve, reject) => {
+    const operation = database.transaction('sessions', 'readwrite')
+    const request = operation.objectStore('sessions').openCursor()
+    let removed = 0
+    request.onsuccess = () => {
+      const cursor = request.result
+      if (!cursor) return
+      const session: TrainingSession = cursor.value
+      if (hasSessionHistory(session)) {
+        if (isExpiredSession(session, now)) {
+          cursor.delete()
+          removed += 1
+        } else collect?.(session)
+      }
+      cursor.continue()
+    }
+    operation.oncomplete = () => resolve(removed)
+    operation.onabort = () => reject(operation.error)
+  })
+}
+
+export function pruneHistory(now = Date.now()) {
+  return maintainHistory(now)
+}
+
+export async function readSessions(now = Date.now()) {
+  const sessions: TrainingSession[] = []
+  await maintainHistory(now, (session) => sessions.push(session))
   return sessions.sort((left, right) => right.completedAt - left.completedAt)
 }
 
@@ -98,10 +126,12 @@ export function readRankings(): Promise<RankingBucket[]> {
   return transaction('rankings', 'readonly', (store) => store.getAll())
 }
 
-export async function writeSession(session: TrainingSession): Promise<RankingPlacement | undefined> {
+export async function writeSession(session: TrainingSession, now = Date.now()): Promise<RankingPlacement | undefined> {
+  if (!hasSessionHistory(session)) return
+  const keepHistory = !isExpiredSession(session, now)
   const candidate = rankCandidate(session)
   if (!candidate) {
-    await transaction('sessions', 'readwrite', (store) => store.put(session))
+    if (keepHistory) await transaction('sessions', 'readwrite', (store) => store.put(session))
     return
   }
 
@@ -116,7 +146,7 @@ export async function writeSession(session: TrainingSession): Promise<RankingPla
     const existing = sessions.getKey(session.id)
     existing.onsuccess = () => {
       if (existing.result !== undefined) return
-      sessions.add(session)
+      if (keepHistory) sessions.add(session)
       const current: IDBRequest<RankingBucket | undefined> = rankings.get(key)
       current.onsuccess = () => {
         const updated = insertRankingEntry(current.result?.entries ?? [], candidate.entry)
@@ -128,5 +158,73 @@ export async function writeSession(session: TrainingSession): Promise<RankingPla
 
     operation.oncomplete = () => resolve(placement)
     operation.onabort = () => reject(operation.error)
+  })
+}
+
+export async function exportBackup(now = Date.now()): Promise<BackupV1> {
+  const database = await openDatabase()
+  return new Promise((resolve, reject) => {
+    const operation = database.transaction(storeNames, 'readonly')
+    const settings = operation.objectStore('settings')
+    const settingKeys = settings.getAllKeys()
+    const settingValues = settings.getAll()
+    const presets = operation.objectStore('presets').getAll()
+    const sessions = operation.objectStore('sessions').getAll()
+    const rankings = operation.objectStore('rankings').getAll()
+
+    operation.oncomplete = () => {
+      try {
+        const savedSettings = Object.fromEntries(settingKeys.result.map((key, index) => {
+          if (typeof key !== 'string' || !Object.hasOwn(defaults, key)) {
+            throw new Error('Znaleziono ustawienie w nieobsługiwanym formacie.')
+          }
+          const value = settingValues.result[index]
+          if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+            throw new Error('Znaleziono ustawienie w nieobsługiwanym formacie.')
+          }
+          return [key, withSettingDefaults(key as keyof Settings, value)]
+        }))
+        const records: TrainingSession[] = sessions.result
+        resolve(validateBackup({
+          format: backupFormat, version: backupVersion, exportedAt: new Date(now).toISOString(),
+          data: {
+            settings: savedSettings, presets: presets.result, rankings: rankings.result,
+            sessions: records.filter((session) => hasSessionHistory(session) && !isExpiredSession(session, now)),
+            archivedSessions: records.filter((session) => !hasSessionHistory(session)),
+          },
+        }))
+      } catch (error) {
+        reject(error)
+      }
+    }
+    operation.onabort = () => reject(operation.error)
+  })
+}
+
+export async function importBackup(input: unknown, now = Date.now()) {
+  const { data } = validateBackup(structuredClone(input))
+  const database = await openDatabase()
+  return new Promise<void>((resolve, reject) => {
+    const operation = database.transaction(storeNames, 'readwrite')
+    operation.oncomplete = () => resolve()
+    operation.onabort = () => reject(operation.error)
+    try {
+      const settings = operation.objectStore('settings')
+      const presets = operation.objectStore('presets')
+      const sessions = operation.objectStore('sessions')
+      const rankings = operation.objectStore('rankings')
+
+      for (const name of storeNames) operation.objectStore(name).clear()
+      for (const [key, value] of Object.entries(data.settings)) settings.add(value, key)
+      for (const preset of data.presets) presets.add(preset)
+      for (const session of data.sessions) {
+        if (!isExpiredSession(session, now)) sessions.add(session)
+      }
+      for (const session of data.archivedSessions) sessions.add(session)
+      for (const ranking of data.rankings) rankings.add(ranking)
+    } catch (error) {
+      operation.abort()
+      reject(error)
+    }
   })
 }

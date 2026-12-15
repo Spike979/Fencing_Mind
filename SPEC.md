@@ -1,6 +1,6 @@
 # Fencing Mind
 
-Prywatna aplikacja PWA do treningu koncentracji i reakcji w szermierce. Zestawy, ustawienia i historia są przechowywane lokalnie w IndexedDB.
+Prywatna aplikacja PWA do treningu koncentracji i reakcji w szermierce. Zestawy, ustawienia, rankingi i historia są przechowywane lokalnie w IndexedDB.
 
 ## Reakcje ruchowe
 
@@ -8,7 +8,7 @@ Prywatna aplikacja PWA do treningu koncentracji i reakcji w szermierce. Zestawy,
 - Aktywny trening wypełnia ekran bieżącym kolorem. Czerwień używana w treningu i jego konfiguracji ma wartość `#E85B65`. Nagłówek pokazuje numer rundy i licznik `MM:SS`. Przerwa ma duży licznik centralny.
 - Sygnały dźwiękowe oznaczają początek rundy, koniec rundy, ostatnie pięć sekund przerwy i koniec sesji. Krótsza przerwa wykorzystuje tylko odpowiednie sekundy. Spóźnione ostrzeżenia są pomijane. Pauza wstrzymuje odliczanie i przerywa zaplanowane dźwięki.
 - Konfiguracja zawiera przełącznik dźwięku, suwak 0–100% i próbkę sygnału startowego. Domyślna głośność to 70%. Zestawy bez zapisanego poziomu dostają wartość domyślną przy odczycie.
-- Ukończenie sesji zapisuje w historii faktyczny przebieg treningu. Wyjście z rozpoczętej sesji przyciskiem „Zakończ” wymaga potwierdzenia.
+- Ukończenie sesji pokazuje podsumowanie bieżącego treningu bez zapisu w historii. Wyjście z rozpoczętej sesji przyciskiem „Zakończ” wymaga potwierdzenia.
 
 ## GO / NO-GO
 
@@ -24,19 +24,19 @@ Między próbami dochodzi neutralna przerwa 280–450 ms. Parametry są wartośc
 
 ## Stop-Signal
 
-Tryb ekranowy domyślnie używa 30 prób i 25% prób STOP. Liczbę prób można ustawić w zakresie 10–100, a udział STOP w zakresie 20–40%. Zielony oznacza GO. W próbie STOP czerwony pojawia się po zielonym. Pierwsze dotknięcie w próbie STOP pozostaje w historii także wtedy, gdy nastąpiło przed zmianą koloru.
+Tryb ekranowy domyślnie używa 30 prób i 25% prób STOP. Liczbę prób można ustawić w zakresie 10–100. Suwak udziału STOP obejmuje 10–50% co 5 punktów procentowych w obu trybach. Wcześniejsza wartość jest odczytywana jako najbliższa wartość suwaka. Liczba prób STOP wynika z zaokrąglenia wybranego udziału. Przy niskim udziale silnik dopuszcza dłuższe serie GO w zakresie niezbędnym do zachowania kwoty, również po pauzie. Zielony oznacza GO. W próbie STOP czerwony pojawia się po zielonym. Pierwsze dotknięcie w próbie STOP pozostaje w historii także wtedy, gdy nastąpiło przed zmianą koloru.
 
 Opóźnienie jest regulowane od 100 do 600 ms co 25 ms. Domyślne opóźnienie wynosi 250 ms. Skończone liczby są zaokrąglane do najbliższego kroku i ograniczane do zakresu, a brak wartości lub wartość nienumeryczna daje 250 ms. Reguła obowiązuje przy odczycie ustawień i przy tworzeniu silnika sesji.
 
 W trybie adaptacyjnym udane powstrzymanie wydłuża kolejne opóźnienie STOP o 25 ms, a dotknięcie w próbie STOP skraca je o 25 ms, w granicach 100–600 ms. Okno próby wynosi 1000 ms, z co najmniej 300 ms widoczności STOP w razie spóźnionego renderowania. Neutralna przerwa wynosi 280–450 ms, a oczekiwanie na sygnał 650–1500 ms.
 
-Tryb ruchowy używa stałego opóźnienia. Zielony nakazuje rozpocząć ruch, a czerwony go przerwać. Podsumowanie zapisuje liczbę wyświetlonych sygnałów według typu próby.
+Tryb ruchowy używa stałego opóźnienia. Zielony nakazuje rozpocząć ruch, a czerwony go przerwać. Podsumowanie pokazuje liczbę wyświetlonych sygnałów według typu próby bez zapisu w historii.
 
 ## Pomiar i historia prób
 
 - Aplikacja używa zegara monotonicznego. Znacznik prezentacji bierze z momentu zatwierdzenia sygnału w klatce przeglądarki, a czas odpowiedzi ze zdarzenia dotknięcia. Wyświetlacz i przetwarzanie wejścia ograniczają dokładność pomiaru. [Cykl renderowania przeglądarki](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)
 - Statystyki czasu GO obejmują odpowiedzi w próbach bez zaplanowanego STOP. Poprawność to udział poprawnych reakcji GO i prawidłowych powstrzymań w ukończonych próbach. Średnia, mediana i minimum są wyliczane z historii prób.
-- Ukończona sesja zachowuje faktyczną kolejność prób, znaczniki prezentacji GO i STOP oraz znacznik pierwszej odpowiedzi, jeśli wystąpiła.
+- Ukończona sesja ekranowa zachowuje faktyczną kolejność prób, znaczniki prezentacji GO i STOP oraz znacznik pierwszej odpowiedzi, jeśli wystąpiła.
 - W ekranowym Stop-Signal przydział dotknięcia zależy od znacznika zdarzenia. Ostatnia chwila okna jest włączona. Przeglądarka może dostarczyć dotknięcie po przełączeniu ekranu na neutralny lub pokazaniu następnego bodźca. Podczas sesji silnik może wtedy uzupełnić wcześniejszą próbę i uwzględnić korektę przy ustalaniu opóźnienia kolejnych, jeszcze nierozpoczętych prób STOP. Pierwszeństwo ma najwcześniejszy dopuszczalny znacznik, także przy innej kolejności dostawy.
 - Po ostatniej próbie ekranowy Stop-Signal pozostaje neutralny przez 300 ms, by zebrać zdarzenia już wykonane w jej oknie. Po utrwaleniu sesji wynik jest zamknięty. Zdarzenia niedostarczone do tego czasu lub pozbawione znacznika porównywalnego z zegarem sesji pozostają poza pomiarem.
 - Pauza po przejściu w tło lub przy potwierdzaniu wyjścia odkłada pokazaną próbę Stop-Signal jako przerwaną. Taka próba jest wyłączona z wyniku i adaptacji. Przed wznowieniem silnik losuje kolejność pozostałych prób z tej samej puli GO/STOP. Gdy w puli pozostał tylko jeden możliwy typ, następna próba wynika z kwoty.
@@ -52,7 +52,17 @@ Tryb ruchowy używa stałego opóźnienia. Zielony nakazuje rozpocząć ruch, a 
 ## Rankingi i nagrody
 
 - Każdy rozmiar tablicy ma osobny TOP 10. Czas jest porównywany do 0,01 s. Przy równym czasie rozstrzyga mniejsza liczba błędów. Tryb stopera i długość sesji nie zmieniają rankingu.
-- GO / NO-GO ma osobne zestawienia według trudności, liczby prób i ustawienia żółtego NO-GO. Kwalifikuje się ukończona sesja z poprawnością co najmniej 90% i co najmniej pięcioma poprawnymi odpowiedziami GO. Sortowanie uwzględnia średni czas reakcji GO do 0,01 ms, a przy remisie wyższą poprawność. Starsze sesje bez pełnej konfiguracji pozostają w historii.
+- GO / NO-GO ma osobne zestawienia według trudności, liczby prób i ustawienia żółtego NO-GO. Kwalifikuje się ukończona sesja z poprawnością co najmniej 90% i co najmniej pięcioma poprawnymi odpowiedziami GO. Sortowanie uwzględnia średni czas reakcji GO do 0,01 ms, a przy remisie wyższą poprawność. Sesje bez pełnej konfiguracji zachowują zapisane metryki w okresie retencji historii.
 - Przy pełnym remisie w obu modułach pierwszeństwo zachowuje wcześniej zapisany wynik. Pierwsze trzy pozycje w momencie zapisu dają odpowiednio złoty, srebrny lub brązowy medal. Medale są przyznawane także przy ponownym wejściu do TOP 3. Napis **Nowy rekord!** oznacza poprawę istniejącej pierwszej pozycji.
 - Każde miejsce na podium ma krótki dźwięk. Przełącznik **Dźwięki nagród** działa niezależnie od dźwięków treningu. Dźwięk korzysta z interakcji rozpoczęcia lub wznowienia sesji i jest odtwarzany, gdy przeglądarka udostępnia aktywny kontekst audio. Medale respektują ograniczenie animacji.
-- Ranking jest przechowywany niezależnie od historii. Zapis wyniku i aktualizacja rankingu w IndexedDB są jedną transakcją. Etap 04B obejmie zasady utrzymania historii oraz eksport i import.
+- Ranking jest przechowywany niezależnie od historii i bezterminowo. Zapis wyniku i aktualizacja rankingu w IndexedDB są jedną transakcją.
+
+## Retencja i kopie zapasowe
+
+- Historia obejmuje wyłącznie Tablice Schultego, GO / NO-GO i ekranowy Stop-Signal. Sesja wygasa po przekroczeniu 7 × 24 godzin od `completedAt` według zegara urządzenia. Sesja dokładnie na granicy pozostaje w historii.
+- Aplikacja usuwa wygasłe sesje przy uruchomieniu, odczycie historii, powrocie na pierwszy plan i co minutę, gdy dokument jest widoczny. Po zamknięciu aplikacji czyszczenie następuje przy jej następnym otwarciu. Odczyt i usuwanie z historii korzystają z jednej transakcji.
+- Wcześniejsze wyniki Reakcji ruchowych i ruchowego Stop-Signal pozostają w bazie oraz w kopiach w sekcji `archivedSessions`. Ekran historii ich nie pokazuje. Nowe treningi w obu trybach mają wyłącznie podsumowanie bieżącej sesji.
+- Ustawienia, presety i TOP 10 pozostają w osobnych magazynach i są poza retencją. Wersja schematu IndexedDB pozostaje 2.
+- Kopia UTF-8 JSON używa pól `format` z wartością `fencing-mind-backup`, `version` z wartością `1`, daty UTC `exportedAt` w ISO 8601 oraz `data`. Sekcja `data` zawiera `settings`, `presets`, `rankings`, `sessions` i `archivedSessions`. Zachowuje identyfikatory, daty zakończenia, metryki, próby i kolejność TOP 10. Ustawienia mogą zawierać tylko grupy zapisane na danym urządzeniu. Brakujące starsze opcje otrzymują obowiązujące wartości domyślne. Kopia pomija wygasłą historię oraz zasoby i cache PWA.
+- W ustawieniach wybór pliku sprawdza jego wersję, strukturę, typy, rozpoznawane wartości, zakresy i identyfikatory. Przed zapisem aplikacja pokazuje datę i liczby danych do odtworzenia. Dopiero „Zastąp dane” uruchamia jedną transakcję dla czterech magazynów. Przerwana transakcja cofa całą operację. Podczas importu wygasłe sesje są pomijane, a TOP 10 i archiwum pozostają.
+- Kopia zawiera dane w czytelnym JSON. Przy dużych plikach odczyt i zapis zależą od pamięci i limitu miejsca przeglądarki. Wersjonowanie kopii działa niezależnie od IndexedDB. Nowe sekcje danych wymagają kolejnej wersji kopii, walidatora i jawnej migracji obsługiwanej wersji wejściowej do aktualnego modelu. Starsza aplikacja zgłasza nieobsługiwaną wersję przed zapisem.

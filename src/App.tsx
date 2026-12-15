@@ -4,6 +4,8 @@ import { History } from './components/History'
 import { Home } from './components/Home'
 import { Settings } from './components/Settings'
 import { GoRankings, Rankings } from './components/Rankings'
+import { pruneHistory } from './data/db'
+import { watchHistoryRefresh } from './data/history'
 import { useSetting } from './data/use-setting'
 import { Schulte } from './modules/Schulte'
 import { GoNoGo, StopSignal } from './modules/ReactionModules'
@@ -33,9 +35,10 @@ function currentRoute(): Route {
 export function App() {
   const [route, setRoute] = useState(currentRoute)
   const previous = useRef(route)
-  const { value, loading, error, save } = useSetting('preferences')
+  const { value, loading, error, save, reload } = useSetting('preferences')
   const offline = useOfflineStatus()
   const Page = route === 'ustawienia' ? undefined : pages[route]
+  const showingHistory = route === 'historia'
 
   useEffect(() => {
     function updateRoute() {
@@ -44,6 +47,11 @@ export function App() {
     window.addEventListener('hashchange', updateRoute)
     return () => window.removeEventListener('hashchange', updateRoute)
   }, [])
+
+  useEffect(() => {
+    if (showingHistory) return
+    return watchHistoryRefresh(() => { void pruneHistory().catch(() => undefined) })
+  }, [showingHistory])
 
   useLayoutEffect(() => {
     if (previous.current === route) return
@@ -67,7 +75,8 @@ export function App() {
         </div>
       </header>
       <main className="shell site-main">
-        {Page ? <Page key={route} /> : <Settings preferences={value} loading={loading} error={error} save={save} offline={offline} />}
+        {Page ? <Page key={route} /> : <Settings preferences={value} loading={loading} error={error} save={save}
+          offline={offline} onRestored={reload} />}
       </main>
     </div>
   )

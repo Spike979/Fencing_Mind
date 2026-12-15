@@ -8,7 +8,7 @@ import { createMovementAudio, type MovementAudio } from './movement-audio'
 import { signalColors } from './movement-model'
 import { ReactionEngine } from './reaction-engine'
 import {
-  stopDelayRange, stopDelayStep, stopShareRange, trialRange,
+  stopDelayRange, stopDelayStep, stopShareRange, stopShareStep, trialRange,
   type Difficulty, type ReactionOptions, type ReactionSound,
 } from './reaction-model'
 import { ReactionSession, type ActiveReactionSession } from './ReactionSession'
@@ -169,7 +169,6 @@ export function GoNoGo() {
   )
 }
 
-const stopShares = Array.from({ length: stopShareRange[1] - stopShareRange[0] + 1 }, (_, index) => stopShareRange[0] + index)
 const stopDelays = Array.from({ length: (stopDelayRange[1] - stopDelayRange[0]) / stopDelayStep + 1 },
   (_, index) => stopDelayRange[0] + index * stopDelayStep)
 
@@ -193,10 +192,12 @@ export function StopSignal() {
       <section className="panel" aria-labelledby="stop-session">
         <h2 id="stop-session">Parametry sesji</h2>
         <TrialCount value={value.trials} onChange={(trials) => void save({ ...value, trials })} />
-        <SelectField label="Udział prób STOP" value={String(value.stopShare)}
-          onChange={(share) => void save({ ...value, stopShare: Number(share) })}>
-          {stopShares.map((share) => <option value={share} key={share}>{share}%</option>)}
-        </SelectField>
+        <label className="stop-share">
+          <span className="field-label volume-label">Udział prób STOP <span aria-hidden="true">{value.stopShare}%</span></span>
+          <input type="range" min={stopShareRange[0]} max={stopShareRange[1]} step={stopShareStep}
+            value={value.stopShare} aria-valuetext={`${value.stopShare}%`}
+            onChange={(event) => void save({ ...value, stopShare: event.currentTarget.valueAsNumber })} />
+        </label>
       </section>
       <section className="panel" aria-labelledby="stop-delay">
         <h2 id="stop-delay">Opóźnienie STOP</h2>

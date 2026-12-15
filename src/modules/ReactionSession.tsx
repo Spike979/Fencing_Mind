@@ -103,14 +103,14 @@ export function ReactionSession({ session, onClose }: { session: ActiveReactionS
         setFrame(next)
         setRecord(completed)
         if (!goNoGo) audio?.play(['session-end'])
-        void persist(completed)
+        if (!movement) void persist(completed)
       })
     }, Math.max(0, Math.ceil(engine.frame().nextAt - performance.now())))
     return () => {
       window.clearTimeout(timeout)
       cancelAnimationFrame(raf)
     }
-  }, [audio, complete, engine, frame, goNoGo, navigation, paused, session.id])
+  }, [audio, complete, engine, frame, goNoGo, movement, navigation, paused, session.id])
 
   useEffect(() => {
     if (complete) return
@@ -167,7 +167,7 @@ export function ReactionSession({ session, onClose }: { session: ActiveReactionS
       onCancel={(event) => {
         event.preventDefault()
         if (!complete) requestEnd()
-        else if (storage !== 'saving') onClose()
+        else if (movement || storage !== 'saving') onClose()
       }}>
       {record?.reaction ? (
         <section className="session-summary reaction-summary">
@@ -176,15 +176,16 @@ export function ReactionSession({ session, onClose }: { session: ActiveReactionS
           <p>{modeName} · {engine.options.trials} prób</p>
           <ReactionStats details={record.reaction} />
           {goNoGo && <RankingReward placement={placement} />}
-          {storage === 'saving' && <p role="status">Zapisywanie historii…</p>}
-          {storage === 'failed' && <>
+          {!movement && storage === 'saving' && <p role="status">Zapisywanie historii…</p>}
+          {!movement && storage === 'failed' && <>
             <ErrorText>Nie udało się zapisać sesji w historii.</ErrorText>
             <button type="button" className="secondary-button" onClick={() => void persist(record)}>Ponów zapis</button>
           </>}
           <div className="summary-actions">
-            <button type="button" className="secondary-button" onClick={onClose} disabled={storage === 'saving'}>Wróć do konfiguracji</button>
-            <a className="primary-button" href="#/historia" aria-disabled={storage === 'saving'}
-              onClick={(event) => { if (storage === 'saving') event.preventDefault() }}>Historia treningów</a>
+            <button type="button" className="secondary-button" onClick={onClose}
+              disabled={!movement && storage === 'saving'}>Wróć do konfiguracji</button>
+            {!movement && <a className="primary-button" href="#/historia" aria-disabled={storage === 'saving'}
+              onClick={(event) => { if (storage === 'saving') event.preventDefault() }}>Historia treningów</a>}
           </div>
         </section>
       ) : (

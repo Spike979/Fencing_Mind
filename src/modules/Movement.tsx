@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { ModulePage } from '../components/ModulePage'
-import { createRecordId } from '../data/db'
 import { useSetting } from '../data/use-setting'
 import { MovementColors, MovementOrder, MovementPresentation, MovementRounds, MovementTiming } from './MovementFields'
 import { MovementPresets } from './MovementPresets'
@@ -39,7 +38,7 @@ export function Movement() {
     stopPreview()
     const audio = value.sound ? createMovementAudio(value.volume) : undefined
     const engine = new MovementEngine(value, performance.now())
-    const next = { id: createRecordId(), engine, audio, presetName: preset?.name }
+    const next = { engine, audio, presetName: preset?.name }
     active.current = next
     audio?.play(['round-start'])
     void save(value)

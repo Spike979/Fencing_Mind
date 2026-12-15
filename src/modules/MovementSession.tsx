@@ -1,9 +1,8 @@
 import { Activity, Check, Pause, Play, Square } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ErrorText, Modal } from '../components/controls'
-import { writeSession } from '../data/db'
-import type { TrainingSession } from '../data/model'
+import { Modal } from '../components/controls'
+import type { MovementSessionDetails } from '../data/model'
 import type { MovementAudio } from './movement-audio'
 import type { MovementEngine } from './movement-engine'
 import { signalColors } from './movement-model'
@@ -12,7 +11,6 @@ import { useWakeLock } from './use-wake-lock'
 import './movement-session.css'
 
 export interface ActiveMovementSession {
-  id: string
   engine: MovementEngine
   audio?: MovementAudio
   presetName?: string
@@ -29,8 +27,7 @@ export function MovementSession({ session, onClose }: {
   const [frame, setFrame] = useState(() => engine.frame(performance.now()))
   const [backgroundPause, setBackgroundPause] = useState(false)
   const [confirm, setConfirm] = useState(false)
-  const [result, setResult] = useState<TrainingSession>()
-  const [storage, setStorage] = useState<'saving' | 'saved' | 'failed'>('saving')
+  const [result, setResult] = useState<{ completedAt: number; elapsedMs: number; movement: MovementSessionDetails }>()
   const dialog = useRef<HTMLDialogElement>(null)
   const complete = frame.phase === 'complete'
   const wakeUnavailable = useWakeLock(!complete)
@@ -46,16 +43,6 @@ export function MovementSession({ session, onClose }: {
     dialog.current?.querySelector<HTMLElement>(target)?.focus({ preventScroll: true })
   }, [complete, frame.paused])
 
-  async function persist(record: TrainingSession) {
-    setStorage('saving')
-    try {
-      await writeSession(record)
-      setStorage('saved')
-    } catch {
-      setStorage('failed')
-    }
-  }
-
   useEffect(() => {
     if (frame.paused || frame.phase === 'complete') return
     const timer = window.setTimeout(() => {
@@ -66,16 +53,11 @@ export function MovementSession({ session, onClose }: {
       audio?.play(cues)
       if (next.phase === 'complete') {
         const { elapsedMs, ...details } = engine.result()
-        const record: TrainingSession = {
-          id: session.id,
-          module: 'reakcje-ruchowe',
+        setResult({
           completedAt: Date.now(),
           elapsedMs,
-          metrics: {},
           movement: { ...details, presetName: session.presetName },
-        }
-        setResult(record)
-        void persist(record)
+        })
       }
     }, Math.max(0, Math.ceil(frame.nextUpdateAt - performance.now())))
     return () => window.clearTimeout(timer)
@@ -138,24 +120,17 @@ export function MovementSession({ session, onClose }: {
       style={runningRound ? { backgroundColor: signal.hex } : undefined}
       onCancel={(event) => {
         event.preventDefault()
-        if (complete && storage !== 'saving') onClose()
+        if (complete) onClose()
         else if (!complete && !frame.paused) pause()
       }}>
-      {result?.movement ? (
+      {result ? (
         <section className="session-summary">
           <div className="summary-mark"><Check size={30} aria-hidden="true" /></div>
           <h1 id="movement-session-title" tabIndex={-1}>{title}</h1>
           <time dateTime={new Date(result.completedAt).toISOString()}>{dateFormat.format(result.completedAt)}</time>
           <MovementStats details={result.movement} elapsedMs={result.elapsedMs} />
-          {storage === 'saving' && <p role="status">Zapisywanie historii…</p>}
-          {storage === 'failed' && <>
-            <ErrorText>Nie udało się zapisać sesji w historii.</ErrorText>
-            <button type="button" className="secondary-button" onClick={() => void persist(result)}>Ponów zapis</button>
-          </>}
           <div className="summary-actions">
-            <button type="button" className="secondary-button" onClick={onClose} disabled={storage === 'saving'}>Wróć do konfiguracji</button>
-            <a className="primary-button" href="#/historia" aria-disabled={storage === 'saving'}
-              onClick={(event) => { if (storage === 'saving') event.preventDefault() }}>Historia treningów</a>
+            <button type="button" className="secondary-button" onClick={onClose}>Wróć do konfiguracji</button>
           </div>
         </section>
       ) : (

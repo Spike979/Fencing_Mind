@@ -1,7 +1,8 @@
-import { ChevronDown, Download, ShieldCheck } from 'lucide-react'
+import { ChevronDown, Download } from 'lucide-react'
 import type { Settings as StoredSettings } from '../data/model'
 import type { OfflineStatus } from '../pwa'
 import { BackLink, ErrorText, Toggle } from './controls'
+import { BackupSettings } from './BackupSettings'
 
 const offlineMessages: Record<OfflineStatus, string> = {
   preparing: 'Przygotowywanie do pracy offline…',
@@ -11,13 +12,14 @@ const offlineMessages: Record<OfflineStatus, string> = {
 }
 
 export function Settings({
-  preferences, loading, error, save, offline,
+  preferences, loading, error, save, offline, onRestored,
 }: {
   preferences: StoredSettings['preferences']
   loading: boolean
   error: string
   save: (value: StoredSettings['preferences']) => void
   offline: OfflineStatus
+  onRestored: () => void
 }) {
   return (
     <div className="config-page">
@@ -48,10 +50,7 @@ export function Settings({
             <p><strong>Android</strong> · w menu Chrome wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.</p>
           </details>
         </section>
-        <section className="panel" aria-labelledby="storage-title">
-          <h2 id="storage-title" className="flex items-center gap-2"><ShieldCheck size={20} aria-hidden="true" /> Dane na urządzeniu</h2>
-          <p>Ustawienia, zestawy i historia są przechowywane lokalnie na tym urządzeniu.</p>
-        </section>
+        <BackupSettings onRestored={onRestored} />
       </div>
     </div>
   )

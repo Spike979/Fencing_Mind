@@ -42,15 +42,24 @@ export interface ReactionDetails {
 }
 
 export const trialRange = [10, 100] as const
-export const stopShareRange = [20, 40] as const
+export const stopShareRange = [10, 50] as const
+export const stopShareStep = 5
+export const defaultStopShare = 25
 export const stopDelayRange = [100, 600] as const
 export const stopDelayStep = 25
 export const defaultStopDelay = 250
 
+function normalizeStep(value: unknown, [min, max]: readonly [number, number], step: number, fallback: number) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return fallback
+  return Math.min(max, Math.max(min, Math.round(value / step) * step))
+}
+
 export function normalizeStopDelay(value: unknown) {
-  if (typeof value !== 'number' || !Number.isFinite(value)) return defaultStopDelay
-  const [min, max] = stopDelayRange
-  return Math.min(max, Math.max(min, Math.round(value / stopDelayStep) * stopDelayStep))
+  return normalizeStep(value, stopDelayRange, stopDelayStep, defaultStopDelay)
+}
+
+export function normalizeStopShare(value: unknown) {
+  return normalizeStep(value, stopShareRange, stopShareStep, defaultStopShare)
 }
 
 export const difficultyTiming = {
@@ -90,13 +99,19 @@ function balancedChoices(total: number, special: number, maxGo: number, random: 
   return sequence
 }
 
+function stopMaxGo(total: number, stops: number) {
+  // The chosen quota can require longer GO streaks at low STOP percentages.
+  return Math.max(6, Math.ceil((total - stops) / (stops + 1)))
+}
+
 export function redrawStopTrials(plan: TrialKind[], start: number, random: () => number) {
   const lastKind = plan[start - 1]
   let run = 0
   for (let index = start - 1; index >= 0 && plan[index] === lastKind; index -= 1) run += 1
   const stopsLeft = plan.slice(start).filter((kind) => kind === 'stop').length
   const last = lastKind === undefined ? -1 : lastKind === 'stop' ? 1 : 0
-  const suffix = balancedChoices(plan.length - start, stopsLeft, 6, random, last, run)
+  const maxGo = stopMaxGo(plan.length, plan.filter((kind) => kind === 'stop').length)
+  const suffix = balancedChoices(plan.length - start, stopsLeft, maxGo, random, last, run)
   plan.splice(start, suffix.length, ...suffix.map((kind) => kind ? 'stop' as const : 'go' as const))
 }
 
@@ -104,7 +119,7 @@ export function createTrialPlan(options: ReactionOptions, random = Math.random):
   const goNoGo = options.mode === 'go-no-go'
   const specialShare = goNoGo ? 30 : options.stopShare
   const special = Math.round(options.trials * specialShare / 100)
-  const choices = balancedChoices(options.trials, special, goNoGo ? 4 : 6, random)
+  const choices = balancedChoices(options.trials, special, goNoGo ? 4 : stopMaxGo(options.trials, special), random)
   let yellowLeft = goNoGo && options.yellow
     ? Math.floor(special / 2) + (special % 2 && random() < 0.5 ? 1 : 0)
     : 0

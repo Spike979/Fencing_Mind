@@ -1,7 +1,7 @@
 import type { ModuleId } from '../modules/catalog'
 import { defaultMovementConfig } from '../modules/movement-model.ts'
 import type { MovementConfig } from '../modules/movement-model'
-import { defaultStopDelay, type GoNoGoConfig, type ReactionDetails, type StopSignalConfig } from '../modules/reaction-model.ts'
+import { defaultStopDelay, defaultStopShare, type GoNoGoConfig, type ReactionDetails, type StopSignalConfig } from '../modules/reaction-model.ts'
 import type { GoRankingConfig } from '../modules/ranking-model.ts'
 import type { SchulteConfig, SchulteSize } from '../modules/schulte-engine.ts'
 
@@ -17,7 +17,7 @@ export const defaults: Settings = {
   'go-no-go': { trials: 30, difficulty: 'medium', yellow: false, sound: true, volume: 70 },
   'reakcje-ruchowe': defaultMovementConfig,
   'tablice-schultego': { boardSize: 5, boardCount: 1, showTimer: true },
-  'stop-signal': { mode: 'stop-screen', trials: 30, stopShare: 25, stopDelay: defaultStopDelay, delayMode: 'fixed', sound: true, volume: 70 },
+  'stop-signal': { mode: 'stop-screen', trials: 30, stopShare: defaultStopShare, stopDelay: defaultStopDelay, delayMode: 'fixed', sound: true, volume: 70 },
   preferences: { reducedMotion: false, rewardSounds: true },
 }
 

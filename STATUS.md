@@ -1,5 +1,16 @@
 # Status projektu
 
+## Etap 05A
+
+Historia Schultego, GO / NO-GO i ekranowego Stop-Signal obejmuje ostatnie 7 × 24 godziny. TOP 10, ustawienia i presety są poza retencją. Nowe sesje Reakcji ruchowych i ruchowego Stop-Signal mają podsumowanie bez zapisu historii. Starsze sesje obu trybów pozostają w archiwum kopii. Schemat IndexedDB nadal ma wersję 2.
+
+- Stop-Signal ma suwak od 10% do 50% z krokiem 5 punktów procentowych i wartością domyślną 25%. Przy niskim udziale STOP losowanie i wznowienie zachowują wybraną kwotę.
+- Kopię JSON można pobrać i przywrócić w ustawieniach, również offline. Aplikacja sprawdza plik, pokazuje podgląd i czeka na potwierdzenie. Przywracanie wszystkich magazynów odbywa się w jednej transakcji.
+- Czyszczenie historii korzysta z zegara urządzenia i działa, gdy aplikacja jest otwarta. Dane wygasłe podczas jej zamknięcia są usuwane przy kolejnym uruchomieniu.
+- `npm test` zakończył się wynikiem 54/54. Lint i build przeszły. Testy obejmują granicę retencji, odczyt bazy v1, zachowanie presetów i TOP 10, odrzucanie niepoprawnych kopii oraz wycofanie całej operacji po błędzie zapisu.
+- W podglądzie produkcyjnym Edge przy szerokości 320 px sprawdzono suwak, podgląd kopii, anulowanie, przywracanie i eksport na podstawie pobranego pliku. Po odłączeniu sieci ukończono tablicę Schultego oraz oba treningi ruchowe, sprawdzono ranking i ponownie przywrócono kopię. Testy na fizycznych telefonach pozostają do wykonania.
+- Sekcja danych używa etykiet „Eksportuj dane” i „Importuj dane” oraz pokazuje osobne komunikaty po sprawdzeniu pliku i po zapisaniu przywróconych danych. Test wydania przy 320 px objął również odrzucenie pliku, błąd transakcji i odczyt danych po ponownym uruchomieniu przeglądarki.
+
 ## Etap 04A
 
 Tablice Schultego działają w rozmiarach 4×4, 5×5 i 6×6, w trybie jednej lub trzech tablic oraz z widocznym albo ukrytym stoperem. Każda ukończona tablica otrzymuje osobny wynik. Rankingi Schultego i GO / NO-GO mają osobny magazyn w IndexedDB. Migracja z wersji 1 zachowuje ustawienia, zestawy i historię. Medale TOP 3 pojawiają się po zapisie wyniku, a dźwięki nagród mają osobny przełącznik.
@@ -8,7 +19,7 @@ Tablice Schultego działają w rozmiarach 4×4, 5×5 i 6×6, w trybie jednej lub
 - W mobilnej emulacji Edge i po przeładowaniu offline sprawdzono tablicę 6×6 przy szerokości 320 px oraz w układzie poziomym, pauzę, sesję trzech tablic, nagrody, wyciszenie i odczyt rankingu po odświeżeniu.
 - Ukończono sesję GO / NO-GO offline i zweryfikowano kwalifikację w zapisanej konfiguracji. Sprawdzono uruchamianie ekranowego i ruchowego Stop-Signal, potwierdzenie Wstecz oraz Reakcje ruchowe. Testy obejmują migrację i równoległy zapis tego samego wyniku.
 - Precyzję pomiaru, działanie dźwięku i ergonomię dotyku na fizycznych iPhone’ach i urządzeniach z Androidem pozostawiono do weryfikacji sprzętowej.
-- Etap 04B obejmie 7-dniową historię Schultego, GO / NO-GO i ekranowego Stop-Signal, zmianę zasad historii trybów ruchowych oraz eksport i import. Stałe rankingi i zestawy są już oddzielone od historii.
+- Oddzielne magazyny historii, rankingów i zestawów umożliwiły wdrożenie retencji i kopii zapasowych w etapie 05A.
 
 ## Etap 03A
 

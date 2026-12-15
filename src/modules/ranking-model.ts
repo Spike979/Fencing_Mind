@@ -54,13 +54,13 @@ function tieScore(entry: RankingEntry) {
   return 'errors' in entry ? entry.errors : -entry.accuracy
 }
 
-function compareEntries(left: RankingEntry, right: RankingEntry) {
+export function compareRankingEntries(left: RankingEntry, right: RankingEntry) {
   return left.timeMs - right.timeMs || tieScore(left) - tieScore(right)
 }
 
 export function insertRankingEntry(entries: RankingEntry[], entry: RankingEntry) {
   if (entries.some((previous) => previous.id === entry.id)) return
-  const firstSlower = entries.findIndex((previous) => compareEntries(entry, previous) < 0)
+  const firstSlower = entries.findIndex((previous) => compareRankingEntries(entry, previous) < 0)
   const index = firstSlower < 0 ? entries.length : firstSlower
   if (index >= 10) return
 

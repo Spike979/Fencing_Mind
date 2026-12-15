@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { ReactionEngine } from '../src/modules/reaction-engine.ts'
-import { createTrialPlan, scoreReactions, type ReactionOptions } from '../src/modules/reaction-model.ts'
+import { createTrialPlan, normalizeStopShare, redrawStopTrials, scoreReactions, type ReactionOptions } from '../src/modules/reaction-model.ts'
 
 const goNoGo = { mode: 'go-no-go', trials: 10, difficulty: 'medium', yellow: true } as const
 const stop = { mode: 'stop-screen', trials: 10, stopShare: 30, stopDelay: 200, delayMode: 'fixed' } as const
@@ -29,6 +29,28 @@ test('losowanie STOP zachowuje udział dla całego zakresu konfiguracji', () => 
       assert.doesNotMatch(result.map((kind) => kind === 'go' ? 'G' : 'S').join(''), /G{7}|S{4}/)
     }
   }
+})
+
+test('suwak STOP zachowuje dokładną kwotę także przy 10% i po przelosowaniu', () => {
+  for (let total = 10; total <= 100; total += 1) {
+    for (let stopShare = 10; stopShare <= 50; stopShare += 5) {
+      const count = Math.round(total * stopShare / 100)
+      const maxGo = Math.max(6, Math.ceil((total - count) / (count + 1)))
+      for (const random of [() => 0, () => 0.99999, Math.random]) {
+        const plan = createTrialPlan({ ...stop, trials: total, stopShare }, random)
+        const start = Math.floor(total / 2)
+        const prefix = plan.slice(0, start)
+        redrawStopTrials(plan, start, random)
+        assert.deepEqual(plan.slice(0, start), prefix)
+        assert.equal(plan.filter((kind) => kind === 'stop').length, count)
+        assert.doesNotMatch(plan.map((kind) => kind === 'go' ? 'G' : 'S').join(''), new RegExp(`G{${maxGo + 1}}|S{4}`))
+      }
+    }
+  }
+})
+
+test('wartości zapisane przed dodaniem suwaka są wyświetlane w dostępnych krokach', () => {
+  assert.deepEqual([undefined, NaN, 9, 22, 23, 39, 51].map(normalizeStopShare), [25, 25, 10, 20, 25, 40, 50])
 })
 
 test('GO mierzy od rzeczywistej prezentacji i respektuje okno odpowiedzi', () => {

@@ -1,0 +1,145 @@
+import { LogIn, LogOut, ShieldCheck } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { parseBackup, summarizeBackup, type BackupV1 } from '../data/backup'
+import { exportBackup, importBackup } from '../data/db'
+import { ErrorText, Modal } from './controls'
+
+const dateFormat = new Intl.DateTimeFormat('pl-PL', { dateStyle: 'medium', timeStyle: 'short' })
+const restoredNotice = 'Dane zostały pomyślnie przywrócone.'
+
+export function BackupSettings({ onRestored }: { onRestored: () => void }) {
+  const input = useRef<HTMLInputElement>(null)
+  const noticeElement = useRef<HTMLParagraphElement>(null)
+  const [preview, setPreview] = useState<{ backup: BackupV1; filename: string }>()
+  const [confirm, setConfirm] = useState(false)
+  const [busy, setBusy] = useState<'export' | 'read' | 'restore'>()
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+  const counts = preview && summarizeBackup(preview.backup)
+
+  useEffect(() => {
+    if (notice === restoredNotice) noticeElement.current?.focus()
+  }, [notice])
+
+  async function download() {
+    setBusy('export')
+    setNotice('')
+    setError('')
+    try {
+      const backup = await exportBackup()
+      const blob = new Blob([JSON.stringify(backup)], { type: 'application/json' })
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `fencing-mind-${backup.exportedAt.slice(0, 10)}.json`
+      document.body.append(link)
+      link.click()
+      link.remove()
+      window.setTimeout(() => URL.revokeObjectURL(url), 30_000)
+      setNotice('Kopia JSON została przekazana do pobrania.')
+    } catch {
+      setError('Nie udało się przygotować kopii z danych zapisanych na tym urządzeniu.')
+    } finally {
+      setBusy(undefined)
+    }
+  }
+
+  async function inspect(file: File) {
+    setPreview(undefined)
+    setNotice('')
+    setError('')
+    setBusy('read')
+    try {
+      const buffer = await file.arrayBuffer().catch(() => { throw new Error('Nie udało się odczytać pliku.') })
+      let text: string
+      try {
+        text = new TextDecoder('utf-8', { fatal: true }).decode(buffer)
+      } catch {
+        throw new Error('Plik kopii musi być zapisany w kodowaniu UTF-8.')
+      }
+      setPreview({ backup: parseBackup(text), filename: file.name })
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'Nie udało się sprawdzić kopii zapasowej.')
+    } finally {
+      setBusy(undefined)
+    }
+  }
+
+  async function restore() {
+    if (!preview || busy) return
+    setBusy('restore')
+    setError('')
+    setNotice('')
+    try {
+      await importBackup(preview.backup)
+      setPreview(undefined)
+      setNotice(restoredNotice)
+      onRestored()
+    } catch {
+      setError('Nie udało się przywrócić kopii. Dotychczasowe dane pozostały na urządzeniu.')
+    } finally {
+      setConfirm(false)
+      setBusy(undefined)
+    }
+  }
+
+  return (
+    <section className="panel" aria-labelledby="storage-title">
+      <h2 id="storage-title" className="flex items-center gap-2"><ShieldCheck size={20} aria-hidden="true" /> Dane na urządzeniu</h2>
+      <p>Kopia JSON zawiera ustawienia, zestawy, rankingi i historię. Możesz ją zachować lub przenieść dane na inne urządzenie.</p>
+      <div className="preset-actions">
+        <button className="secondary-button" type="button" disabled={Boolean(busy)} onClick={() => void download()}>
+          <LogOut size={18} aria-hidden="true" /> Eksportuj dane
+        </button>
+        <button className="secondary-button" type="button" disabled={Boolean(busy)} onClick={() => input.current?.click()}>
+          <LogIn className="-scale-x-100" size={18} aria-hidden="true" /> Importuj dane
+        </button>
+        <input ref={input} type="file" accept=".json,application/json" hidden onChange={(event) => {
+          const file = event.currentTarget.files?.[0]
+          event.currentTarget.value = ''
+          if (file) void inspect(file)
+        }} />
+      </div>
+      {busy === 'read' && <p role="status">Sprawdzanie kopii zapasowej…</p>}
+      <ErrorText>{error}</ErrorText>
+      {notice && <p ref={noticeElement} className="preset-notice" role="status" tabIndex={-1}>{notice}</p>}
+      {preview && counts && (
+        <>
+          <p className="preset-notice" role="status"><strong>Plik sprawdzony. Dane są gotowe do przywrócenia.</strong></p>
+          <section className="backup-preview" aria-labelledby="backup-preview-title">
+            <h3 id="backup-preview-title">Podgląd kopii zapasowej</h3>
+            <p>{preview.filename} · <time dateTime={preview.backup.exportedAt}>{dateFormat.format(new Date(preview.backup.exportedAt))}</time></p>
+            <dl className="backup-counts">
+              <div><dt>Grupy ustawień</dt><dd>{counts.settings}</dd></div>
+              <div><dt>Zestawy</dt><dd>{counts.presets}</dd></div>
+              <div><dt>Rekordy TOP 10</dt><dd>{counts.rankingEntries}</dd></div>
+              <div><dt>Sesje w historii</dt><dd>{counts.sessions}</dd></div>
+              {counts.archivedSessions > 0 && <div><dt>Sesje w archiwum kopii</dt><dd>{counts.archivedSessions}</dd></div>}
+            </dl>
+            {counts.expiredSessions > 0 && <p>Sesje starsze niż 7 dni zostaną pominięte ({counts.expiredSessions}).</p>}
+            <div className="preset-actions">
+              <button type="button" className="primary-button" disabled={Boolean(busy)} onClick={() => setConfirm(true)}>
+                Przywróć dane
+              </button>
+              <button type="button" className="secondary-button" disabled={Boolean(busy)} onClick={() => setPreview(undefined)}>
+                Odrzuć plik
+              </button>
+            </div>
+          </section>
+        </>
+      )}
+      {confirm && (
+        <Modal title="Zastąpić dane na urządzeniu?" onClose={() => { if (!busy) setConfirm(false) }}>
+          <p>Przywrócenie zastąpi bieżące ustawienia, zestawy, rankingi, historię i archiwum zawartością tej kopii. Jeśli chcesz mieć możliwość powrotu, najpierw pobierz kopię obecnych danych.</p>
+          {busy === 'restore' && <p role="status">Przywracanie danych…</p>}
+          <div className="preset-actions">
+            <button type="button" className="secondary-button" disabled={Boolean(busy)} onClick={() => setConfirm(false)}>Anuluj</button>
+            <button type="button" className="danger-button" disabled={Boolean(busy)} onClick={() => void restore()}>
+              Zastąp dane
+            </button>
+          </div>
+        </Modal>
+      )}
+    </section>
+  )
+}
