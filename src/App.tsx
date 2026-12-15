@@ -66,7 +66,7 @@ export function App() {
       <header className="site-header">
         <div className="shell header-layout">
           <a className="brand" href="#/" aria-label="Fencing Mind — ekran główny">
-            <img src={`${import.meta.env.BASE_URL}icons/epee.svg`} width="38" height="38" alt="" />
+            <img src={`${import.meta.env.BASE_URL}icons/fencing-mind-brand.png`} width="38" height="38" alt="" />
             <span>FENCING <em>MIND</em></span>
           </a>
           <a className="settings-link" href="#/ustawienia" aria-label="Ustawienia"

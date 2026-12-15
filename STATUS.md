@@ -1,5 +1,13 @@
 # Status projektu
 
+## Etap 05C
+
+Wersja `0.2.1` używa zatwierdzonego znaku z pliku `Fencing_Mind_icon.jpeg`. Do ikon trafił zaokrąglony kwadrat z obramowaniem i bez zewnętrznego tła. Wariant Android maskable ma własny margines ochronny. Ikony modułów treningowych oraz identyfikator, adres startowy i zakres PWA zachowano.
+
+- Przeszły 64 testy, lint i build. Sprawdzono adresy i wymiary sześciu ikon oraz strefę bezpieczną wariantu maskable.
+- Lokalny test w Edge potwierdził aktualizację `0.2.0 → 0.2.1` z zachowaniem danych, dostęp do sześciu ikon i czterech modułów offline oraz logo w nagłówku przy szerokości 320 px.
+- Etap czeka na zatwierdzenie publikacji. Odświeżanie ikony na ekranie początkowym pozostaje do sprawdzenia na fizycznych urządzeniach.
+
 ## Etap 05B
 
 Wersja `0.2.0` rozszerza istniejący Service Worker o wykrywanie, odkładanie i ręczne zastosowanie aktualizacji. Publikację na GitHub Pages uruchamia workflow po wysłaniu zatwierdzonych zmian do `main`.

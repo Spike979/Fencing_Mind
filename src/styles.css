@@ -54,7 +54,6 @@ button:disabled { cursor: default; opacity: .48; }
   letter-spacing: .035em;
   white-space: nowrap;
 }
-.brand img { border-radius: .64rem; border: 1px solid #2a4268; }
 .brand em { color: #80bdff; }
 .settings-link {
   display: inline-flex;

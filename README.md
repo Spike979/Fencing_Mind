@@ -48,6 +48,8 @@ Adres testowy GitHub Pages to [Fencing Mind](https://spike979.github.io/Fencing_
 - Na iPhonie i Androidzie system może wstrzymać aplikację w tle. Otwórz ją z ikony, aby umożliwić ponowne sprawdzenie. Na komputerze aktualizacja w jednej karcie pozostawia pozostałe karty otwarte. Mogą same zaproponować przeładowanie. [Cykl życia Service Workera](https://web.dev/articles/service-worker-lifecycle)
 - Pierwsze przejście z etapu 05A korzysta z mechanizmu przeglądarki. Otwórz aplikację online, aby przeglądarka mogła pobrać nową wersję. Po pobraniu zamknij wszystkie otwarte okna Fencing Mind i uruchom aplikację ponownie. Dane pozostają w IndexedDB, a dotychczasowa instalacja nadal działa.
 
+Jeśli po aktualizacji aplikacja nadal ma starą ikonę na ekranie początkowym, system może wyświetlać ikonę zapisaną podczas instalacji. Chrome na Androidzie może odświeżyć ją z opóźnieniem. Na iPhonie i w przypadku niektórych skrótów na Androidzie może być potrzebne ponowne dodanie aplikacji z przeglądarki. Przed usunięciem dotychczasowej instalacji wyeksportuj dane do JSON. [Aktualizacje ikon PWA](https://web.dev/learn/pwa/update#updating_metadata)
+
 ## Historia i przenoszenie danych
 
 Historia, rankingi, ustawienia i zestawy są przechowywane lokalnie w IndexedDB dla danego adresu. GitHub Pages udostępnia pliki aplikacji. Dane między adresami, przeglądarkami i urządzeniami można przenieść za pomocą kopii zapasowej.
