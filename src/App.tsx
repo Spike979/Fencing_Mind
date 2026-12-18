@@ -1,7 +1,8 @@
-import { Settings2 } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { AppHeader, DesktopNavigation, MobileNavigation } from './components/AppNavigation'
+import { BackLink } from './components/controls'
 import { History } from './components/History'
-import { Home } from './components/Home'
+import { Home, Proposals, TrainingDirectory } from './components/Home'
 import { Settings } from './components/Settings'
 import { GoRankings, Rankings } from './components/Rankings'
 import { UpdateBanner } from './components/PwaUpdate'
@@ -12,7 +13,9 @@ import { Schulte } from './modules/Schulte'
 import { GoNoGo, StopSignal } from './modules/ReactionModules'
 import { Movement } from './modules/Movement'
 import { holdTrainingRoute } from './modules/training-navigation'
+import { isPlannedRoute, plannedPages, type PlannedRoute, type Route } from './navigation'
 import { usePwa } from './pwa'
+import './dashboard.css'
 
 const pages = {
   '': Home,
@@ -23,14 +26,29 @@ const pages = {
   historia: History,
   rankingi: Rankings,
   'rankingi-go': GoRankings,
+  treningi: TrainingDirectory,
+  propozycje: Proposals,
 } as const
-
-type Route = keyof typeof pages | 'ustawienia'
 
 function currentRoute(): Route {
   const path = location.hash.replace(/^#\/?/, '')
-  if (path === 'ustawienia' || Object.hasOwn(pages, path)) return path as Route
+  if (path === 'ustawienia' || isPlannedRoute(path) || Object.hasOwn(pages, path)) return path as Route
   return ''
+}
+
+function PlannedPage({ route }: { route: PlannedRoute }) {
+  const { title, description } = plannedPages[route]
+  return (
+    <div className="config-page">
+      <BackLink />
+      <header className="page-heading"><h1 id="page-title" tabIndex={-1}>{title}</h1></header>
+      <section className="dashboard-panel planned-panel" aria-label="Dostępność">
+        <p><strong>Wkrótce</strong></p>
+        <p>{description}</p>
+        {route === 'dziennik' && <a className="secondary-button" href="#/historia">Otwórz historię treningów</a>}
+      </section>
+    </div>
+  )
 }
 
 export function App() {
@@ -38,8 +56,16 @@ export function App() {
   const previous = useRef(route)
   const { value, loading, error, save, reload } = useSetting('preferences')
   const pwa = usePwa()
-  const Page = route === 'ustawienia' ? undefined : pages[route]
-  const showingHistory = route === 'historia'
+  const readsHistory = route === '' || route === 'historia'
+  let page
+  if (route === 'ustawienia') {
+    page = <Settings preferences={value} loading={loading} error={error} save={save} pwa={pwa} onRestored={reload} />
+  } else if (isPlannedRoute(route)) {
+    page = <PlannedPage route={route} />
+  } else {
+    const Page = pages[route]
+    page = <Page key={route} />
+  }
 
   useEffect(() => {
     function updateRoute() {
@@ -50,9 +76,9 @@ export function App() {
   }, [])
 
   useEffect(() => {
-    if (showingHistory) return
+    if (readsHistory) return
     return watchHistoryRefresh(() => { void pruneHistory().catch(() => undefined) })
-  }, [showingHistory])
+  }, [readsHistory])
 
   useLayoutEffect(() => {
     if (previous.current === route) return
@@ -62,24 +88,20 @@ export function App() {
   }, [route])
 
   return (
-    <div className={value.reducedMotion ? 'app reduce-motion' : 'app'}>
-      <header className="site-header">
-        <div className="shell header-layout">
-          <a className="brand" href="#/" aria-label="Fencing Mind — ekran główny">
-            <img src={`${import.meta.env.BASE_URL}icons/fencing-mind-brand.png`} width="38" height="38" alt="" />
-            <span>FENCING <em>MIND</em></span>
-          </a>
-          <a className="settings-link" href="#/ustawienia" aria-label="Ustawienia"
-            aria-current={route === 'ustawienia' ? 'page' : undefined}>
-            <Settings2 size={19} strokeWidth={1.8} aria-hidden="true" /><span>Ustawienia</span>
-          </a>
-        </div>
-      </header>
-      <main className="shell site-main">
-        <UpdateBanner pwa={pwa} />
-        {Page ? <Page key={route} /> : <Settings preferences={value} loading={loading} error={error} save={save}
-          pwa={pwa} onRestored={reload} />}
-      </main>
+    <div className={value.reducedMotion ? 'app app-frame reduce-motion' : 'app app-frame'}>
+      <a className="skip-content" href="#page-content" onClick={(event) => {
+        event.preventDefault()
+        document.getElementById('page-content')?.focus()
+      }}>Przejdź do treści</a>
+      <DesktopNavigation route={route} />
+      <div className="app-workspace">
+        <AppHeader route={route} />
+        <main className="shell site-main" id="page-content" tabIndex={-1}>
+          <UpdateBanner pwa={pwa} />
+          {page}
+        </main>
+      </div>
+      <MobileNavigation route={route} />
     </div>
   )
 }

@@ -1,0 +1,549 @@
+/* Fencing Mind 05D — coherent responsive visual system.
+   Decorative art is independent of text, borders, buttons and interactive controls. */
+.app.app-frame {
+  --dash-bg: #031a2d;
+  --dash-panel: #06253f;
+  --dash-rail: #03172a;
+  --dash-line: #5cbde9;
+  --dash-line-soft: #245c7d;
+  --dash-accent: #34d7fb;
+  --dash-text: #f5faff;
+  --dash-muted: #c6d7e9;
+  --dash-radius: 1.15rem;
+  --dash-gap: 1.25rem;
+  --mobile-bar-height: calc(4.85rem + env(safe-area-inset-bottom));
+  min-height: 100dvh;
+  color: var(--dash-text);
+  background: radial-gradient(ellipse at 75% -8%, #063b60 0%, #04263f 26%, #03192c 59%, #021525 100%);
+}
+.app-workspace { min-width: 0; }
+.app-workspace .shell { max-width: none; }
+.app-workspace .site-main { padding-top: 1.25rem; padding-bottom: calc(var(--mobile-bar-height) + 1.7rem); }
+.app-workspace .site-main:focus { outline: none; }
+.skip-content { position: fixed; z-index: 20; inset: .5rem auto auto 1rem; transform: translateY(-180%); border-radius: .5rem; padding: .65rem 1rem; color: #042232; background: #e4f7ff; }
+.skip-content:focus { transform: none; }
+.desktop-rail { display: none; }
+
+/* Identity: the original 05C logo asset is used unchanged. */
+.app-brand { display: flex; align-items: center; gap: .75rem; min-width: 0; width: fit-content; color: #fff; }
+.app-brand img { width: 3.65rem; height: 3.65rem; flex: 0 0 auto; object-fit: contain; filter: drop-shadow(0 0 7px #0eb9ef5e); }
+.brand-wordmark { display: grid; align-content: center; gap: .22rem; min-width: 0; }
+.brand-wordmark > span { display: grid; gap: 0; width: fit-content; font-family: var(--font-display), 'Arial Narrow', sans-serif; font-size: 2rem; font-weight: 800; font-style: italic; line-height: .83; letter-spacing: .005em; text-transform: uppercase; }
+.brand-wordmark b { font-weight: 800; }
+.brand-wordmark em { color: #36d8ff; font-style: inherit; }
+.brand-wordmark small { color: #d7e9f5; font-size: .59rem; font-weight: 650; line-height: 1.35; white-space: nowrap; }
+
+/* Header */
+.app-header { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .8rem; padding-top: max(.75rem, env(safe-area-inset-top)); }
+.mobile-brand { grid-area: 1 / 1; min-width: 0; }
+.app-page-title { grid-area: 2 / 1 / 3 / -1; display: flex; align-items: center; gap: .65rem; margin-top: .2rem; padding-bottom: .85rem; border-bottom: 1px solid #347a9d; font-size: clamp(1.38rem, 3.1vw, 2rem); font-weight: 800; line-height: 1.2; }
+.app-page-title svg { width: 1.75rem; height: 1.75rem; flex: 0 0 auto; color: var(--dash-accent); stroke-width: 2.2; }
+.profile-link { grid-area: 1 / 2; display: flex; align-items: center; gap: .65rem; margin-left: auto; border-radius: 2rem; color: var(--dash-text); }
+.profile-avatar { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; flex: 0 0 auto; border: 1.4px solid #71d5fa; border-radius: 50%; background: #0c2b43; color: #b7f4ff; box-shadow: 0 0 10px #24c8ff27; }
+.profile-link:hover .profile-avatar, .profile-link[aria-current] .profile-avatar { border-color: #b3f3ff; box-shadow: 0 0 16px #2dd8ff5a; }
+.profile-label { display: none; gap: .14rem; }
+.profile-label strong { font-size: .94rem; font-weight: 750; }
+.profile-label small { color: var(--dash-muted); font-size: .73rem; }
+
+/* Dashboard geometry */
+.dashboard { display: grid; gap: 1.45rem; color: var(--dash-text); }
+.dashboard-heading { display: flex; align-items: center; gap: .78rem; min-width: 0; font-size: clamp(1.32rem, 1.7vw, 1.85rem); font-weight: 800; line-height: 1.18; letter-spacing: -.025em; }
+.dashboard-heading svg { width: 2.05rem; height: 2.05rem; flex: 0 0 auto; color: var(--dash-accent); stroke-width: 2.25; }
+.dashboard-section-title { margin-bottom: 1.12rem; }
+.dashboard-cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--dash-gap); }
+.dashboard-cards li { display: grid; min-width: 0; }
+.dashboard-card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between;
+  min-width: 0; min-height: 14.15rem; overflow: hidden; padding: 1.05rem 1.15rem;
+  border: 1.4px solid #68c7f1; border-radius: var(--dash-radius);
+  background: radial-gradient(ellipse at 65% 20%, #0c3352, #031a2d 80%);
+  box-shadow: inset 0 0 0 1px #13476a60, 0 0 10px #009ee62a;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.dashboard-card:hover { border-color: #c0f4ff; box-shadow: 0 0 18px #25c9ff54, inset 0 0 12px #38d8ff22; }
+.dashboard-card:focus-visible { outline: 2px solid #d6faff; outline-offset: 3px; }
+.dashboard-card-art {
+  position: absolute; z-index: -2; inset: 0 0 auto; width: 100%; height: auto; aspect-ratio: 1.78;
+  object-fit: contain; object-position: center top; pointer-events: none;
+}
+/* Darken only the region occupied by live HTML text; never crop or fade the artwork itself. */
+.dashboard-card::after {
+  content: ''; position: absolute; z-index: -1; inset: 35% 0 0; pointer-events: none;
+  background: linear-gradient(0deg, #031a2dfc 1%, #031a2df0 17%, #031a2dba 46%, transparent 100%);
+}
+.dashboard-card-icon { display: grid; place-items: center; align-self: flex-start; width: 2.4rem; height: 2.4rem; color: #36ddff; filter: drop-shadow(0 0 6px #00bfff66); }
+.dashboard-card-icon svg { width: 2.15rem; height: 2.15rem; stroke-width: 2.2; }
+.dashboard-card-copy { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: .43rem .25rem; margin-top: auto; text-shadow: 0 2px 6px #011525; }
+.dashboard-card-copy :is(h2,h3) { grid-column: 1 / -1; color: #fff; font-size: clamp(1.12rem, 1.6vw, 1.6rem); font-weight: 850; line-height: 1.07; letter-spacing: -.028em; text-wrap: pretty; }
+.dashboard-card--reakcje-ruchowe .dashboard-card-copy :is(h2,h3), .dashboard-card--tablice-schultego .dashboard-card-copy :is(h2,h3) { max-width: 10ch; }
+.dashboard-card-copy p { color: #e6f1fb; font-size: clamp(.74rem, .98vw, 1rem); line-height: 1.24; }
+.dashboard-card-arrow { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; flex: 0 0 auto; border: 1.5px solid #55d5ff; border-radius: 50%; color: #fff; background: #04263cc9; box-shadow: 0 0 8px #15a7ef29; }
+.dashboard-card-arrow svg { width: 1.35rem; height: 1.35rem; stroke-width: 2.4; }
+
+.dashboard-information { display: grid; gap: var(--dash-gap); }
+.dashboard-panel { display: grid; grid-template-rows: auto 1fr auto; gap: .65rem; min-width: 0; min-height: 13.55rem; padding: 1.1rem 1.65rem; border: 1.4px solid #61c6ef; border-radius: var(--dash-radius); background: radial-gradient(ellipse at 50% 0%, #0c466a, #062c48 52%, #041f36 100%); box-shadow: inset 0 1px 14px #43caff24, 0 0 11px #18aaff1b; }
+.dashboard-panel-body { min-width: 0; border-top: 1px solid #2f7697; padding-top: .75rem; }
+.dashboard-panel p { color: var(--dash-muted); font-size: .98rem; line-height: 1.55; }
+.dashboard-panel-links { display: flex; flex-wrap: wrap; align-self: end; column-gap: 1.3rem; }
+.dashboard-panel-links a, .proposals-panel header a { display: inline-flex; align-items: center; gap: .3rem; min-height: 2rem; color: #c5f5ff; font-size: .92rem; font-weight: 700; }
+.dashboard-panel-links a:hover, .proposals-panel header a:hover { color: #fff; text-decoration: underline; }
+.recent-sessions { display: grid; gap: .38rem; }
+.recent-sessions li { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .55rem; border-bottom: 1px solid #226485; padding-bottom: .36rem; font-size: .91rem; }
+.recent-sessions li:last-child { border-bottom: 0; }
+.recent-sessions svg { color: #6bea53; }
+.recent-sessions li span { overflow-wrap: anywhere; }
+.recent-sessions time { color: var(--dash-muted); font-size: .75rem; }
+
+.proposals-panel { grid-template-rows: auto 1fr; min-height: 11.15rem; padding: 1.05rem 1.5rem 1.3rem; }
+.proposals-panel header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; }
+.dashboard-proposals { display: grid; gap: 1.15rem; align-items: stretch; }
+.dashboard-proposals li { min-width: 0; }
+.dashboard-proposals a { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 1rem; height: 100%; min-height: 5.3rem; padding: .8rem 1.25rem; border: 1.3px solid #56b5dc; border-radius: .95rem; color: #fff; background: linear-gradient(155deg,#0b3c5b,#06243d); box-shadow: inset 0 1px 9px #35b5e02b; font-size: clamp(.93rem,1.08vw,1.12rem); font-weight: 650; line-height: 1.28; }
+.dashboard-proposals a:hover { border-color: #b1f1ff; background: #0e4b6c; }
+.dashboard-proposals a svg:first-child { width: 2.8rem; height: 2.8rem; color: #42d9ff; stroke-width: 1.75; }
+.dashboard-proposals a svg:last-child { width: 1.5rem; height: 1.5rem; color: #57dfff; stroke-width: 2.4; }
+
+/* Mobile navigation: full-size icons and readable labels, no clipped touch targets. */
+.mobile-navigation { position: fixed; z-index: 6; inset: auto 0 0; border-top: 1px solid #3c96b9; padding: .3rem max(.3rem,env(safe-area-inset-right)) max(.3rem,env(safe-area-inset-bottom)) max(.3rem,env(safe-area-inset-left)); background: linear-gradient(180deg,#0a2c46,#04192c); box-shadow: 0 -.3rem 1.2rem #020b1780; }
+.mobile-navigation ul { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); width: min(100%,36rem); margin-inline: auto; }
+.mobile-navigation a, .mobile-navigation button { display: grid; align-content: center; justify-items: center; gap: .3rem; width: 100%; min-height: 4.15rem; padding: .3rem .1rem; border-radius: .75rem; color: #e1e9f5; font-size: .76rem; font-weight: 750; line-height: 1.15; }
+.mobile-navigation svg { width: 1.65rem; height: 1.65rem; stroke-width: 1.85; }
+.mobile-navigation :is(a,button):is(:hover,[aria-current]) { color: #a4f5ff; background: #124562; }
+.mobile-navigation :focus-visible { outline-offset: -2px; }
+.more-sheet { width: min(100%,34rem); max-width: none; max-height: calc(100dvh - env(safe-area-inset-top) - .75rem); margin: auto auto 0; overflow: auto; border: 1px solid #68cff4; border-radius: 1.2rem 1.2rem 0 0; padding: 0; color: #eaf3ff; background: #08283f; }
+.more-sheet::backdrop { background: #020b17b8; }
+body:has(.more-sheet[open]) { overflow: hidden; }
+.more-sheet-content { display: grid; gap: .75rem; padding: .95rem max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left)); }
+.more-sheet header { display: flex; align-items: center; justify-content: space-between; gap: .7rem; }
+.more-sheet h2 { font-size: 1.3rem; font-weight: 800; }
+.more-sheet nav ul { display: grid; gap: .4rem; }
+.more-sheet nav a { display: flex; align-items: center; gap: .7rem; min-height: 48px; border: 1px solid #397f9f; border-radius: .65rem; padding: .55rem .8rem; font-size: .98rem; font-weight: 700; }
+.more-sheet nav a:is(:hover,[aria-current]) { border-color: var(--dash-accent); background: #10425d; }
+.more-sheet nav a svg { color: var(--dash-accent); flex: 0 0 auto; }
+.nav-soon { margin-left: auto; color: #adc5d8; font-size: .69rem; font-weight: 650; }
+
+@media (min-width: 35rem) {
+  .app.app-frame { --dash-gap: 1.2rem; }
+  .app-workspace .shell { padding-inline: max(1.5rem,env(safe-area-inset-left)) max(1.5rem,env(safe-area-inset-right)); }
+  .profile-label { display: grid; }
+  .dashboard-proposals { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 64rem) {
+  .app.app-frame { display: grid; grid-template-columns: clamp(17.2rem,20vw,20.95rem) minmax(0,1fr); --dash-gap: 1.25rem; }
+  .app-workspace .shell { padding-inline: clamp(1.5rem,1.55vw,1.7rem); }
+  .app-workspace .site-main { padding-top: 1.55rem; padding-bottom: 2.5rem; }
+  .desktop-rail { display: block; border-right: 1px solid #3482a9; background: radial-gradient(ellipse at 23% 92%,#07456f,#04233c 42%,#021729 100%); }
+  .desktop-rail-inner { position: sticky; top: 0; max-height: 100dvh; overflow-y: auto; padding: 1.9rem 1.25rem; }
+  .desktop-rail .app-brand { margin: 0 auto 3.35rem; gap: .8rem; }
+  .desktop-rail .app-brand img { width: 6.55rem; height: 6.55rem; }
+  .desktop-rail .brand-wordmark > span { font-size: 2.55rem; }
+  .desktop-rail .brand-wordmark small { font-size: .72rem; }
+  .desktop-navigation { display: grid; gap: 1.12rem; }
+  .desktop-navigation ul { display: grid; gap: .32rem; }
+  .desktop-navigation ul + ul { padding-top: .95rem; border-top: 1px solid #367ea0; }
+  .desktop-navigation a { display: flex; align-items: center; gap: .9rem; min-height: 3.32rem; border: 1px solid transparent; border-radius: .8rem; padding: .35rem .85rem; color: #eef5fc; font-weight: 600; font-size: clamp(.99rem,1.14vw,1.24rem); line-height: 1.2; }
+  .desktop-navigation a svg { width: 1.95rem; height: 1.95rem; flex: 0 0 auto; stroke-width: 1.8; }
+  .desktop-navigation a:hover { background: #0e3955; }
+  .desktop-navigation a[aria-current] { border-color: #2ed6ff; background: linear-gradient(110deg,#127ba9,#075078 60%,#06324d); box-shadow: 0 0 14px #18c8f76a,inset 0 0 9px #40e3ff3a; }
+  .desktop-navigation a[aria-current] svg { color: #c2faff; }
+  .mobile-navigation, .mobile-brand { display: none; }
+  .app-header { display: flex; justify-content: space-between; gap: 1.5rem; min-height: 6.25rem; padding-block: .7rem; border-bottom: 1px solid #357f9d; }
+  .app-page-title { grid-area: auto; gap: 1.25rem; margin: 0; padding: 0; border: 0; font-size: clamp(1.6rem,2.1vw,2.15rem); }
+  .app-page-title svg { width: 2.35rem; height: 2.35rem; }
+  .profile-avatar { width: 3.35rem; height: 3.35rem; }
+  .profile-label { display: grid; }
+  .dashboard-information { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .dashboard-section-title { margin-bottom: 1.5rem; }
+  .dashboard { gap: 1.55rem; }
+  .dashboard-card { min-height: 14.15rem; }
+  .dashboard-panel { min-height: 13.95rem; }
+  .proposals-panel { min-height: 11.15rem; }
+}
+@media (min-width: 35rem) and (max-width: 63.999rem) {
+  .dashboard-information { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .dashboard-card { min-height: 14rem; }
+  .dashboard-panel { min-height: 12.6rem; padding-inline: 1.1rem; }
+  .dashboard-panel .dashboard-heading { font-size: clamp(1.13rem,2.6vw,1.45rem); }
+  .dashboard-panel .dashboard-heading svg { width: 1.65rem; height: 1.65rem; }
+}
+@media (max-width: 34.999rem) {
+  .app-workspace .shell { padding-inline: .85rem; }
+  .app-header { padding-top: max(.65rem,env(safe-area-inset-top)); }
+  .app-brand { gap: .62rem; }
+  .app-brand img { width: 3.35rem; height: 3.35rem; }
+  .brand-wordmark > span { font-size: 1.6rem; }
+  .brand-wordmark small { font-size: .54rem; }
+  .app-page-title { font-size: 1.45rem; }
+  .dashboard { gap: 1.2rem; }
+  .dashboard-heading { gap: .6rem; font-size: 1.27rem; }
+  .dashboard-heading svg { width: 1.7rem; height: 1.7rem; }
+  .dashboard-section-title { margin-bottom: .82rem; }
+  .dashboard-cards { gap: .7rem; }
+  .dashboard-card { min-height: 13.1rem; padding: .65rem .68rem .75rem; border-radius: .95rem; }
+  .dashboard-card-icon { width: 1.95rem; height: 1.95rem; }
+  .dashboard-card-icon svg { width: 1.8rem; height: 1.8rem; }
+  .dashboard-card-copy { gap: .4rem .2rem; }
+  .dashboard-card-copy :is(h2,h3) { font-size: clamp(1.03rem,4.35vw,1.23rem); line-height: 1.07; }
+  .dashboard-card-copy p { font-size: clamp(.69rem,2.85vw,.8rem); line-height: 1.28; }
+  .dashboard-card-arrow { width: 1.8rem; height: 1.8rem; }
+  .dashboard-card-arrow svg { width: 1.1rem; height: 1.1rem; }
+  .dashboard-panel { min-height: 10.8rem; padding: .95rem 1.05rem; }
+  .dashboard-panel p { font-size: .88rem; }
+  .dashboard-panel .dashboard-heading { font-size: 1.23rem; }
+  .dashboard-panel .dashboard-heading svg { width: 1.65rem; height: 1.65rem; }
+  .proposals-panel { min-height: 0; padding: 1.05rem; }
+  .proposals-panel header { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: .55rem; }
+  .proposals-panel header .dashboard-heading { font-size: 1.12rem; line-height: 1.25; }
+  .proposals-panel header .dashboard-heading svg { width: 1.55rem; height: 1.55rem; }
+  .proposals-panel header a { font-size: .83rem; justify-self: end; max-width: 7rem; text-align: right; }
+  .dashboard-proposals { gap: .72rem; }
+  .dashboard-proposals a { min-height: 4.7rem; padding: .65rem .85rem; gap: .7rem; font-size: .93rem; }
+  .dashboard-proposals a svg:first-child { width: 2.25rem; height: 2.25rem; }
+  .dashboard-proposals a svg:last-child { width: 1.35rem; height: 1.35rem; }
+}
+@media (max-width: 21rem) {
+  .app-workspace .shell { padding-inline: .62rem; }
+  .brand-wordmark > span { font-size: 1.42rem; }
+  .brand-wordmark small { font-size: .49rem; }
+  .app-brand img { width: 3rem; height: 3rem; }
+  .dashboard-card { min-height: 12.7rem; padding: .55rem .55rem .65rem; }
+  .dashboard-card-copy :is(h2,h3) { font-size: 1rem; }
+  .dashboard-card-copy p { font-size: .66rem; }
+  .dashboard-card-arrow { width: 1.6rem; height: 1.6rem; }
+  .mobile-navigation a, .mobile-navigation button { font-size: .66rem; }
+  .mobile-navigation svg { width: 1.48rem; height: 1.48rem; }
+}
+@media (max-width: 63.999rem) { html { scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .dashboard-card { transition: none; } }
+
+@media (min-width: 75rem) { .dashboard-cards { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+/* The brand must never be clipped when the desktop rail is narrower. */
+@media (min-width: 64rem) and (max-width: 90rem) {
+  .desktop-rail .app-brand { gap: .65rem; }
+  .desktop-rail .app-brand img { width: 4.7rem; height: 4.7rem; }
+  .desktop-rail .brand-wordmark > span { font-size: 2.08rem; }
+  .desktop-rail .brand-wordmark small { font-size: .58rem; }
+  .desktop-navigation a { gap: .65rem; padding-inline: .65rem; font-size: .98rem; }
+  .desktop-navigation a svg { width: 1.65rem; height: 1.65rem; }
+}
+
+/* 05D.4 — precise visual refinements; no changes to training state or navigation logic. */
+.app.app-frame { --dash-text: #f7fbff; --dash-muted: #d3e2f0; }
+.brand-wordmark > span {
+  font-family: var(--font-display), 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -.025em;
+  line-height: .87;
+}
+.brand-wordmark small { font-weight: 650; letter-spacing: -.012em; }
+.header-actions { grid-area: 1 / 2; display: flex; align-items: center; justify-content: flex-end; gap: .85rem; min-width: 0; }
+.header-notification { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; flex: 0 0 auto; color: #f0f9ff; opacity: .9; }
+.header-notification svg { width: 1.8rem; height: 1.8rem; }
+.header-divider { width: 1px; height: 2.65rem; background: #64bbdf; opacity: .75; flex: 0 0 auto; }
+.profile-link { gap: .85rem; margin: 0; }
+.profile-label { text-align: left; }
+.profile-label strong { font-size: 1.1rem; line-height: 1.2; }
+.profile-label small { font-size: .88rem; line-height: 1.25; }
+.ranking-placeholder { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; min-height: 2.55rem; padding: .3rem .85rem; border: 1px solid #6ab9e6; border-radius: .75rem; background: linear-gradient(120deg,#0b3e62,#082a49); color: #e7f7ff; font-size: .96rem; font-weight: 750; white-space: nowrap; }
+.dashboard-card-icon { width: 2.6rem; height: 2.6rem; }
+.dashboard-card-icon svg { width: 2.25rem; height: 2.25rem; stroke-width: 1.9; }
+.dashboard-card-copy :is(h2,h3) { font-size: clamp(1.23rem,1.72vw,1.72rem); line-height: 1.06; }
+.dashboard-card-copy p { font-size: clamp(.8rem,1vw,1.04rem); }
+.dashboard-panel .dashboard-heading { font-size: clamp(1.42rem,1.75vw,1.85rem); }
+.dashboard-proposals a { font-size: clamp(1.04rem,1.14vw,1.22rem); font-weight: 720; }
+.dashboard-panel-links a, .proposals-panel header a { font-size: .98rem; }
+.desktop-navigation a svg, .mobile-navigation svg { stroke-linejoin: round; }
+@media (min-width: 64rem) {
+  .app-header { gap: 1rem; }
+  .header-actions { grid-area: auto; gap: 1.2rem; }
+  .app-page-title { font-size: clamp(1.5rem,1.8vw,1.95rem); }
+  .desktop-rail .brand-wordmark > span { font-size: 2.6rem; }
+  .desktop-navigation a { font-size: clamp(1.04rem,1.14vw,1.25rem); }
+  .desktop-navigation a svg { width: 2rem; height: 2rem; }
+  .dashboard-card { min-height: 14.4rem; }
+  .dashboard-proposals a { min-height: 5.55rem; }
+}
+@media (min-width: 64rem) and (max-width: 90rem) {
+  .desktop-rail .brand-wordmark > span { font-size: 2.1rem; }
+  .desktop-navigation a { font-size: 1.02rem; }
+  .desktop-navigation a svg { width: 1.72rem; height: 1.72rem; }
+  .header-actions { gap: .75rem; }
+  .profile-label strong { font-size: .96rem; }
+  .profile-label small { font-size: .77rem; }
+  .ranking-placeholder { font-size: .85rem; padding-inline: .55rem; }
+}
+@media (max-width: 63.999rem) {
+  .header-actions { gap: .42rem; }
+  .header-divider, .ranking-placeholder { display: none; }
+  .header-notification { width: 2.2rem; height: 2.4rem; }
+  .header-notification svg { width: 1.5rem; height: 1.5rem; }
+  .profile-avatar { width: 2.5rem; height: 2.5rem; }
+  .profile-label { display: grid; }
+  .profile-label strong { font-size: .82rem; }
+  .profile-label small { font-size: .67rem; }
+  .app-header { gap: .35rem; }
+  .mobile-navigation a, .mobile-navigation button { font-size: .79rem; }
+  .mobile-navigation svg { width: 1.83rem; height: 1.83rem; }
+}
+@media (max-width: 34.999rem) {
+  .app-brand img { width: 3.2rem; height: 3.2rem; }
+  .brand-wordmark > span { font-size: 1.57rem; }
+  .brand-wordmark small { font-size: .52rem; }
+  .dashboard-card { min-height: 13.45rem; }
+  .dashboard-card-icon { width: 2.15rem; height: 2.15rem; }
+  .dashboard-card-icon svg { width: 1.95rem; height: 1.95rem; }
+  .dashboard-card-copy :is(h2,h3) { font-size: clamp(1.08rem,4.6vw,1.3rem); }
+  .dashboard-card-copy p { font-size: clamp(.73rem,2.95vw,.86rem); }
+  .dashboard-panel .dashboard-heading { font-size: 1.26rem; }
+  .proposals-panel header .dashboard-heading { font-size: 1.18rem; }
+  .dashboard-proposals a { font-size: .99rem; }
+  .mobile-navigation a, .mobile-navigation button { font-size: .76rem; }
+  .mobile-navigation svg { width: 1.72rem; height: 1.72rem; }
+}
+@media (max-width: 24rem) {
+  .profile-label { display: none; }
+  .header-actions { gap: .1rem; }
+}
+@media (max-width: 21rem) {
+  .dashboard-card { min-height: 12.95rem; }
+  .dashboard-card-copy :is(h2,h3) { font-size: 1.05rem; }
+  .dashboard-card-copy p { font-size: .68rem; }
+  .mobile-navigation a, .mobile-navigation button { font-size: .69rem; }
+  .mobile-navigation svg { width: 1.55rem; height: 1.55rem; }
+}
+
+/* 05D desktop fidelity pass — the approved 1672×941 desktop layout is the
+   geometry reference. Mobile is deliberately unchanged in this pass. */
+@media (min-width: 64rem) {
+  .desktop-rail-inner { padding-top: 1.9rem; padding-inline: 1.25rem; }
+  .desktop-rail .app-brand { margin-bottom: 2.6rem; gap: .75rem; }
+  .desktop-rail .app-brand img { width: 6.5rem; height: 6.5rem; }
+  .desktop-rail .brand-wordmark > span { font-size: 2.7rem; line-height: .82; letter-spacing: -.025em; }
+  .desktop-rail .brand-wordmark small { font-size: .73rem; }
+  .desktop-navigation { gap: .85rem; }
+  .desktop-navigation a { min-height: 3.55rem; gap: 1.3rem; padding-inline: 1.6rem; font-family: var(--font-display); font-size: 1.48rem; font-weight: 700; }
+  .desktop-navigation a svg { width: 2.35rem; height: 2.35rem; stroke-width: 1.75; }
+  .desktop-navigation ul + ul { padding-top: .9rem; }
+  .app-header { min-height: 6.3rem; }
+  .app-page-title { font-size: 2.15rem; gap: 1.25rem; }
+  .app-page-title svg { width: 2.5rem; height: 2.5rem; }
+  .profile-label strong { font-size: 1.27rem; }
+  .profile-label small { font-size: 1.04rem; }
+  .profile-avatar { width: 3.6rem; height: 3.6rem; }
+  .ranking-placeholder { min-height: 2.85rem; font-size: 1.06rem; }
+  .dashboard-heading { font-size: 1.91rem; gap: 1rem; letter-spacing: -.027em; }
+  .dashboard-heading svg { width: 2.5rem; height: 2.5rem; }
+  .dashboard-section-title { margin-bottom: 1rem; }
+  .dashboard-card { min-height: 14.15rem; padding: 1rem 1.25rem 1.05rem; }
+  .dashboard-card-icon { width: 2.8rem; height: 2.8rem; }
+  .dashboard-card-icon svg { width: 2.55rem; height: 2.55rem; stroke-width: 1.9; }
+  .dashboard-card-copy :is(h2,h3) { font-family: var(--font-sans); font-size: clamp(1.38rem, 1.57vw, 1.7rem); font-weight: 820; line-height: 1.03; }
+  .dashboard-card-copy p { font-size: clamp(.85rem, .98vw, 1.03rem); line-height: 1.15; }
+  .dashboard-card-arrow { width: 2.35rem; height: 2.35rem; }
+  .dashboard-panel { min-height: 13.95rem; padding: 1rem 1.65rem 1.1rem; }
+  .dashboard-panel .dashboard-heading { font-size: 1.88rem; }
+  .dashboard-panel-body { padding-top: .65rem; }
+  .dashboard-panel p { font-size: 1.1rem; }
+  .dashboard-panel-links a, .proposals-panel header a { font-size: 1.02rem; }
+  .proposals-panel { min-height: 11.15rem; padding: .8rem 1.5rem 1.35rem; }
+  .proposals-panel .dashboard-heading { font-size: 1.84rem; }
+  .dashboard-proposals { gap: 1.3rem; }
+  .dashboard-proposals a { min-height: 5.25rem; padding: .7rem 1.25rem; gap: 1.2rem; font-size: 1.21rem; font-weight: 660; }
+  .dashboard-proposals a svg:first-child { width: 3rem; height: 3rem; }
+  .dashboard-proposals a svg:last-child { width: 1.65rem; height: 1.65rem; }
+}
+@media (min-width: 64rem) and (max-width: 90rem) {
+  .desktop-rail .app-brand img { width: 5.2rem; height: 5.2rem; }
+  .desktop-rail .brand-wordmark > span { font-size: 2.15rem; }
+  .desktop-rail .brand-wordmark small { font-size: .61rem; }
+  .desktop-navigation a { font-size: clamp(1.13rem, 1.35vw, 1.4rem); gap: .8rem; padding-inline: .85rem; }
+  .desktop-navigation a svg { width: 2rem; height: 2rem; }
+  .dashboard-heading { font-size: 1.65rem; }
+  .dashboard-panel .dashboard-heading { font-size: 1.65rem; }
+  .dashboard-proposals a { font-size: 1.02rem; }
+}
+
+/* 05D: final mobile-only layout. No changes to desktop or training engines. */
+@media (max-width: 34.999rem) {
+  .app.app-frame { --dash-gap: .7rem; }
+  .app-workspace .shell { padding-inline: clamp(.65rem, 3vw, .95rem); }
+  .app-workspace .site-main { padding-top: .8rem; padding-bottom: calc(var(--mobile-bar-height) + 1.5rem); }
+  .dashboard { gap: 1.1rem; }
+  .dashboard-heading { font-size: clamp(1.13rem, 4.7vw, 1.35rem); }
+  .dashboard-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .dashboard-card { min-width: 0; min-height: 0; aspect-ratio: .79; padding: .68rem; border-radius: 1rem; }
+  .dashboard-card-art { width: 100%; height: auto; aspect-ratio: 1.78; object-fit: contain; object-position: center top; }
+  .dashboard-card::after { inset: 36% 0 0; background: linear-gradient(0deg,#031a2d 0%,#031a2df2 25%,#031a2db0 58%,transparent 100%); }
+  .dashboard-card-icon { width: 2rem; height: 2rem; }
+  .dashboard-card-icon svg { width: 1.85rem; height: 1.85rem; }
+  .dashboard-card-copy { gap: .32rem .2rem; }
+  .dashboard-card-copy :is(h2,h3) { font-size: clamp(.98rem, 4.2vw, 1.2rem); line-height: 1.09; overflow-wrap: normal; hyphens: none; }
+  .dashboard-card-copy p { font-size: clamp(.66rem, 2.7vw, .8rem); line-height: 1.24; overflow-wrap: break-word; }
+  .dashboard-card-arrow { width: 1.8rem; height: 1.8rem; }
+  .dashboard-card-arrow svg { width: 1.05rem; height: 1.05rem; }
+  .dashboard-panel { min-width: 0; min-height: 11rem; padding: .85rem; }
+  .dashboard-panel .dashboard-heading { font-size: clamp(.95rem, 3.7vw, 1.2rem); gap: .4rem; }
+  .dashboard-panel .dashboard-heading svg { width: 1.5rem; height: 1.5rem; }
+  .dashboard-panel p { font-size: .79rem; }
+  .proposals-panel { min-height: 0; padding: .85rem; }
+  .proposals-panel header { display: flex; flex-wrap: wrap; }
+  .dashboard-proposals { gap: .55rem; }
+  .dashboard-proposals a { min-height: 4.4rem; padding: .6rem; gap: .4rem; font-size: .8rem; }
+  .dashboard-proposals a svg:first-child { width: 1.85rem; height: 1.85rem; }
+  .dashboard-proposals a svg:last-child { width: 1rem; height: 1rem; }
+  .mobile-navigation a, .mobile-navigation button { min-height: 4rem; font-size: clamp(.63rem, 2.7vw, .76rem); touch-action: manipulation; }
+  .mobile-navigation svg { width: 1.65rem; height: 1.65rem; }
+  .mobile-navigation { padding-bottom: max(.3rem, env(safe-area-inset-bottom)); }
+}
+@media (min-width: 24rem) and (max-width: 34.999rem) {
+  .dashboard-information { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .dashboard-proposals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dashboard-proposals a { grid-template-columns: auto minmax(0, 1fr) auto; }
+}
+@media (max-width: 23.999rem) {
+  .dashboard-information { grid-template-columns: 1fr; }
+  .dashboard-proposals { grid-template-columns: 1fr; }
+  .dashboard-card { padding: .55rem; aspect-ratio: .76; }
+  .dashboard-card-copy :is(h2,h3) { font-size: .99rem; }
+  .dashboard-card-copy p { font-size: .65rem; }
+  .dashboard-proposals a { min-height: 3.4rem; }
+}
+@media (max-width: 21rem) {
+  .app-brand img { width: 2.9rem; height: 2.9rem; }
+  .brand-wordmark > span { font-size: 1.35rem; }
+  .brand-wordmark small { font-size: .46rem; }
+  .dashboard-card-copy :is(h2,h3) { font-size: .92rem; }
+  .mobile-navigation svg { width: 1.4rem; height: 1.4rem; }
+}
+
+/* 05D mobile correction based on real Android screenshots (18 Dec 2026).
+   Only presentation; no training engines, data, or desktop changes. */
+@media (max-width: 34.999rem) {
+  /* The former .79 ratio created very tall cards with a large empty band. */
+  .dashboard-card {
+    aspect-ratio: auto;
+    min-height: clamp(10.3rem, 48vw, 12.2rem);
+    padding: .6rem;
+  }
+  .dashboard-card-art {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 75%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .dashboard-card::after {
+    inset: 25% 0 0;
+    background: linear-gradient(0deg,#031a2d 0%,#031a2df5 16%,#031a2dd6 37%,#031a2d75 68%,transparent 100%);
+  }
+  .dashboard-card-copy :is(h2,h3) { font-size: clamp(.94rem, 3.8vw, 1.12rem); }
+  .dashboard-card-copy p { font-size: clamp(.64rem, 2.55vw, .76rem); }
+  .dashboard-card-arrow { width: 1.65rem; height: 1.65rem; }
+  /* A three-column proposal grid cannot fit readable Polish titles on phones. */
+  .dashboard-proposals { grid-template-columns: 1fr; gap: .55rem; }
+  .dashboard-proposals a {
+    grid-template-columns: 2rem minmax(0,1fr) 1.2rem;
+    min-height: 3.7rem;
+    padding: .55rem .75rem;
+    gap: .75rem;
+    font-size: .88rem;
+  }
+  .dashboard-proposals a svg:first-child { width: 1.85rem; height: 1.85rem; }
+  .dashboard-proposals a svg:last-child { width: 1.1rem; height: 1.1rem; }
+  .proposals-panel header { align-items: flex-start; }
+  .proposals-panel header > a { margin-left: auto; font-size: .78rem; }
+  .dashboard-panel { min-height: 9.5rem; }
+  .dashboard-panel-links { column-gap: .55rem; }
+  .dashboard-panel-links a { font-size: .78rem; }
+}
+@media (min-width: 24rem) and (max-width: 34.999rem) {
+  .dashboard-proposals { grid-template-columns: 1fr; }
+  .dashboard-information { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 23.999rem) {
+  .dashboard-proposals { grid-template-columns: 1fr; }
+}
+
+/* 05D mobile: four compact near-square training cards; full-width information and proposals. */
+@media (max-width: 34.999rem) {
+  .dashboard-cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+  .dashboard-card { aspect-ratio: 1 / 1.08; min-height: 0; padding: .55rem; border-radius: .95rem; }
+  .dashboard-card-art { position: absolute; inset: 0 0 auto; width: 100%; height: auto; aspect-ratio: 1.78; object-fit: contain; object-position: center top; }
+  .dashboard-card::after { inset: 29% 0 0; background: linear-gradient(to bottom,transparent 0%,#031a2d8c 19%,#031a2de8 52%,#031a2d 82%); }
+  .dashboard-card-icon { width: 1.65rem; height: 1.65rem; }
+  .dashboard-card-icon svg { width: 1.5rem; height: 1.5rem; }
+  .dashboard-card-copy { gap: .2rem .15rem; }
+  .dashboard-card-copy :is(h2,h3) { font-size: clamp(.88rem,3.8vw,1.08rem); line-height: 1.08; }
+  .dashboard-card-copy p { font-size: clamp(.59rem,2.5vw,.75rem); line-height: 1.15; }
+  .dashboard-card-arrow { width: 1.55rem; height: 1.55rem; }
+  .dashboard-information { grid-template-columns: minmax(0,1fr); gap: .75rem; }
+  .dashboard-information .dashboard-panel { min-height: 9.5rem; padding: .85rem 1rem; }
+  .dashboard-information .dashboard-panel .dashboard-heading { font-size: 1.1rem; }
+  .dashboard-information .dashboard-panel p { font-size: .85rem; }
+  .dashboard-proposals { grid-template-columns: minmax(0,1fr); gap: .55rem; }
+  .dashboard-proposals a { grid-template-columns: 2rem minmax(0,1fr) 1.2rem; min-height: 3.65rem; padding: .65rem .8rem; font-size: .9rem; gap: .75rem; }
+  .dashboard-proposals a span { min-width: 0; overflow-wrap: break-word; }
+  .proposals-panel header { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  .proposals-panel header > a { margin-left: auto; }
+}
+@media (max-width: 23.999rem) {
+  .dashboard-card { aspect-ratio: 1 / 1.12; min-height: 0; }
+  .dashboard-information { grid-template-columns: minmax(0,1fr); }
+  .dashboard-proposals { grid-template-columns: minmax(0,1fr); }
+}
+
+/* 05D – final mobile card readability pass, based on Android screenshots. */
+@media (max-width: 34.999rem) {
+  .dashboard-card {
+    aspect-ratio: 1 / 1.01;
+    min-height: 0;
+    padding: .62rem;
+  }
+  .dashboard-card::after {
+    inset: 30% 0 0;
+    background: linear-gradient(to bottom, transparent 0%, #031a2d70 18%, #031a2de5 50%, #031a2d 82%);
+  }
+  .dashboard-card-copy { gap: .32rem .25rem; }
+  .dashboard-card-copy :is(h2,h3) {
+    font-size: clamp(1.02rem, 4.1vw, 1.15rem);
+    line-height: 1.1;
+  }
+  .dashboard-card-copy p {
+    font-size: clamp(.78rem, 3.2vw, .87rem);
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+  .dashboard-card-arrow { width: 1.65rem; height: 1.65rem; }
+  .dashboard-card-icon { width: 1.75rem; height: 1.75rem; }
+  .dashboard-card-icon svg { width: 1.6rem; height: 1.6rem; }
+}
+@media (max-width: 23.999rem) {
+  .dashboard-card { aspect-ratio: 1 / 1.08; padding: .5rem; }
+  .dashboard-card-copy :is(h2,h3) { font-size: clamp(.95rem, 4.2vw, 1.05rem); }
+  .dashboard-card-copy p { font-size: clamp(.72rem, 3.25vw, .82rem); }
+}
+
+/* 05D mobile final polish: compact masthead, legible single-line proposals action.
+   No training card geometry, artwork, routing or state is changed. */
+@media (max-width: 34.999rem) {
+  .app-header { row-gap: .35rem; padding-top: max(.45rem, env(safe-area-inset-top)); }
+  .app-brand img { width: 2.95rem; height: 2.95rem; }
+  .brand-wordmark > span { font-size: 1.43rem; }
+  .brand-wordmark small { font-size: .49rem; }
+  .app-page-title { margin-top: 0; padding-bottom: .65rem; }
+  .app-workspace .site-main { padding-top: .9rem; }
+  .proposals-panel header { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; }
+  .proposals-panel header .dashboard-heading { flex: 1 1 auto; font-size: 1.04rem; }
+  .proposals-panel header .dashboard-heading svg { width: 1.4rem; height: 1.4rem; }
+  .proposals-panel header > a {
+    flex: 0 0 auto; margin-left: auto; max-width: none; min-height: 2.4rem;
+    font-size: .8rem; line-height: 1.2; white-space: nowrap; text-align: right;
+  }
+  .proposals-panel header > a svg { flex: 0 0 auto; }
+}
+@media (max-width: 23.999rem) {
+  .proposals-panel header .dashboard-heading { font-size: .98rem; }
+  .proposals-panel header > a { font-size: .76rem; }
+}

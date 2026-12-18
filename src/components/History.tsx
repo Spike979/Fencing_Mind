@@ -1,8 +1,5 @@
 import { History as HistoryIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { readSessions } from '../data/db'
-import { watchHistoryRefresh } from '../data/history'
-import type { TrainingSession } from '../data/model'
+import { useTrainingHistory } from '../data/use-training-history'
 import { modules } from '../modules/catalog'
 import { ReactionStats } from '../modules/ReactionStats'
 import { formatSchulteTime } from '../modules/schulte-engine'
@@ -11,23 +8,7 @@ import { BackLink, ErrorText } from './controls'
 const dateFormat = new Intl.DateTimeFormat('pl-PL', { dateStyle: 'medium', timeStyle: 'short' })
 
 export function History() {
-  const [sessions, setSessions] = useState<TrainingSession[]>()
-  const [error, setError] = useState('')
-
-  useEffect(() => {
-    let active = true
-    const stop = watchHistoryRefresh(() => {
-      readSessions().then((items) => {
-        if (active) {
-          setSessions(items)
-          setError('')
-        }
-      }).catch(() => {
-        if (active) setError('Nie udało się odczytać historii treningów.')
-      })
-    })
-    return () => { active = false; stop() }
-  }, [])
+  const { sessions, error } = useTrainingHistory()
 
   return (
     <div className="config-page">

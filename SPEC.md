@@ -2,6 +2,13 @@
 
 Prywatna aplikacja PWA do treningu koncentracji i reakcji w szermierce. Zestawy, ustawienia, rankingi i historia są przechowywane lokalnie w IndexedDB.
 
+## Ekran główny i nawigacja
+
+- Ekran główny używa jednej siatki kart. Na szerokim ekranie pokazuje cztery moduły w rzędzie, dwa równe panele informacji i pełny panel propozycji. W układzie mobilnym karty tworzą siatkę 2 × 2, a przy wąskim ekranie panele informacji układają się pionowo.
+- Karty używają ikon modułów i czterech dostarczonych ilustracji WEBP.
+- Ostatnia aktywność odczytuje trzy najnowsze sesje z historii, z uwzględnieniem jej retencji. Propozycje i katalog prowadzą do rzeczywistych modułów. Kalendarz, profil, Dziennik, Akademia Szpady i Taktyka mają stan „Wkrótce”. Historia i rankingi TOP 10 są dostępne z ekranu głównego oraz z katalogu treningów.
+- Nawigacja boczna działa od 1024 px. Pasek mobilny zawiera Start, Taktykę, Akademię, Dziennik i Więcej. Panel Więcej udostępnia Kalendarz, Profil zawodnika, Wszystkie treningi i Ustawienia. Natywny dialog obsługuje fokus, klawisz Escape i zamknięcie poza panelem. Pasek uwzględnia bezpieczny obszar u dołu, a aktywne sesje otwierają się w dialogach ponad nim.
+
 ## Reakcje ruchowe
 
 - Sesja ma od 1 do 10 rund. Czas rundy wynosi od 00:30 do 05:00, a przerwa od 00:00 do 03:00. Czas ustawia się w osobnych polach minut i sekund. Zestawy przechowują go w sekundach.

@@ -1,50 +1,145 @@
-import { ChevronRight, History, Trophy } from 'lucide-react'
-import hero from '../assets/fencer.webp'
-import { moduleIds, modules } from '../modules/catalog'
+import {
+  Brain, CalendarDays, Check, ChevronRight, Dumbbell, Footprints, Grid3X3, Target, TrendingUp, Trophy,
+} from 'lucide-react'
+import { useTrainingHistory } from '../data/use-training-history'
+import { modules } from '../modules/catalog'
+import { routeHref } from '../navigation'
+import { BackLink, ErrorText } from './controls'
+import { RunningFencerIcon, GoNoGoIcon, StopHandIcon } from './DashboardIcons'
+
+const cards = [
+  { id: 'reakcje-ruchowe', title: 'Reakcje ruchowe', description: 'Szybkość • Refleks • Decyzja', icon: RunningFencerIcon },
+  { id: 'go-no-go', title: 'GO / NO-GO', description: 'Kontrola impulsów • Selekcja', icon: GoNoGoIcon },
+  { id: 'stop-signal', title: 'STOP-SIGNAL', description: 'Zatrzymanie reakcji • Kontrola', icon: StopHandIcon },
+  { id: 'tablice-schultego', title: 'Tablice Schultego', description: 'Koncentracja • Pole widzenia', icon: Grid3X3 },
+] as const
+
+const proposals = [
+  { id: 'tablice-schultego', label: 'Koncentracja wzrokowa', icon: Grid3X3 },
+  { id: 'go-no-go', label: 'Szybkość reakcji i selekcja', icon: Target },
+  { id: 'stop-signal', label: 'Kontrola impulsów', icon: Brain },
+  { id: 'reakcje-ruchowe', label: 'Praca nóg', icon: Footprints },
+] as const
+
+const dateFormat = new Intl.DateTimeFormat('pl-PL', { dateStyle: 'short', timeStyle: 'short' })
+
+function TrainingCards({ heading: Heading = 'h3' }: { heading?: 'h2' | 'h3' }) {
+  return (
+    <ul className="dashboard-cards" role="list">
+      {cards.map(({ id, title, description, icon: Icon }) => {
+        return (
+          <li key={id}>
+            <a className={`dashboard-card dashboard-card--${id}`} href={routeHref(id)}>
+              <img className="dashboard-card-art" src={`${import.meta.env.BASE_URL}illustrations/${id}.webp`} alt="" aria-hidden="true" loading="eager" />
+              {<span className="dashboard-card-icon"><Icon size={30} strokeWidth={2.25} aria-hidden="true" /></span>}
+              <div className="dashboard-card-copy">
+                <Heading>{title}</Heading>
+                <p>{description}</p>
+                <span className="dashboard-card-arrow"><ChevronRight size={17} aria-hidden="true" /></span>
+              </div>
+            </a>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+function RecentActivity() {
+  const { sessions, error } = useTrainingHistory()
+  return (
+    <section className="dashboard-panel" aria-labelledby="activity-title">
+      <h2 className="dashboard-heading" id="activity-title"><TrendingUp aria-hidden="true" /> Ostatnia aktywność</h2>
+      <div className="dashboard-panel-body">
+        <ErrorText>{error}</ErrorText>
+        {!sessions && !error && <p role="status">Wczytywanie historii…</p>}
+        {!error && sessions?.length === 0 && <p>Brak zapisanych treningów z ostatnich 7 dni.</p>}
+        {!error && Boolean(sessions?.length) && (
+          <ul className="recent-sessions" role="list">
+            {sessions?.slice(0, 3).map((session) => (
+              <li key={session.id}>
+                <Check size={17} aria-hidden="true" />
+                <span>{modules[session.module].title}</span>
+                <time dateTime={new Date(session.completedAt).toISOString()}>{dateFormat.format(session.completedAt)}</time>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div className="dashboard-panel-links">
+        <a href="#/historia" aria-label="Historia treningów">Historia <ChevronRight size={15} aria-hidden="true" /></a>
+        <a href="#/rankingi">TOP 10 <Trophy size={15} aria-hidden="true" /></a>
+      </div>
+    </section>
+  )
+}
+
+function ProposalLinks({ all = false }: { all?: boolean }) {
+  return (
+    <ul className="dashboard-proposals" role="list">
+      {(all ? proposals : proposals.slice(0, 3)).map(({ id, label, icon: Icon }) => (
+        <li key={id}>
+          <a href={routeHref(id)}>
+            <Icon size={23} strokeWidth={1.65} aria-hidden="true" />
+            <span>{label}</span>
+            <ChevronRight size={17} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export function Home() {
   return (
-    <div className="home">
-      <section className="hero" aria-labelledby="page-title">
-        <img className="hero-photo" src={hero} alt="" width="1680" height="672" fetchPriority="high" />
-        <div className="hero-content">
-          <p className="hero-label"><span aria-hidden="true" /> Trening szermierczy</p>
-          <h1 id="page-title" tabIndex={-1}>FENCING <em>MIND</em></h1>
-          <p className="hero-subtitle">Trenuj koncentrację. Kontroluj reakcję.</p>
-        </div>
+    <div className="dashboard">
+      <section aria-labelledby="dashboard-training-title">
+        <h2 className="dashboard-heading dashboard-section-title" id="dashboard-training-title">
+          <Target aria-hidden="true" /> Moduły treningowe
+        </h2>
+        <TrainingCards />
       </section>
-
-      <section className="training" aria-labelledby="training-title">
-        <h2 id="training-title">Moduły treningowe</h2>
-        <ul className="training-grid" role="list">
-          {moduleIds.map((id) => {
-            const { title, description, icon: Icon, accent } = modules[id]
-            return (
-              <li key={id}>
-                <a className="training-card" data-accent={accent} href={`#/${id}`}>
-                  <span className="module-icon"><Icon size={28} strokeWidth={1.7} aria-hidden="true" /></span>
-                  <span className="card-copy">
-                    <span className="card-title">{title}</span>
-                    <span className="card-description">{description}</span>
-                  </span>
-                  <span className="card-arrow"><ChevronRight size={20} aria-hidden="true" /></span>
-                </a>
-              </li>
-            )
-          })}
-        </ul>
+      <div className="dashboard-information">
+        <section className="dashboard-panel" aria-labelledby="upcoming-title">
+          <h2 className="dashboard-heading" id="upcoming-title"><CalendarDays aria-hidden="true" /> Najbliższe wydarzenia</h2>
+          <div className="dashboard-panel-body"><p>Terminy zawodów i treningów pojawią się w Kalendarzu.</p></div>
+          <div className="dashboard-panel-links">
+            <a href={routeHref('kalendarz')}>Kalendarz <ChevronRight size={15} aria-hidden="true" /></a>
+          </div>
+        </section>
+        <RecentActivity />
+      </div>
+      <section className="dashboard-panel proposals-panel" aria-labelledby="proposals-title">
+        <header>
+          <h2 className="dashboard-heading" id="proposals-title"><Dumbbell aria-hidden="true" /> Propozycje treningowe</h2>
+          <a href={routeHref('propozycje')}>Pokaż wszystkie <ChevronRight size={16} aria-hidden="true" /></a>
+        </header>
+        <ProposalLinks />
       </section>
+    </div>
+  )
+}
 
-      <a className="history-link" href="#/historia">
-        <span className="history-icon"><History size={22} strokeWidth={1.8} aria-hidden="true" /></span>
-        <span>Historia treningów</span>
-        <ChevronRight className="ml-auto" size={20} aria-hidden="true" />
-      </a>
-      <a className="history-link" href="#/rankingi">
-        <span className="history-icon"><Trophy size={22} strokeWidth={1.8} aria-hidden="true" /></span>
-        <span>Rankingi TOP 10</span>
-        <ChevronRight className="ml-auto" size={20} aria-hidden="true" />
-      </a>
+export function TrainingDirectory() {
+  return (
+    <div className="dashboard">
+      <BackLink />
+      <h1 id="page-title" className="dashboard-heading" tabIndex={-1}><Target aria-hidden="true" /> Wszystkie treningi</h1>
+      <TrainingCards heading="h2" />
+      <div className="dashboard-panel-links">
+        <a href="#/historia">Historia treningów <ChevronRight size={16} aria-hidden="true" /></a>
+        <a href="#/rankingi">Rankingi TOP 10 <Trophy size={16} aria-hidden="true" /></a>
+      </div>
+    </div>
+  )
+}
+
+export function Proposals() {
+  return (
+    <div className="dashboard">
+      <BackLink />
+      <h1 id="page-title" className="dashboard-heading" tabIndex={-1}><Dumbbell aria-hidden="true" /> Propozycje treningowe</h1>
+      <ProposalLinks all />
     </div>
   )
 }

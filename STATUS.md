@@ -1,12 +1,20 @@
 # Status projektu
 
+## Etap 05D.1
+
+Lokalny podgląd obejmuje nowy ekran główny, boczne menu i mobilny pasek Start, Taktyka, Akademia, Dziennik, Więcej. Ostatnia aktywność korzysta z zapisanej historii, a propozycje prowadzą do dostępnych ćwiczeń. Profil i Kalendarz pokazują stany początkowe zgodne z zakresem etapu.
+
+Wersja `0.2.2` zawiera cztery dostarczone ilustracje WEBP i poprawki mobilne z 18 grudnia 2026 r. Wydanie korzysta z istniejącego workflow GitHub Pages oraz mechanizmu aktualizacji PWA.
+
+- Przeszły 64 testy, lint i build. W Edge sprawdzono szerokości 320, 375, 390, 768, 1280 i 1440 px, obsługę panelu Więcej, start czterech modułów, widoczność przycisków treningowych, import i eksport, historię, TOP 10 oraz działanie po odłączeniu sieci.
+
 ## Etap 05C
 
 Wersja `0.2.1` używa zatwierdzonego znaku z pliku `Fencing_Mind_icon.jpeg`. Do ikon trafił zaokrąglony kwadrat z obramowaniem i bez zewnętrznego tła. Wariant Android maskable ma własny margines ochronny. Ikony modułów treningowych oraz identyfikator, adres startowy i zakres PWA zachowano.
 
 - Przeszły 64 testy, lint i build. Sprawdzono adresy i wymiary sześciu ikon oraz strefę bezpieczną wariantu maskable.
 - Lokalny test w Edge potwierdził aktualizację `0.2.0 → 0.2.1` z zachowaniem danych, dostęp do sześciu ikon i czterech modułów offline oraz logo w nagłówku przy szerokości 320 px.
-- Etap czeka na zatwierdzenie publikacji. Odświeżanie ikony na ekranie początkowym pozostaje do sprawdzenia na fizycznych urządzeniach.
+- Etap został opublikowany w commicie `d662984`. Odświeżanie ikony na ekranie początkowym pozostaje do sprawdzenia na fizycznych urządzeniach.
 
 ## Etap 05B
 
