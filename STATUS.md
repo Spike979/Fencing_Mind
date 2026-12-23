@@ -1,5 +1,17 @@
 # Status projektu
 
+## TECH-01A — odtworzenie środowiska na nowym komputerze (23.12.2026)
+
+Kopia w `C:\work2021\Fencing_Mind` jest dostępna na lokalnym NTFS. Odczytano kod, dokumentację, audyty UI-01/UI-02, prototyp R06 oraz manifest zależności. W katalogu są `.git`, `node_modules` i `dist`; zgodności z niedostępnym oryginałem na USB nie potwierdzono. Git 2.56.1 pokazuje `main...origin/main` przy commicie `eed068d8889a98f86f55a5caa04a324579adea4a`. Drzewo robocze zawiera wcześniejsze zmiany i pliki UI-02 oraz nowe dokumenty TECH-01A; nie wykonywano operacji zapisu Git.
+
+`package.json` wymaga Node.js `>=22.18.0`, a workflow wdrożeniowy używa Node 24. Po zgodzie właściciela zainstalowano Node.js 24.24.0 z npm 11.21.3 w profilu użytkownika oraz Git 2.56.1; Node.js dodano do ścieżki użytkownika. Skopiowane `node_modules` przeszło `npm ls --depth=0 --offline`; `npm ci` nie było potrzebne do bieżących kontroli. Na nowym komputerze przeszły `npm test` (**65/65**), test harmonogramu R06 (**5/5**), `npm run lint`, `npm run typecheck` i `npm run build` (Vite 7.3.8, 1638 modułów). Serwer Vite uruchomiono pod `http://127.0.0.1:5173/`; strona główna i adres `http://127.0.0.1:5173/#/reakcje-ruchowe` zwróciły HTTP 200, a serwer udostępnił kod modułu. Automatyzacja przeglądarki nie uruchomiła się z powodu błędu pomocniczego procesu, więc nie wykonano bieżącej kontroli wizualnej.
+
+Aktualny punkt pracy i procedura przenoszenia znajdują się w `HANDOFF.md`. Zmiany TECH-01A dotyczą wyłącznie dokumentacji.
+
+## Etap UI-02 — pilotaż do oceny właściciela
+
+Wspólne tokeny wizualne wyprowadzono z zatwierdzonej strony głównej. Reakcje ruchowe używają ich na ekranie konfiguracji, w dialogach, stanach treningu i wynikach. Zasady oraz komponenty są opisane w `DESIGN_SYSTEM.md`, a materiał porównawczy i wyniki kontroli w `audits/UI-02/RAPORT.md`. Pozostałe moduły oraz środowisko R06 nie były przebudowywane. Ostateczna akceptacja wyglądu należy do właściciela; UI-03 i R07 nie rozpoczęto.
+
 ## Etap 05D.1
 
 Lokalny podgląd obejmuje nowy ekran główny, boczne menu i mobilny pasek Start, Taktyka, Akademia, Dziennik, Więcej. Ostatnia aktywność korzysta z zapisanej historii, a propozycje prowadzą do dostępnych ćwiczeń. Profil i Kalendarz pokazują stany początkowe zgodne z zakresem etapu.

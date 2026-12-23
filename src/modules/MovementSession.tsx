@@ -1,12 +1,14 @@
-import { Activity, Check, Pause, Play, Square } from 'lucide-react'
+import { Activity, Pause, Play, Square } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Modal } from '../components/controls'
+import { ResultScreen, RoundIndicator, SessionTimer } from '../components/VisualSystem'
+import { formatClock } from '../components/format-clock'
 import type { MovementSessionDetails } from '../data/model'
 import type { MovementAudio } from './movement-audio'
 import type { MovementEngine } from './movement-engine'
 import { signalColors } from './movement-model'
-import { formatClock, MovementStats } from './MovementStats'
+import { MovementStats } from './MovementStats'
 import { useWakeLock } from './use-wake-lock'
 import './movement-session.css'
 
@@ -105,7 +107,6 @@ export function MovementSession({ session, onClose }: {
     setFrame(engine.frame(now))
   }
 
-  const round = `Runda ${frame.round}/${engine.config.roundCount}`
   const signal = signalColors[frame.color]
   const exercise = engine.config.colors[frame.color].exercise.name.trim()
   const runningRound = frame.phase === 'round' && !frame.paused
@@ -115,7 +116,7 @@ export function MovementSession({ session, onClose }: {
     : 'Aby ekran pozostał aktywny, wydłuż czas jego wygaszania w ustawieniach telefonu.'
 
   return createPortal(
-    <dialog ref={dialog} className="movement-session" aria-labelledby="movement-session-title"
+    <dialog ref={dialog} className="movement-session fm-theme" aria-labelledby="movement-session-title"
       data-phase={runningRound ? 'signal' : frame.paused ? 'paused' : frame.phase}
       style={runningRound ? { backgroundColor: signal.hex } : undefined}
       onCancel={(event) => {
@@ -124,20 +125,16 @@ export function MovementSession({ session, onClose }: {
         else if (!complete && !frame.paused) pause()
       }}>
       {result ? (
-        <section className="session-summary">
-          <div className="summary-mark"><Check size={30} aria-hidden="true" /></div>
-          <h1 id="movement-session-title" tabIndex={-1}>{title}</h1>
-          <time dateTime={new Date(result.completedAt).toISOString()}>{dateFormat.format(result.completedAt)}</time>
+        <ResultScreen title={title} titleId="movement-session-title" completedAt={result.completedAt}
+          formattedDate={dateFormat.format(result.completedAt)}
+          actions={<button type="button" className="secondary-button" onClick={onClose}>Wróć do konfiguracji</button>}>
           <MovementStats details={result.movement} elapsedMs={result.elapsedMs} />
-          <div className="summary-actions">
-            <button type="button" className="secondary-button" onClick={onClose}>Wróć do konfiguracji</button>
-          </div>
-        </section>
+        </ResultScreen>
       ) : (
         <div className="session-layout">
           <header className="session-header">
-            <span>{frame.phase === 'rest' ? `Po rundzie ${frame.round}/${engine.config.roundCount}` : round}</span>
-            {frame.phase === 'round' && <span className="round-clock" role="timer" aria-label="Czas do końca rundy">{formatClock(frame.secondsLeft)}</span>}
+            <RoundIndicator current={frame.round} total={engine.config.roundCount} after={frame.phase === 'rest'} />
+            {frame.phase === 'round' && <SessionTimer placement="round" label="Czas do końca rundy">{formatClock(frame.secondsLeft)}</SessionTimer>}
           </header>
           {runningRound ? (
             <div className="session-center signal-copy" aria-live="polite">
@@ -150,7 +147,7 @@ export function MovementSession({ session, onClose }: {
               {frame.paused && <Pause size={28} aria-hidden="true" />}
               {!frame.paused && <Activity size={26} aria-hidden="true" />}
               <h1 id="movement-session-title">{title}</h1>
-              {frame.phase === 'rest' && <div className="rest-clock" role="timer" aria-label="Czas do końca przerwy">{formatClock(frame.secondsLeft)}</div>}
+              {frame.phase === 'rest' && <SessionTimer placement="rest" label="Czas do końca przerwy">{formatClock(frame.secondsLeft)}</SessionTimer>}
               {frame.phase === 'rest' && <p>Następna: runda {frame.round + 1}/{engine.config.roundCount}</p>}
               {frame.paused && backgroundPause && <p>Trening wstrzymano po przejściu aplikacji w tło.</p>}
             </div>
@@ -171,7 +168,7 @@ export function MovementSession({ session, onClose }: {
         </div>
       )}
       {confirm && (
-        <Modal title="Zakończyć trening?" onClose={() => setConfirm(false)}>
+        <Modal visualSystem title="Zakończyć trening?" onClose={() => setConfirm(false)}>
           <p>Przerwiesz bieżącą sesję. Jej przebieg zostanie odrzucony.</p>
           <div className="preset-actions">
             <button type="button" className="secondary-button" onClick={() => setConfirm(false)}>Anuluj</button>

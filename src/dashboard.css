@@ -1,16 +1,16 @@
 /* Fencing Mind 05D — coherent responsive visual system.
    Decorative art is independent of text, borders, buttons and interactive controls. */
 .app.app-frame {
-  --dash-bg: #031a2d;
-  --dash-panel: #06253f;
-  --dash-rail: #03172a;
-  --dash-line: #5cbde9;
-  --dash-line-soft: #245c7d;
-  --dash-accent: #34d7fb;
-  --dash-text: #f5faff;
-  --dash-muted: #c6d7e9;
-  --dash-radius: 1.15rem;
-  --dash-gap: 1.25rem;
+  --dash-bg: var(--fm-canvas);
+  --dash-panel: var(--fm-surface);
+  --dash-rail: var(--fm-rail);
+  --dash-line: var(--fm-line-strong);
+  --dash-line-soft: var(--fm-line-soft);
+  --dash-accent: var(--fm-accent);
+  --dash-text: var(--fm-text);
+  --dash-muted: var(--fm-muted);
+  --dash-radius: var(--fm-radius);
+  --dash-gap: var(--fm-space);
   --mobile-bar-height: calc(4.85rem + env(safe-area-inset-bottom));
   min-height: 100dvh;
   color: var(--dash-text);

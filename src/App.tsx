@@ -16,6 +16,7 @@ import { holdTrainingRoute } from './modules/training-navigation'
 import { isPlannedRoute, plannedPages, type PlannedRoute, type Route } from './navigation'
 import { usePwa } from './pwa'
 import './dashboard.css'
+import './design-system.css'
 
 const pages = {
   '': Home,

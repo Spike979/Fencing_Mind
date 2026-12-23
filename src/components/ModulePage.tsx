@@ -2,6 +2,8 @@ import { Play } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { modules, type ModuleId } from '../modules/catalog'
 import { BackLink, ErrorText, Modal } from './controls'
+import { RunningFencerIcon } from './DashboardIcons'
+import { ScreenHeading } from './VisualSystem'
 
 export function ModulePage({
   module, loading, savingError, validationError, onStart, children, previewOnly = true,
@@ -15,21 +17,22 @@ export function ModulePage({
   previewOnly?: boolean
 }) {
   const { title, description, icon: Icon, accent } = modules[module]
+  const pilot = module === 'reakcje-ruchowe'
   const [notice, setNotice] = useState(false)
   const [startError, setStartError] = useState('')
   const [showValidation, setShowValidation] = useState(false)
   const [starting, setStarting] = useState(false)
 
   return (
-    <div className="config-page">
+    <div className={pilot ? 'config-page fm-theme' : 'config-page'}>
       <BackLink />
-      <header className="module-heading" data-accent={accent}>
+      {pilot ? <ScreenHeading icon={<RunningFencerIcon size={29} strokeWidth={1.7} />} title={title} description={description} /> : <header className="module-heading" data-accent={accent}>
         <span className="module-icon"><Icon size={29} strokeWidth={1.7} aria-hidden="true" /></span>
         <div>
           <h1 id="page-title" tabIndex={-1}>{title}</h1>
           <p>{description}</p>
         </div>
-      </header>
+      </header>}
       {loading ? <p className="panel" role="status">Wczytywanie konfiguracji…</p> : (
         <form className="config-form" onSubmit={async (event) => {
           event.preventDefault()
@@ -57,7 +60,7 @@ export function ModulePage({
         </form>
       )}
       {notice && (
-        <Modal title="Konfiguracja zapisana" onClose={() => setNotice(false)}>
+        <Modal title="Konfiguracja zapisana" onClose={() => setNotice(false)} visualSystem={pilot}>
           <p>Trening będzie dostępny w kolejnym etapie aplikacji.</p>
           <button className="primary-button w-full" type="button" onClick={() => setNotice(false)}>Wróć do ustawień treningu</button>
         </Modal>

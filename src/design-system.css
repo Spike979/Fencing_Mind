@@ -1,0 +1,177 @@
+/* UI-02: values taken from the approved 05D home screen. */
+:root {
+  --fm-canvas: #031a2d;
+  --fm-surface: #06253f;
+  --fm-rail: #03172a;
+  --fm-surface-raised: radial-gradient(ellipse at 50% 0%, #0c466a, #062c48 52%, #041f36 100%);
+  --fm-surface-control: #08283f;
+  --fm-line: #61c6ef;
+  --fm-line-strong: #5cbde9;
+  --fm-line-soft: #245c7d;
+  --fm-control-line: #397f9f;
+  --fm-accent: #34d7fb;
+  --fm-text: #f5faff;
+  --fm-muted: #c6d7e9;
+  --fm-radius: 1.15rem;
+  --fm-radius-control: .7rem;
+  --fm-space: 1.25rem;
+  --fm-glow: inset 0 1px 14px #43caff24, 0 0 11px #18aaff1b;
+  --fm-focus: #d6faff;
+}
+
+/* A module opts in to the shared visual system with fm-theme. Legacy screens
+   keep their current appearance until their own approved migration. */
+.fm-theme { color: var(--fm-text); }
+.fm-theme :focus-visible { outline-color: var(--fm-focus); }
+.fm-theme .back-link { color: var(--fm-muted); }
+.fm-theme .back-link:hover { color: var(--fm-text); }
+
+.fm-theme .module-heading {
+  gap: .85rem;
+  margin-block: .8rem 1.4rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--fm-line-soft);
+}
+.fm-theme .module-heading .module-icon {
+  width: 3.35rem;
+  height: 3.35rem;
+  border: 1.4px solid var(--fm-line);
+  border-radius: .85rem;
+  color: var(--fm-accent);
+  background: linear-gradient(150deg, #0b3c5b, #06243d);
+  box-shadow: 0 0 10px #009ee62a;
+}
+.fm-theme .module-heading h1 {
+  font: 800 clamp(1.65rem, 5.3vw, 2.25rem)/1.12 var(--font-sans);
+  letter-spacing: -.025em;
+  text-transform: none;
+}
+.fm-theme .module-heading p { color: var(--fm-muted); font-size: .9rem; }
+.fm-theme .config-form { gap: var(--fm-space); }
+
+.fm-theme .panel, .fm-theme.modal {
+  border: 1.4px solid var(--fm-line);
+  border-radius: var(--fm-radius);
+  background: var(--fm-surface-raised);
+  box-shadow: var(--fm-glow);
+}
+.fm-theme .panel { gap: 1rem; padding: clamp(1rem, 3.6vw, 1.4rem); }
+.fm-theme .fm-panel-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem .8rem; }
+.fm-theme .fm-panel-header h2 { display: inline-flex; align-items: center; gap: .45rem; }
+.fm-theme .fm-round-indicator { font-variant-numeric: tabular-nums; }
+.fm-theme .panel h2, .fm-theme.modal h2 {
+  color: var(--fm-text);
+  font: 800 clamp(1.16rem, 2.1vw, 1.38rem)/1.18 var(--font-sans);
+  letter-spacing: -.02em;
+  text-transform: none;
+}
+.fm-theme .panel h2 svg { color: var(--fm-accent); }
+.fm-theme .history-icon {
+  border-color: var(--fm-line);
+  border-radius: var(--fm-radius-control);
+  background: var(--fm-surface-control);
+  color: var(--fm-accent);
+}
+.fm-theme .panel p, .fm-theme.modal p, .fm-theme .panel-meta { color: var(--fm-muted); }
+.fm-theme .panel .error-text, .fm-theme.modal .error-text { color: #ffb6bc; }
+.fm-theme .color-row + .color-row, .fm-theme .signal-legend li { border-color: var(--fm-control-line); }
+.fm-theme .sequence-list li { border-color: var(--fm-control-line); background: var(--fm-surface-control); }
+
+.fm-theme .choice-field legend, .fm-theme .field-label, .fm-theme .panel .field-label {
+  color: var(--fm-text);
+  font-size: .86rem;
+  font-weight: 750;
+}
+.fm-theme .choice span {
+  border-color: var(--fm-control-line);
+  border-radius: var(--fm-radius-control);
+  background: var(--fm-surface-control);
+  color: var(--fm-muted);
+}
+.fm-theme .choice input:checked + span {
+  border-color: var(--fm-accent);
+  background: linear-gradient(125deg, #127ba9, #075078 65%, #06324d);
+  color: var(--fm-text);
+  box-shadow: inset 0 0 8px #40e3ff3a;
+}
+.fm-theme .switch-row { color: var(--fm-text); }
+.fm-theme .switch-track { border-color: var(--fm-control-line); background: var(--fm-surface-control); }
+.fm-theme input:checked + .switch-track { border-color: var(--fm-accent); background: #127ba9; }
+.fm-theme input:checked + .switch-track::before { background: var(--fm-text); }
+.fm-theme .select-control select, .fm-theme .text-input {
+  border-color: var(--fm-control-line);
+  border-radius: var(--fm-radius-control);
+  background: var(--fm-surface-control);
+  color: var(--fm-text);
+}
+.fm-theme .select-control svg, .fm-theme .duration-unit, .fm-theme .duration-divider { color: var(--fm-muted); }
+.fm-theme .movement-volume input { accent-color: var(--fm-accent); }
+.fm-theme .color-name { color: var(--fm-text); }
+
+.fm-theme .primary-button {
+  border-color: #9af0ff;
+  border-radius: var(--fm-radius-control);
+  background: var(--fm-accent);
+  color: #042232;
+}
+.fm-theme .primary-button:hover:not(:disabled) { background: #a4f5ff; }
+.fm-theme .secondary-button, .fm-theme .icon-button {
+  border-color: var(--fm-control-line);
+  border-radius: var(--fm-radius-control);
+  background: var(--fm-surface-control);
+  color: var(--fm-text);
+}
+.fm-theme .secondary-button:hover:not(:disabled), .fm-theme .icon-button:hover:not(:disabled) {
+  border-color: var(--fm-accent);
+  background: #10425d;
+}
+.fm-theme .danger-button { border-radius: var(--fm-radius-control); }
+.fm-theme .preset-notice { color: #a4f5ff; }
+
+/* Shared session presentation. The functional signal colour remains inline. */
+.movement-session.fm-theme { background: var(--fm-canvas); color: var(--fm-text); }
+.movement-session.fm-theme[data-phase="signal"] { color: #081322; }
+.movement-session.fm-theme .round-clock {
+  border-color: var(--fm-line);
+  background: var(--fm-surface-control);
+  color: var(--fm-text);
+  box-shadow: 0 0 10px #009ee62a;
+}
+.movement-session.fm-theme[data-phase="signal"] .round-clock {
+  border-color: #0b1528;
+  background: #0b1528;
+  box-shadow: none;
+}
+.movement-session.fm-theme .phase-copy { color: var(--fm-muted); }
+.movement-session.fm-theme .phase-copy svg { color: var(--fm-accent); }
+.movement-session.fm-theme .phase-copy h1, .movement-session.fm-theme .session-summary h1 {
+  color: var(--fm-text);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.06;
+  text-transform: none;
+}
+.movement-session.fm-theme .rest-clock { color: var(--fm-text); }
+.movement-session.fm-theme .summary-mark {
+  border-color: var(--fm-line);
+  background: linear-gradient(150deg, #0b3c5b, #06243d);
+  color: var(--fm-accent);
+  box-shadow: var(--fm-glow);
+}
+.movement-session.fm-theme .session-summary .movement-stats {
+  border: 1.4px solid var(--fm-line);
+  border-radius: var(--fm-radius);
+  background: var(--fm-surface-raised);
+  box-shadow: var(--fm-glow);
+}
+.movement-session.fm-theme .movement-stats dt, .movement-session.fm-theme .session-summary time { color: var(--fm-muted); }
+.movement-session.fm-theme .movement-stats dd { color: var(--fm-text); }
+.movement-session.fm-theme[data-phase="signal"] .session-pause { border-color: #0b1528; background: #0b1528; }
+.fm-theme.modal { color: var(--fm-text); }
+.fm-theme.modal::backdrop { background: #020b17b8; }
+
+@media (max-width: 430px) {
+  .fm-theme .module-heading h1 { font-size: clamp(1.55rem, 7vw, 1.9rem); }
+  .fm-theme .panel { padding: .95rem; }
+}

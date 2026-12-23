@@ -1,6 +1,7 @@
 import { Bookmark, Plus, Save, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { ErrorText, Modal, SelectField } from '../components/controls'
+import { SectionPanel } from '../components/VisualSystem'
 import { createRecordId, deletePreset, readPresets, writePreset } from '../data/db'
 import { validateMovement, type MovementConfig, type MovementPreset } from './movement-model'
 
@@ -83,8 +84,7 @@ export function MovementPresets({
   }
 
   return (
-    <section className="panel" aria-labelledby="preset-title">
-      <h2 id="preset-title" className="flex items-center gap-2"><Bookmark size={19} aria-hidden="true" /> Zestawy</h2>
+    <SectionPanel id="preset-title" title={<><Bookmark size={19} aria-hidden="true" /> Zestawy</>}>
       {!loaded && <p role="status">Wczytywanie zestawów…</p>}
       <ErrorText>{readError}</ErrorText>
       {loaded && !readError && <>
@@ -127,7 +127,7 @@ export function MovementPresets({
         {notice && <p className="preset-notice" role="status">{notice}</p>}
       </>}
       {(editing === 'new' || editing === 'existing') && (
-        <Modal title={editing === 'new' ? 'Nowy zestaw' : 'Edytuj zestaw'} onClose={() => {
+        <Modal visualSystem title={editing === 'new' ? 'Nowy zestaw' : 'Edytuj zestaw'} onClose={() => {
           if (!saving) setEditing(undefined)
         }}>
           <form className="modal-form" onSubmit={(event) => {
@@ -146,7 +146,7 @@ export function MovementPresets({
         </Modal>
       )}
       {editing === 'delete' && selected && (
-        <Modal title="Usunąć zestaw?" onClose={() => { if (!saving) setEditing(undefined) }}>
+        <Modal visualSystem title="Usunąć zestaw?" onClose={() => { if (!saving) setEditing(undefined) }}>
           <p>„{selected.name}” zostanie usunięty z zapisanych zestawów.</p>
           <ErrorText>{saveError}</ErrorText>
           <div className="preset-actions">
@@ -155,6 +155,6 @@ export function MovementPresets({
           </div>
         </Modal>
       )}
-    </section>
+    </SectionPanel>
   )
 }

@@ -1,12 +1,13 @@
 import { ArrowDown, ArrowUp, Minus, Plus, X } from 'lucide-react'
-import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Choices, SelectField, Toggle } from '../components/controls'
 import { TrainingSoundFields } from '../components/TrainingSoundFields'
+import { SectionPanel } from '../components/VisualSystem'
 import {
   activeColors, colorIds, exercises, formatSeconds, intervalLimits, intervalStepMs, roundLimits, setColorActive, signalColors,
   type ExerciseAssignment, type IntervalRange, type MovementConfig, type SignalColor,
 } from './movement-model'
-import { formatClock } from './MovementStats'
+import { TimeField } from '../components/TimeField'
 
 interface ConfigFields {
   config: MovementConfig
@@ -23,11 +24,8 @@ export function MovementColors({ config, onChange }: ConfigFields) {
   }
 
   return (
-    <section className="panel" aria-labelledby="movement-colors">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="movement-colors">Kolory i ćwiczenia</h2>
-        <span className="panel-meta">{activeColors(config).length} z 8 aktywnych</span>
-      </div>
+    <SectionPanel id="movement-colors" title="Kolory i ćwiczenia"
+      trailing={<span className="panel-meta">{activeColors(config).length} z 8 aktywnych</span>}>
       <div className="color-list">
         {colorIds.map((color) => {
           const label = signalColors[color].label
@@ -61,7 +59,7 @@ export function MovementColors({ config, onChange }: ConfigFields) {
           )
         })}
       </div>
-    </section>
+    </SectionPanel>
   )
 }
 
@@ -76,8 +74,7 @@ export function MovementOrder({ config, onChange }: ConfigFields) {
   }
 
   return (
-    <section className="panel" aria-labelledby="movement-order">
-      <h2 id="movement-order">Kolejność sygnałów</h2>
+    <SectionPanel id="movement-order" title="Kolejność sygnałów">
       <Choices name="signal-order" label="Tryb kolejności" value={config.order}
         options={[{ value: 'random', label: 'Losowa' }, { value: 'sequence', label: 'Własna sekwencja' }]}
         onChange={(order) => onChange({ ...config, order })} />
@@ -129,7 +126,7 @@ export function MovementOrder({ config, onChange }: ConfigFields) {
           )}
         </div>
       )}
-    </section>
+    </SectionPanel>
   )
 }
 
@@ -141,8 +138,7 @@ export function MovementTiming({
 }) {
   const bounds = [['minMs', 'Odstęp minimalny'], ['maxMs', 'Odstęp maksymalny']] as const
   return (
-    <section className="panel" aria-labelledby="movement-timing">
-      <h2 id="movement-timing">Odstępy między sygnałami</h2>
+    <SectionPanel id="movement-timing" title="Odstępy między sygnałami">
       <div className="timing-grid">
         {bounds.map(([bound, label]) => {
           const value = interval[bound]
@@ -165,80 +161,7 @@ export function MovementTiming({
         })}
       </div>
       <p>Odstępy są losowane z krokiem 0,1&nbsp;s.</p>
-    </section>
-  )
-}
-
-const durationParts = [['minutes', 'Minuty', 'min'], ['seconds', 'Sekundy', 'sek']] as const
-type DurationParts = Record<(typeof durationParts)[number][0], string>
-
-function DurationField({ label, value, range, onChange }: {
-  label: string
-  value: number
-  range: readonly [number, number]
-  onChange: (value: number) => void
-}) {
-  const [parts, setParts] = useState<DurationParts>(() => {
-    const [minutes, seconds] = formatClock(value).split(':')
-    return { minutes, seconds }
-  })
-  const [error, setError] = useState('')
-  const secondsField = useRef<HTMLInputElement>(null)
-  const errorId = useId()
-  const [min, max] = range
-
-  useLayoutEffect(() => {
-    secondsField.current?.setCustomValidity(error)
-  }, [error])
-
-  function update(part: keyof DurationParts, text: string) {
-    if (!/^\d{0,2}$/.test(text)) return
-    const next = { ...parts, [part]: text }
-    setParts(next)
-
-    const seconds = Number(next.seconds)
-    if (seconds > 59) {
-      setError('Wpisz od 0 do 59 sekund.')
-      return
-    }
-
-    const total = Number(next.minutes) * 60 + seconds
-    const complete = next.minutes !== '' && next.seconds !== ''
-    if (complete && (total < min || total > max)) {
-      setError(`Ustaw czas od ${formatClock(min)} do ${formatClock(max)}.`)
-      return
-    }
-
-    setError('')
-    if (complete && total !== value) onChange(total)
-  }
-
-  return (
-    <fieldset className="duration-field">
-      <legend className="field-label">{label}</legend>
-      <div className="duration-pair">
-        {durationParts.map(([part, name, unit], index) => (
-          <div className="duration-part" key={part}>
-            {index === 1 && <span className="duration-divider" aria-hidden="true">:</span>}
-            <label>
-              <span className="sr-only">{label} — {name.toLowerCase()}</span>
-              <input ref={part === 'seconds' ? secondsField : undefined}
-                className="text-input" type="text" inputMode="numeric" pattern="[0-9]{1,2}" required
-                autoComplete="off" maxLength={2} value={parts[part]}
-                aria-invalid={Boolean(error) && part === 'seconds' ? true : undefined}
-                aria-describedby={error ? errorId : undefined}
-                onFocus={(event) => event.currentTarget.select()}
-                onChange={(event) => update(part, event.currentTarget.value)}
-                onBlur={() => setParts((current) => current[part].length === 1
-                  ? { ...current, [part]: current[part].padStart(2, '0') }
-                  : current)} />
-              <span className="duration-unit" aria-hidden="true">{unit}</span>
-            </label>
-          </div>
-        ))}
-      </div>
-      {error && <p className="error-text" id={errorId} role="alert">{error}</p>}
-    </fieldset>
+    </SectionPanel>
   )
 }
 
@@ -274,29 +197,27 @@ function RoundNumber({
 
 export function MovementRounds({ config, onChange }: ConfigFields) {
   return (
-    <section className="panel" aria-labelledby="movement-rounds">
-      <h2 id="movement-rounds">Rundy i przerwy</h2>
+    <SectionPanel id="movement-rounds" title="Rundy i przerwy">
       <div className="round-grid">
-        <DurationField label="Czas rundy" value={config.roundSeconds} range={roundLimits.roundSeconds}
+        <TimeField label="Czas rundy" value={config.roundSeconds} range={roundLimits.roundSeconds}
           onChange={(roundSeconds) => onChange({ ...config, roundSeconds })} />
-        <DurationField label="Przerwa między rundami" value={config.restSeconds} range={roundLimits.restSeconds}
+        <TimeField label="Przerwa między rundami" value={config.restSeconds} range={roundLimits.restSeconds}
           onChange={(restSeconds) => onChange({ ...config, restSeconds })} />
         <RoundNumber label="Liczba rund" value={config.roundCount} min={roundLimits.roundCount[0]}
           max={roundLimits.roundCount[1]} onChange={(roundCount) => onChange({ ...config, roundCount })} />
       </div>
-    </section>
+    </SectionPanel>
   )
 }
 
 export function MovementPresentation({ config, onChange, onTestSound }: ConfigFields & { onTestSound: () => boolean }) {
   return (
-    <section className="panel" aria-labelledby="movement-presentation">
-      <h2 id="movement-presentation">Widok i dźwięk</h2>
+    <SectionPanel id="movement-presentation" title="Widok i dźwięk">
       <Toggle label="Pokazuj nazwy ćwiczeń" checked={config.showExercise}
         onChange={(showExercise) => onChange({ ...config, showExercise })} />
       <TrainingSoundFields sound={config.sound} volume={config.volume} onTestSound={onTestSound}
         onSoundChange={(sound) => onChange({ ...config, sound })}
         onVolumeChange={(volume) => onChange({ ...config, volume })} />
-    </section>
+    </SectionPanel>
   )
 }

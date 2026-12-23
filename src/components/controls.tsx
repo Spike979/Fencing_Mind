@@ -73,11 +73,12 @@ export function SelectField({
 }
 
 export function Modal({
-  title, onClose, children,
+  title, onClose, children, visualSystem = false,
 }: {
   title: string
   onClose: () => void
   children: ReactNode
+  visualSystem?: boolean
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
 
@@ -93,7 +94,7 @@ export function Modal({
   }, [])
 
   return createPortal(
-    <dialog ref={dialog} className="modal" aria-labelledby="modal-title" onCancel={(event) => {
+    <dialog ref={dialog} className={visualSystem ? 'modal fm-theme' : 'modal'} aria-labelledby="modal-title" onCancel={(event) => {
       event.preventDefault()
       onClose()
     }}>
