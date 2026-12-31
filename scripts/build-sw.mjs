@@ -8,6 +8,8 @@ const entries = await readdir(output, { recursive: true, withFileTypes: true })
 const files = entries
   .filter((entry) => entry.isFile() && entry.name !== 'sw.js')
   .map((entry) => path.relative(path.resolve('dist'), path.join(entry.parentPath, entry.name)).split(path.sep).join('/'))
+  // R08 voice weights, WASM and music are fetched only on demand.
+  .filter(name => !name.startsWith('r08/'))
   .sort()
 
 const version = createHash('sha256').update(template)

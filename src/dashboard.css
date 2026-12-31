@@ -26,7 +26,6 @@
 
 /* Identity: the original 05C logo asset is used unchanged. */
 .app-brand { display: flex; align-items: center; gap: .75rem; min-width: 0; width: fit-content; color: #fff; }
-.app-brand img { width: 3.65rem; height: 3.65rem; flex: 0 0 auto; object-fit: contain; filter: drop-shadow(0 0 7px #0eb9ef5e); }
 .brand-wordmark { display: grid; align-content: center; gap: .22rem; min-width: 0; }
 .brand-wordmark > span { display: grid; gap: 0; width: fit-content; font-family: var(--font-display), 'Arial Narrow', sans-serif; font-size: 2rem; font-weight: 800; font-style: italic; line-height: .83; letter-spacing: .005em; text-transform: uppercase; }
 .brand-wordmark b { font-weight: 800; }
@@ -52,6 +51,18 @@
 .dashboard-section-title { margin-bottom: 1.12rem; }
 .dashboard-cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--dash-gap); }
 .dashboard-cards li { display: grid; min-width: 0; }
+/* R07.1: the warmup shortcut shares the training grid's width and row gap. */
+.dashboard-cards > .dashboard-warmup { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
+.dashboard-warmup > a span { min-width: 0; overflow-wrap: break-word; }
+.dashboard-warmup > a { position: relative; isolation: isolate; overflow: hidden; }
+.dashboard-warmup-art {
+  position: absolute; inset: -5.5556% 0 auto auto; width: auto; height: 111.1111%; max-width: 76%;
+  display: block; object-fit: cover; object-position: right center; z-index: -1; pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, #000 12%);
+}
+@media (max-width: 23.999rem) {
+  .dashboard-warmup-art { max-width: 68%; }
+}
 .dashboard-card {
   position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between;
   min-width: 0; min-height: 14.15rem; overflow: hidden; padding: 1.05rem 1.15rem;
@@ -135,9 +146,6 @@ body:has(.more-sheet[open]) { overflow: hidden; }
   .desktop-rail { display: block; border-right: 1px solid #3482a9; background: radial-gradient(ellipse at 23% 92%,#07456f,#04233c 42%,#021729 100%); }
   .desktop-rail-inner { position: sticky; top: 0; max-height: 100dvh; overflow-y: auto; padding: 1.9rem 1.25rem; }
   .desktop-rail .app-brand { margin: 0 auto 3.35rem; gap: .8rem; }
-  .desktop-rail .app-brand img { width: 6.55rem; height: 6.55rem; }
-  .desktop-rail .brand-wordmark > span { font-size: 2.55rem; }
-  .desktop-rail .brand-wordmark small { font-size: .72rem; }
   .desktop-navigation { display: grid; gap: 1.12rem; }
   .desktop-navigation ul { display: grid; gap: .32rem; }
   .desktop-navigation ul + ul { padding-top: .95rem; border-top: 1px solid #367ea0; }
@@ -152,7 +160,6 @@ body:has(.more-sheet[open]) { overflow: hidden; }
   .app-page-title svg { width: 2.35rem; height: 2.35rem; }
   .profile-avatar { width: 3.35rem; height: 3.35rem; }
   .profile-label { display: grid; }
-  .dashboard-information { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .dashboard-section-title { margin-bottom: 1.5rem; }
   .dashboard { gap: 1.55rem; }
   .dashboard-card { min-height: 14.15rem; }
@@ -160,7 +167,6 @@ body:has(.more-sheet[open]) { overflow: hidden; }
   .proposals-panel { min-height: 11.15rem; }
 }
 @media (min-width: 35rem) and (max-width: 63.999rem) {
-  .dashboard-information { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .dashboard-card { min-height: 14rem; }
   .dashboard-panel { min-height: 12.6rem; padding-inline: 1.1rem; }
   .dashboard-panel .dashboard-heading { font-size: clamp(1.13rem,2.6vw,1.45rem); }
@@ -170,7 +176,6 @@ body:has(.more-sheet[open]) { overflow: hidden; }
   .app-workspace .shell { padding-inline: .85rem; }
   .app-header { padding-top: max(.65rem,env(safe-area-inset-top)); }
   .app-brand { gap: .62rem; }
-  .app-brand img { width: 3.35rem; height: 3.35rem; }
   .brand-wordmark > span { font-size: 1.6rem; }
   .brand-wordmark small { font-size: .54rem; }
   .app-page-title { font-size: 1.45rem; }
@@ -205,7 +210,6 @@ body:has(.more-sheet[open]) { overflow: hidden; }
   .app-workspace .shell { padding-inline: .62rem; }
   .brand-wordmark > span { font-size: 1.42rem; }
   .brand-wordmark small { font-size: .49rem; }
-  .app-brand img { width: 3rem; height: 3rem; }
   .dashboard-card { min-height: 12.7rem; padding: .55rem .55rem .65rem; }
   .dashboard-card-copy :is(h2,h3) { font-size: 1rem; }
   .dashboard-card-copy p { font-size: .66rem; }
@@ -220,9 +224,6 @@ body:has(.more-sheet[open]) { overflow: hidden; }
 /* The brand must never be clipped when the desktop rail is narrower. */
 @media (min-width: 64rem) and (max-width: 90rem) {
   .desktop-rail .app-brand { gap: .65rem; }
-  .desktop-rail .app-brand img { width: 4.7rem; height: 4.7rem; }
-  .desktop-rail .brand-wordmark > span { font-size: 2.08rem; }
-  .desktop-rail .brand-wordmark small { font-size: .58rem; }
   .desktop-navigation a { gap: .65rem; padding-inline: .65rem; font-size: .98rem; }
   .desktop-navigation a svg { width: 1.65rem; height: 1.65rem; }
 }
@@ -258,14 +259,12 @@ body:has(.more-sheet[open]) { overflow: hidden; }
   .app-header { gap: 1rem; }
   .header-actions { grid-area: auto; gap: 1.2rem; }
   .app-page-title { font-size: clamp(1.5rem,1.8vw,1.95rem); }
-  .desktop-rail .brand-wordmark > span { font-size: 2.6rem; }
   .desktop-navigation a { font-size: clamp(1.04rem,1.14vw,1.25rem); }
   .desktop-navigation a svg { width: 2rem; height: 2rem; }
   .dashboard-card { min-height: 14.4rem; }
   .dashboard-proposals a { min-height: 5.55rem; }
 }
 @media (min-width: 64rem) and (max-width: 90rem) {
-  .desktop-rail .brand-wordmark > span { font-size: 2.1rem; }
   .desktop-navigation a { font-size: 1.02rem; }
   .desktop-navigation a svg { width: 1.72rem; height: 1.72rem; }
   .header-actions { gap: .75rem; }
@@ -287,7 +286,6 @@ body:has(.more-sheet[open]) { overflow: hidden; }
   .mobile-navigation svg { width: 1.83rem; height: 1.83rem; }
 }
 @media (max-width: 34.999rem) {
-  .app-brand img { width: 3.2rem; height: 3.2rem; }
   .brand-wordmark > span { font-size: 1.57rem; }
   .brand-wordmark small { font-size: .52rem; }
   .dashboard-card { min-height: 13.45rem; }
@@ -318,9 +316,6 @@ body:has(.more-sheet[open]) { overflow: hidden; }
 @media (min-width: 64rem) {
   .desktop-rail-inner { padding-top: 1.9rem; padding-inline: 1.25rem; }
   .desktop-rail .app-brand { margin-bottom: 2.6rem; gap: .75rem; }
-  .desktop-rail .app-brand img { width: 6.5rem; height: 6.5rem; }
-  .desktop-rail .brand-wordmark > span { font-size: 2.7rem; line-height: .82; letter-spacing: -.025em; }
-  .desktop-rail .brand-wordmark small { font-size: .73rem; }
   .desktop-navigation { gap: .85rem; }
   .desktop-navigation a { min-height: 3.55rem; gap: 1.3rem; padding-inline: 1.6rem; font-family: var(--font-display); font-size: 1.48rem; font-weight: 700; }
   .desktop-navigation a svg { width: 2.35rem; height: 2.35rem; stroke-width: 1.75; }
@@ -354,9 +349,6 @@ body:has(.more-sheet[open]) { overflow: hidden; }
   .dashboard-proposals a svg:last-child { width: 1.65rem; height: 1.65rem; }
 }
 @media (min-width: 64rem) and (max-width: 90rem) {
-  .desktop-rail .app-brand img { width: 5.2rem; height: 5.2rem; }
-  .desktop-rail .brand-wordmark > span { font-size: 2.15rem; }
-  .desktop-rail .brand-wordmark small { font-size: .61rem; }
   .desktop-navigation a { font-size: clamp(1.13rem, 1.35vw, 1.4rem); gap: .8rem; padding-inline: .85rem; }
   .desktop-navigation a svg { width: 2rem; height: 2rem; }
   .dashboard-heading { font-size: 1.65rem; }
@@ -397,7 +389,6 @@ body:has(.more-sheet[open]) { overflow: hidden; }
   .mobile-navigation { padding-bottom: max(.3rem, env(safe-area-inset-bottom)); }
 }
 @media (min-width: 24rem) and (max-width: 34.999rem) {
-  .dashboard-information { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
   .dashboard-proposals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .dashboard-proposals a { grid-template-columns: auto minmax(0, 1fr) auto; }
 }
@@ -410,7 +401,6 @@ body:has(.more-sheet[open]) { overflow: hidden; }
   .dashboard-proposals a { min-height: 3.4rem; }
 }
 @media (max-width: 21rem) {
-  .app-brand img { width: 2.9rem; height: 2.9rem; }
   .brand-wordmark > span { font-size: 1.35rem; }
   .brand-wordmark small { font-size: .46rem; }
   .dashboard-card-copy :is(h2,h3) { font-size: .92rem; }
@@ -460,7 +450,6 @@ body:has(.more-sheet[open]) { overflow: hidden; }
 }
 @media (min-width: 24rem) and (max-width: 34.999rem) {
   .dashboard-proposals { grid-template-columns: 1fr; }
-  .dashboard-information { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 23.999rem) {
   .dashboard-proposals { grid-template-columns: 1fr; }
@@ -529,7 +518,6 @@ body:has(.more-sheet[open]) { overflow: hidden; }
    No training card geometry, artwork, routing or state is changed. */
 @media (max-width: 34.999rem) {
   .app-header { row-gap: .35rem; padding-top: max(.45rem, env(safe-area-inset-top)); }
-  .app-brand img { width: 2.95rem; height: 2.95rem; }
   .brand-wordmark > span { font-size: 1.43rem; }
   .brand-wordmark small { font-size: .49rem; }
   .app-page-title { margin-top: 0; padding-bottom: .65rem; }
@@ -546,4 +534,71 @@ body:has(.more-sheet[open]) { overflow: hidden; }
 @media (max-width: 23.999rem) {
   .proposals-panel header .dashboard-heading { font-size: .98rem; }
   .proposals-panel header > a { font-size: .76rem; }
+}
+
+.app-brand {
+  width: 75%;
+  container-type: inline-size;
+}
+.app-brand .brand-wordmark {
+  width: 100%;
+  gap: .24rem;
+}
+.app-brand .brand-wordmark > span {
+  display: block;
+  white-space: nowrap;
+  font-size: min(20.3cqi, 3.045rem);
+  word-spacing: .045em;
+  line-height: 1;
+}
+.app-brand .brand-wordmark small {
+  font-size: min(6.96cqi, 1.044rem);
+  letter-spacing: .025em;
+}
+.app-header .app-page-title {
+  font-size: .86rem;
+  font-weight: 750;
+  gap: .6rem;
+}
+.app-header .app-page-title svg { width: 1.05em; height: 1.05em; }
+@media (max-width: 63.999rem) {
+  .profile-label { display: none; }
+}
+@media (min-width: 64rem) {
+  .app-header { min-height: 4.75rem; }
+}
+
+/* Start: wspólny wiersz tytułu i odnośnika również przy 320 px. */
+@media (max-width: 35rem) {
+  .dashboard .proposals-panel header {
+    flex-wrap: nowrap;
+    gap: clamp(.25rem, 1.4vw, .5rem);
+    white-space: nowrap;
+  }
+  .dashboard .proposals-panel header .dashboard-heading {
+    font-size: clamp(.82rem, 4.12vw, 1.04rem);
+    gap: 1.5vw;
+  }
+  .dashboard .proposals-panel header .dashboard-heading svg { width: 1.3em; height: 1.3em; }
+  .dashboard .proposals-panel header > a {
+    font-size: clamp(.66rem, 3.19vw, .82rem);
+    gap: .28em;
+  }
+  .dashboard .proposals-panel header > a svg { width: 1.2em; }
+  .dashboard .proposals-panel .dashboard-proposals a {
+    font-size: min(3.8vw, .9rem);
+    grid-template-columns: 1.85em minmax(0, 1fr) 1.2em;
+    gap: .66em;
+    padding-inline: .85em;
+  }
+  .dashboard .proposals-panel .dashboard-proposals a svg:first-child { width: 1.8em; }
+}
+
+@media (min-width: 64rem) {
+  .dashboard .proposals-panel { container-type: inline-size; }
+  .dashboard .proposals-panel .dashboard-proposals a {
+    font-size: min(1.05rem, 1.77cqi);
+    padding-inline: .8em;
+    gap: .6em;
+  }
 }

@@ -163,7 +163,7 @@ export function ReactionSession({ session, onClose }: { session: ActiveReactionS
   const stimulus = frame.signal ? { backgroundColor: signalColors[frame.signal].hex } : undefined
 
   return createPortal(
-    <dialog ref={dialog} className="movement-session reaction-session" aria-labelledby="reaction-session-title"
+    <dialog ref={dialog} className="movement-session reaction-session fm-theme" aria-labelledby="reaction-session-title"
       onCancel={(event) => {
         event.preventDefault()
         if (!complete) requestEnd()

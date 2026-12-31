@@ -1,0 +1,1512 @@
+[
+  {
+    "name": "Trucht",
+    "mental": false,
+    "variants": [
+      {
+        "cues": [
+          {
+            "file": "clips/6c3f061391e965970a659cde.wav",
+            "lo": 0,
+            "hi": 130362,
+            "at": 0,
+            "text": "Trucht. Biegnij przed siebie krótkimi krokami. Zacznij lekko i stopniowo przyspieszaj. Cztery minuty.",
+            "count": false
+          },
+          {
+            "at": 163437,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          }
+        ],
+        "end": 163437,
+        "voice": 130362,
+        "version": "07339f52b52c133f5ccda9e9cec99489cfa719f5ba0096265acebcce5425eb36"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/tuned1-1.031111111111111.wav",
+            "lo": 1662,
+            "hi": 14375,
+            "at": 0,
+            "text": "Trucht.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned1-1.031111111111111.wav",
+            "lo": 21394,
+            "hi": 74783,
+            "at": 39173,
+            "text": "Biegnij przed siebie krótkimi krokami.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned1-1.031111111111111.wav",
+            "lo": 81280,
+            "hi": 138089,
+            "at": 121227,
+            "text": "Zacznij lekko i stopniowo przyspieszaj.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned1-1.031111111111111.wav",
+            "lo": 144953,
+            "hi": 166783,
+            "at": 211111,
+            "text": "Cztery minuty.",
+            "count": false
+          },
+          {
+            "at": 299091,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          }
+        ],
+        "end": 299091,
+        "voice": 144741,
+        "version": "b3ffea10ef94023086710e888653e826ff7048b6331ae6939ae4768c55e192d7"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/tuned1-1.091764705882353.wav",
+            "lo": 1018,
+            "hi": 15159,
+            "at": 0,
+            "text": "Trucht.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned1-1.091764705882353.wav",
+            "lo": 22403,
+            "hi": 77086,
+            "at": 40601,
+            "text": "Biegnij przed siebie krótkimi krokami.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned1-1.091764705882353.wav",
+            "lo": 83851,
+            "hi": 145493,
+            "at": 123949,
+            "text": "Zacznij lekko i stopniowo przyspieszaj.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned1-1.091764705882353.wav",
+            "lo": 152030,
+            "hi": 177073,
+            "at": 218666,
+            "text": "Cztery minuty.",
+            "count": false
+          },
+          {
+            "at": 309859,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          }
+        ],
+        "end": 309859,
+        "voice": 155509,
+        "version": "f839b5716340e73416fec175930179ad1a1639976d6bdeee706657c07ba8b787"
+      }
+    ]
+  },
+  {
+    "name": "Mobilizacja ze zmianą strony",
+    "mental": false,
+    "variants": [
+      {
+        "cues": [
+          {
+            "file": "clips/b2926e3c3e7c64459daa0e7b.wav",
+            "lo": 0,
+            "hi": 206708,
+            "at": 0,
+            "text": "Mobilizacja stawu skokowego. Wysuń prawą stopę. Przesuwaj prawe kolano w kierunku palców i cofaj. Prawa pięta na podłodze. Osiem razy, potem zmiana nogi.",
+            "count": false
+          },
+          {
+            "at": 264600,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          },
+          {
+            "file": "clips/520037b3425c14dd95a73889.wav",
+            "lo": 0,
+            "hi": 83456,
+            "at": 727650,
+            "text": "Na sygnał: zmień. Lewa stopa z przodu, lewa pięta na podłodze.",
+            "count": false
+          },
+          {
+            "at": 882000,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          }
+        ],
+        "end": 882000,
+        "voice": 290164,
+        "version": "e99e70bf9ea10b4fec7be385b47d16d6dfc61b9d7066923b26ac31cea111c490"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/final140-0.98.wav",
+            "lo": 1471,
+            "hi": 45024,
+            "at": 0,
+            "text": "Mobilizacja stawu skokowego.",
+            "count": false
+          },
+          {
+            "file": "demo/final140-0.98.wav",
+            "lo": 51261,
+            "hi": 81982,
+            "at": 76628,
+            "text": "Wysuń prawą stopę.",
+            "count": false
+          },
+          {
+            "file": "demo/final140-0.98.wav",
+            "lo": 88633,
+            "hi": 160599,
+            "at": 151449,
+            "text": "Przesuwaj prawe kolano w kierunku palców i cofaj.",
+            "count": false
+          },
+          {
+            "file": "demo/final140-0.98.wav",
+            "lo": 167497,
+            "hi": 201122,
+            "at": 256490,
+            "text": "Prawa pięta na podłodze.",
+            "count": false
+          },
+          {
+            "file": "demo/final140-0.98.wav",
+            "lo": 207652,
+            "hi": 254136,
+            "at": 334215,
+            "text": "Osiem razy, potem zmiana nogi.",
+            "count": false
+          },
+          {
+            "at": 468899,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          },
+          {
+            "file": "demo/tuned9-0.968888888888889.wav",
+            "lo": 1550,
+            "hi": 31695,
+            "at": 931949,
+            "text": "Na sygnał: zmień.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned9-0.968888888888889.wav",
+            "lo": 38340,
+            "hi": 102191,
+            "at": 988554,
+            "text": "Lewa stopa z przodu, lewa pięta na podłodze.",
+            "count": false
+          },
+          {
+            "at": 1140605,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          }
+        ],
+        "end": 1140605,
+        "voice": 320345,
+        "version": "3f302ff19411323dd82b3fd4cf8ca48462074c6deaf3f99a7280e24a144e6aaf"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/final140-1.0453333333333332.wav",
+            "lo": 1667,
+            "hi": 46536,
+            "at": 0,
+            "text": "Mobilizacja stawu skokowego.",
+            "count": false
+          },
+          {
+            "file": "demo/final140-1.0453333333333332.wav",
+            "lo": 53103,
+            "hi": 85807,
+            "at": 77944,
+            "text": "Wysuń prawą stopę.",
+            "count": false
+          },
+          {
+            "file": "demo/final140-1.0453333333333332.wav",
+            "lo": 92754,
+            "hi": 168085,
+            "at": 154748,
+            "text": "Przesuwaj prawe kolano w kierunku palców i cofaj.",
+            "count": false
+          },
+          {
+            "file": "demo/final140-1.0453333333333332.wav",
+            "lo": 175244,
+            "hi": 211173,
+            "at": 263154,
+            "text": "Prawa pięta na podłodze.",
+            "count": false
+          },
+          {
+            "file": "demo/final140-1.0453333333333332.wav",
+            "lo": 218552,
+            "hi": 269516,
+            "at": 343183,
+            "text": "Osiem razy, potem zmiana nogi.",
+            "count": false
+          },
+          {
+            "at": 482347,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          },
+          {
+            "file": "demo/tuned9-1.0258823529411767.wav",
+            "lo": 1659,
+            "hi": 32880,
+            "at": 945397,
+            "text": "Na sygnał: zmień.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned9-1.0258823529411767.wav",
+            "lo": 39483,
+            "hi": 106103,
+            "at": 1003078,
+            "text": "Lewa stopa z przodu, lewa pięta na podłodze.",
+            "count": false
+          },
+          {
+            "at": 1157898,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          }
+        ],
+        "end": 1157898,
+        "voice": 337638,
+        "version": "785ecbf88a2b50f6fdfda1681605762593e7d6f0b8a2f3d6fe08a0779073fedf"
+      }
+    ]
+  },
+  {
+    "name": "Kroki szermiercze",
+    "mental": false,
+    "variants": [
+      {
+        "cues": [
+          {
+            "file": "clips/d7acf2ce8f38f47522e02c02.wav",
+            "lo": 0,
+            "hi": 162618,
+            "at": 0,
+            "text": "Kroki szermiercze w przód i w tył. Z gardy rób dwa kroki w przód i dwa w tył. Powtarzaj płynnie w równym tempie. Pięćdziesiąt sekund.",
+            "count": false
+          },
+          {
+            "at": 228768,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          },
+          {
+            "file": "clips/ba4ef7d91d09681b23f2a6d5.wav",
+            "lo": 0,
+            "hi": 27904,
+            "at": 1110768,
+            "text": "Jeszcze dziesięć sekund.",
+            "count": false
+          },
+          {
+            "file": "clips/5075fb869cac3035cdce90a0.wav",
+            "lo": 0,
+            "hi": 66150,
+            "at": 1265118,
+            "text": "Trzy… Dwa… Jeden.",
+            "count": true
+          }
+        ],
+        "end": 1331268,
+        "voice": 162618,
+        "version": "686a519b262161ca6193b5e7a29901907d3ba62d9c9cdefd888e3320717b3a4c"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/final145-0.966.wav",
+            "lo": 1758,
+            "hi": 47353,
+            "at": 0,
+            "text": "Kroki szermiercze w przód i w tył.",
+            "count": false
+          },
+          {
+            "file": "demo/final145-0.966.wav",
+            "lo": 53817,
+            "hi": 117502,
+            "at": 78670,
+            "text": "Z gardy rób dwa kroki w przód i dwa w tył.",
+            "count": false
+          },
+          {
+            "file": "demo/final145-0.966.wav",
+            "lo": 124097,
+            "hi": 169057,
+            "at": 186455,
+            "text": "Powtarzaj płynnie w równym tempie.",
+            "count": false
+          },
+          {
+            "file": "demo/final145-0.966.wav",
+            "lo": 175401,
+            "hi": 200257,
+            "at": 264490,
+            "text": "Pięćdziesiąt sekund.",
+            "count": false
+          },
+          {
+            "at": 355496,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          },
+          {
+            "file": "clips/ba4ef7d91d09681b23f2a6d5.wav",
+            "lo": 0,
+            "hi": 27904,
+            "at": 1237496,
+            "text": "Jeszcze dziesięć sekund.",
+            "count": false
+          },
+          {
+            "file": "clips/5075fb869cac3035cdce90a0.wav",
+            "lo": 0,
+            "hi": 66150,
+            "at": 1391846,
+            "text": "Trzy… Dwa… Jeden.",
+            "count": true
+          }
+        ],
+        "end": 1457996,
+        "voice": 179096,
+        "version": "bf03d2fc83cfa61a61dca3a5c14232d7295ab6dd9cfd8126e42d0d73f735c150"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/final145-1.0304.wav",
+            "lo": 1757,
+            "hi": 53309,
+            "at": 0,
+            "text": "Kroki szermiercze w przód i w tył.",
+            "count": false
+          },
+          {
+            "file": "demo/final145-1.0304.wav",
+            "lo": 60811,
+            "hi": 124957,
+            "at": 84627,
+            "text": "Z gardy rób dwa kroki w przód i dwa w tył.",
+            "count": false
+          },
+          {
+            "file": "demo/final145-1.0304.wav",
+            "lo": 131837,
+            "hi": 177768,
+            "at": 192873,
+            "text": "Powtarzaj płynnie w równym tempie.",
+            "count": false
+          },
+          {
+            "file": "demo/final145-1.0304.wav",
+            "lo": 184696,
+            "hi": 211429,
+            "at": 271879,
+            "text": "Pięćdziesiąt sekund.",
+            "count": false
+          },
+          {
+            "at": 364762,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          },
+          {
+            "file": "clips/ba4ef7d91d09681b23f2a6d5.wav",
+            "lo": 0,
+            "hi": 27904,
+            "at": 1246762,
+            "text": "Jeszcze dziesięć sekund.",
+            "count": false
+          },
+          {
+            "file": "clips/5075fb869cac3035cdce90a0.wav",
+            "lo": 0,
+            "hi": 66150,
+            "at": 1401112,
+            "text": "Trzy… Dwa… Jeden.",
+            "count": true
+          }
+        ],
+        "end": 1467262,
+        "voice": 188362,
+        "version": "ab90435ab632451e3a6836bb22751eb3ca5dc96c1dd8bf2412a5bb5f2c5f2240"
+      }
+    ]
+  },
+  {
+    "name": "Zasłona i odpowiedź",
+    "mental": false,
+    "variants": [
+      {
+        "cues": [
+          {
+            "file": "clips/82f3a838a1d600063e72eb5e.wav",
+            "lo": 0,
+            "hi": 201274,
+            "at": 0,
+            "text": "Zasłona i odpowiedź. Wyobraź sobie natarcie na znaną linię. Wykonaj zasłonę ustaloną z trenerem, odpowiedz wyprostem ręki i wróć do gardy. Sześć razy, małym ruchem.",
+            "count": false
+          },
+          {
+            "at": 267424,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          }
+        ],
+        "end": 267424,
+        "voice": 201274,
+        "version": "66771a6b08dca4381dde102014e59df3135d376fa01f80e0655370e28cb1d280"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/tuned54-0.9502222222222222.wav",
+            "lo": 1556,
+            "hi": 32511,
+            "at": 0,
+            "text": "Zasłona i odpowiedź.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned54-0.9502222222222222.wav",
+            "lo": 38554,
+            "hi": 84786,
+            "at": 64030,
+            "text": "Wyobraź sobie natarcie na znaną linię.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned54-0.9502222222222222.wav",
+            "lo": 91471,
+            "hi": 202359,
+            "at": 165387,
+            "text": "Wykonaj zasłonę ustaloną z trenerem, odpowiedz wyprostem ręki i wróć do gardy.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned54-0.9502222222222222.wav",
+            "lo": 208711,
+            "hi": 248177,
+            "at": 331400,
+            "text": "Sześć razy, małym ruchem.",
+            "count": false
+          },
+          {
+            "at": 459066,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          }
+        ],
+        "end": 459066,
+        "voice": 227541,
+        "version": "579fe6520768a8930ad3b13de63d020362a90805a5c1ef84c5c7d3c8404cee44"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/tuned54-1.0061176470588236.wav",
+            "lo": 1733,
+            "hi": 35132,
+            "at": 0,
+            "text": "Zasłona i odpowiedź.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned54-1.0061176470588236.wav",
+            "lo": 41628,
+            "hi": 93665,
+            "at": 66474,
+            "text": "Wyobraź sobie natarcie na znaną linię.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned54-1.0061176470588236.wav",
+            "lo": 100696,
+            "hi": 214970,
+            "at": 173636,
+            "text": "Wykonaj zasłonę ustaloną z trenerem, odpowiedz wyprostem ręki i wróć do gardy.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned54-1.0061176470588236.wav",
+            "lo": 221069,
+            "hi": 259700,
+            "at": 343035,
+            "text": "Sześć razy, małym ruchem.",
+            "count": false
+          },
+          {
+            "at": 469866,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          }
+        ],
+        "end": 469866,
+        "voice": 238341,
+        "version": "cac29bc6d7b2d3f9b1e4d217d44db9bc7bf8deac61c91b51008344cea96c3ff0"
+      }
+    ]
+  },
+  {
+    "name": "Zmiana dystansu",
+    "mental": false,
+    "variants": [
+      {
+        "cues": [
+          {
+            "file": "clips/e3f2a401e1a08648e8ca0b0c.wav",
+            "lo": 0,
+            "hi": 332148,
+            "at": 0,
+            "text": "Zmiana dystansu. Stań w gardzie. Sprawdź wolne miejsce przed sobą i za sobą. Wyobraź sobie, że przeciwnik podchodzi. Cofnij się o mały krok, kierując sztych na jego przedramię. Teraz przeciwnik się cofa. Odzyskaj dystans krótkim krokiem w przód, bez wypadu. Wróć do gardy.",
+            "count": false
+          },
+          {
+            "file": "clips/7ed4a37bb7f9a2da49411678.wav",
+            "lo": 0,
+            "hi": 64000,
+            "at": 345378,
+            "text": "Po sygnale wykonaj całość trzy razy w spokojnym tempie.",
+            "count": false
+          },
+          {
+            "at": 475528,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          }
+        ],
+        "end": 475528,
+        "voice": 396148,
+        "version": "929ca6f13225b7b972cbe787080d81f6444b002c5d02a681f8c4c5d0ed3b1157"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/split176-0.888888888888889.wav",
+            "lo": 1447,
+            "hi": 24436,
+            "at": 0,
+            "text": "Zmiana dystansu.",
+            "count": false
+          },
+          {
+            "file": "demo/split176-0.888888888888889.wav",
+            "lo": 30557,
+            "hi": 65077,
+            "at": 56064,
+            "text": "Stań w pozycji szermierczej.",
+            "count": false
+          },
+          {
+            "file": "demo/split176-0.888888888888889.wav",
+            "lo": 71515,
+            "hi": 126291,
+            "at": 121454,
+            "text": "Sprawdź wolne miejsce przed sobą i za sobą.",
+            "count": false
+          },
+          {
+            "file": "demo/split176-0.888888888888889.wav",
+            "lo": 132633,
+            "hi": 185612,
+            "at": 242380,
+            "text": "Wyobraź sobie, że przeciwniczka podchodzi.",
+            "count": false
+          },
+          {
+            "file": "demo/split176-0.888888888888889.wav",
+            "lo": 191846,
+            "hi": 261123,
+            "at": 328434,
+            "text": "Cofnij się o mały krok, kierując sztych na jej przedramię.",
+            "count": false
+          },
+          {
+            "file": "demo/split176-0.888888888888889.wav",
+            "lo": 267778,
+            "hi": 305421,
+            "at": 452836,
+            "text": "Teraz przeciwniczka się cofa.",
+            "count": false
+          },
+          {
+            "file": "demo/split176-0.888888888888889.wav",
+            "lo": 311625,
+            "hi": 381187,
+            "at": 523554,
+            "text": "Odzyskaj dystans krótkim krokiem w przód, bez wypadu.",
+            "count": false
+          },
+          {
+            "file": "demo/split176-0.888888888888889.wav",
+            "lo": 387987,
+            "hi": 409166,
+            "at": 626191,
+            "text": "Wróć do gardy.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned180-0.9244444444444445.wav",
+            "lo": 1545,
+            "hi": 73695,
+            "at": 713520,
+            "text": "Po sygnale wykonaj całość trzy razy w spokojnym tempie.",
+            "count": false
+          },
+          {
+            "at": 873870,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          }
+        ],
+        "end": 873870,
+        "voice": 435075,
+        "version": "7d49f347617c6da61eeb950f26fea9ddac1e90d479df390ded57c667378f6e1e"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/split176-0.9411764705882354.wav",
+            "lo": 1454,
+            "hi": 26053,
+            "at": 0,
+            "text": "Zmiana dystansu.",
+            "count": false
+          },
+          {
+            "file": "demo/split176-0.9411764705882354.wav",
+            "lo": 32453,
+            "hi": 69760,
+            "at": 57674,
+            "text": "Stań w pozycji szermierczej.",
+            "count": false
+          },
+          {
+            "file": "demo/split176-0.9411764705882354.wav",
+            "lo": 76199,
+            "hi": 135020,
+            "at": 125851,
+            "text": "Sprawdź wolne miejsce przed sobą i za sobą.",
+            "count": false
+          },
+          {
+            "file": "demo/split176-0.9411764705882354.wav",
+            "lo": 141792,
+            "hi": 196768,
+            "at": 250822,
+            "text": "Wyobraź sobie, że przeciwniczka podchodzi.",
+            "count": false
+          },
+          {
+            "file": "demo/split176-0.9411764705882354.wav",
+            "lo": 202911,
+            "hi": 278771,
+            "at": 338873,
+            "text": "Cofnij się o mały krok, kierując sztych na jej przedramię.",
+            "count": false
+          },
+          {
+            "file": "demo/split176-0.9411764705882354.wav",
+            "lo": 285609,
+            "hi": 324863,
+            "at": 469858,
+            "text": "Teraz przeciwniczka się cofa.",
+            "count": false
+          },
+          {
+            "file": "demo/split176-0.9411764705882354.wav",
+            "lo": 331595,
+            "hi": 402980,
+            "at": 542187,
+            "text": "Odzyskaj dystans krótkim krokiem w przód, bez wypadu.",
+            "count": false
+          },
+          {
+            "file": "demo/split176-0.9411764705882354.wav",
+            "lo": 409373,
+            "hi": 431580,
+            "at": 646647,
+            "text": "Wróć do gardy.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned180-0.9788235294117649.wav",
+            "lo": 1614,
+            "hi": 78550,
+            "at": 735004,
+            "text": "Po sygnale wykonaj całość trzy razy w spokojnym tempie.",
+            "count": false
+          },
+          {
+            "at": 900140,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          }
+        ],
+        "end": 900140,
+        "voice": 461345,
+        "version": "92a451a8904fcc61cad2435204136f29cc106bbcd9cb363a83964868f5f109ef"
+      }
+    ]
+  },
+  {
+    "name": "Spokojny oddech",
+    "mental": true,
+    "variants": [
+      {
+        "cues": [
+          {
+            "file": "clips/12097e502826a8d1133de5a4.wav",
+            "lo": 0,
+            "hi": 124218,
+            "at": 0,
+            "text": "Spokojny oddech. Poczuj obie stopy na podłodze. Zrób swobodny wdech. Przy wydechu opuść barki.",
+            "count": false
+          }
+        ],
+        "end": 264600,
+        "voice": 124218,
+        "version": "2f5225363b50a03ddb6092d44c763acb5395c6762b98947250f7576f8951cc01"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/tuned106-1.16.wav",
+            "lo": 1741,
+            "hi": 27185,
+            "at": 0,
+            "text": "Spokojny oddech.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned106-1.16.wav",
+            "lo": 34844,
+            "hi": 83759,
+            "at": 91594,
+            "text": "Poczuj obie stopy na podłodze.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned106-1.16.wav",
+            "lo": 90767,
+            "hi": 124994,
+            "at": 228709,
+            "text": "Zrób swobodny wdech.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned106-1.16.wav",
+            "lo": 132752,
+            "hi": 176795,
+            "at": 351136,
+            "text": "Przy wydechu opuść barki.",
+            "count": false
+          }
+        ],
+        "end": 505429,
+        "voice": 152629,
+        "version": "ff11e42e543fbff882e921cb77f8f08b0a645f70efdd1f38b5d1f3cd012e57b2"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/tuned106-1.2373333333333332.wav",
+            "lo": 1830,
+            "hi": 31459,
+            "at": 0,
+            "text": "Spokojny oddech.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned106-1.2373333333333332.wav",
+            "lo": 39144,
+            "hi": 88965,
+            "at": 95779,
+            "text": "Poczuj obie stopy na podłodze.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned106-1.2373333333333332.wav",
+            "lo": 96554,
+            "hi": 133046,
+            "at": 233800,
+            "text": "Zrób swobodny wdech.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned106-1.2373333333333332.wav",
+            "lo": 140854,
+            "hi": 188153,
+            "at": 358492,
+            "text": "Przy wydechu opuść barki.",
+            "count": false
+          }
+        ],
+        "end": 516041,
+        "voice": 163241,
+        "version": "e085b2629966a2dc6a669a63c6589e18486854ac838bfae09c1e74f4f5d1c8b4"
+      }
+    ]
+  },
+  {
+    "name": "Początek bez presji",
+    "mental": true,
+    "variants": [
+      {
+        "cues": [
+          {
+            "file": "clips/c5778f34d233304b4a46f1b7.wav",
+            "lo": 0,
+            "hi": 38656,
+            "at": 0,
+            "text": "Początek bez presji. Posłuchaj.",
+            "count": false
+          },
+          {
+            "file": "clips/323c8ab5822b0f8f8d96c732.wav",
+            "lo": 0,
+            "hi": 157242,
+            "at": 110250,
+            "text": "Nie muszę nikomu niczego udowadniać. Każda walka zaczyna się od zera. Niezależnie od tego, z kim walczę, skupiam się na swoim zadaniu.",
+            "count": false
+          }
+        ],
+        "end": 418950,
+        "voice": 195898,
+        "version": "90498d460b375f135e447c31b2d09993c56fcabf7933884b108c486a3926952c"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/split108-1.wav",
+            "lo": 1723,
+            "hi": 30965,
+            "at": 0,
+            "text": "Początek bez presji.",
+            "count": false
+          },
+          {
+            "file": "demo/split108-1.wav",
+            "lo": 37975,
+            "hi": 53801,
+            "at": 117442,
+            "text": "Posłuchaj.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned109-1.104.wav",
+            "lo": 1234,
+            "hi": 56301,
+            "at": 221468,
+            "text": "Nie muszę nikomu niczego udowadniać.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned109-1.104.wav",
+            "lo": 63856,
+            "hi": 113497,
+            "at": 364735,
+            "text": "Każda walka zaczyna się od zera.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned109-1.104.wav",
+            "lo": 120151,
+            "hi": 219636,
+            "at": 502576,
+            "text": "Niezależnie od tego, z kim walczę, skupiam się na swoim zadaniu.",
+            "count": false
+          }
+        ],
+        "end": 712311,
+        "voice": 249261,
+        "version": "16ae7aa9d4cef70d3a006b370bf22b7573a456beee4e02838fb9f1ef3dc9f575"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/split108-1.0666666666666667.wav",
+            "lo": 1762,
+            "hi": 32464,
+            "at": 0,
+            "text": "Początek bez presji.",
+            "count": false
+          },
+          {
+            "file": "demo/split108-1.0666666666666667.wav",
+            "lo": 39203,
+            "hi": 54834,
+            "at": 118902,
+            "text": "Posłuchaj.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned109-1.1776.wav",
+            "lo": 1742,
+            "hi": 58685,
+            "at": 222733,
+            "text": "Nie muszę nikomu niczego udowadniać.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned109-1.1776.wav",
+            "lo": 65955,
+            "hi": 121469,
+            "at": 367876,
+            "text": "Każda walka zaczyna się od zera.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned109-1.1776.wav",
+            "lo": 128911,
+            "hi": 231611,
+            "at": 511590,
+            "text": "Niezależnie od tego, z kim walczę, skupiam się na swoim zadaniu.",
+            "count": false
+          }
+        ],
+        "end": 724540,
+        "voice": 261490,
+        "version": "e4e478d7eb2bad108fb2ee0f8482d24f92a37e141f49c3db9e662bab354c38b6"
+      }
+    ]
+  },
+  {
+    "name": "Po stracie trafienia",
+    "mental": true,
+    "variants": [
+      {
+        "cues": [
+          {
+            "file": "clips/03953de224c0b56c50ddd26f.wav",
+            "lo": 0,
+            "hi": 90880,
+            "at": 0,
+            "text": "Pierwsze trafienie dla rywalki. Ruszyłaś za wcześnie i chcesz natychmiast wyrównać.",
+            "count": false
+          },
+          {
+            "file": "clips/857b34be3a7dc774baf57ac8.wav",
+            "lo": 0,
+            "hi": 56832,
+            "at": 154350,
+            "text": "Wracasz na linię. Zrób wydech. Co teraz zrobisz?",
+            "count": false
+          }
+        ],
+        "end": 321432,
+        "voice": 147712,
+        "version": "e7f7aff567f2d8e2183ec4750059e8348af75afc10ac4ba8ab5d4523daa1be3b"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/tuned129-1.04.wav",
+            "lo": 1744,
+            "hi": 44277,
+            "at": 0,
+            "text": "Pierwsze trafienie dla rywalki.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned129-1.04.wav",
+            "lo": 50853,
+            "hi": 129178,
+            "at": 130733,
+            "text": "Ruszyłaś za wcześnie i chcesz natychmiast wyrównać.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned130-1.06.wav",
+            "lo": 2116,
+            "hi": 26847,
+            "at": 319308,
+            "text": "Wracasz na linię.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned130-1.06.wav",
+            "lo": 33842,
+            "hi": 53806,
+            "at": 410189,
+            "text": "Zrób wydech.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned130-1.06.wav",
+            "lo": 60334,
+            "hi": 86073,
+            "at": 518353,
+            "text": "Co teraz zrobisz?",
+            "count": false
+          }
+        ],
+        "end": 654342,
+        "voice": 191292,
+        "version": "219244eb3f99b838ed913b32f39aecf177dbaecada36533ac2946b28ff4f9b05"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/tuned129-1.1093333333333333.wav",
+            "lo": 2245,
+            "hi": 46836,
+            "at": 0,
+            "text": "Pierwsze trafienie dla rywalki.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned129-1.1093333333333333.wav",
+            "lo": 53818,
+            "hi": 133453,
+            "at": 132791,
+            "text": "Ruszyłaś za wcześnie i chcesz natychmiast wyrównać.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned130-1.1306666666666667.wav",
+            "lo": 1892,
+            "hi": 28443,
+            "at": 322676,
+            "text": "Wracasz na linię.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned130-1.1306666666666667.wav",
+            "lo": 35645,
+            "hi": 57963,
+            "at": 415377,
+            "text": "Zrób wydech.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned130-1.1306666666666667.wav",
+            "lo": 65028,
+            "hi": 90680,
+            "at": 525895,
+            "text": "Co teraz zrobisz?",
+            "count": false
+          }
+        ],
+        "end": 661797,
+        "voice": 198747,
+        "version": "e39760b842ca6a231014a686a38bd45f080c934fd0dcfb4888884bcb922d7319"
+      }
+    ]
+  },
+  {
+    "name": "Zmiana dystansu • forma męska",
+    "mental": false,
+    "variants": [
+      {
+        "cues": [
+          {
+            "file": "clips/e3f2a401e1a08648e8ca0b0c.wav",
+            "lo": 0,
+            "hi": 332148,
+            "at": 0,
+            "text": "Zmiana dystansu. Stań w gardzie. Sprawdź wolne miejsce przed sobą i za sobą. Wyobraź sobie, że przeciwnik podchodzi. Cofnij się o mały krok, kierując sztych na jego przedramię. Teraz przeciwnik się cofa. Odzyskaj dystans krótkim krokiem w przód, bez wypadu. Wróć do gardy.",
+            "count": false
+          },
+          {
+            "file": "clips/7ed4a37bb7f9a2da49411678.wav",
+            "lo": 0,
+            "hi": 64000,
+            "at": 345378,
+            "text": "Po sygnale wykonaj całość trzy razy w spokojnym tempie.",
+            "count": false
+          },
+          {
+            "at": 475528,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          }
+        ],
+        "end": 475528,
+        "voice": 396148,
+        "version": "929ca6f13225b7b972cbe787080d81f6444b002c5d02a681f8c4c5d0ed3b1157"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/male176-0.888888888888889.wav",
+            "lo": 1279,
+            "hi": 25583,
+            "at": 0,
+            "text": "Zmiana dystansu.",
+            "count": false
+          },
+          {
+            "file": "demo/male176-0.888888888888889.wav",
+            "lo": 31769,
+            "hi": 66603,
+            "at": 57379,
+            "text": "Stań w pozycji szermierczej.",
+            "count": false
+          },
+          {
+            "file": "demo/male176-0.888888888888889.wav",
+            "lo": 72695,
+            "hi": 127436,
+            "at": 123083,
+            "text": "Sprawdź wolne miejsce przed sobą i za sobą.",
+            "count": false
+          },
+          {
+            "file": "demo/male176-0.888888888888889.wav",
+            "lo": 133612,
+            "hi": 183715,
+            "at": 243974,
+            "text": "Wyobraź sobie, że przeciwnik podchodzi.",
+            "count": false
+          },
+          {
+            "file": "demo/male176-0.888888888888889.wav",
+            "lo": 190452,
+            "hi": 260059,
+            "at": 327152,
+            "text": "Cofnij się o mały krok, kierując sztych na jego przedramię.",
+            "count": false
+          },
+          {
+            "file": "demo/male176-0.888888888888889.wav",
+            "lo": 266257,
+            "hi": 300884,
+            "at": 451884,
+            "text": "Teraz przeciwnik się cofa.",
+            "count": false
+          },
+          {
+            "file": "demo/male176-0.888888888888889.wav",
+            "lo": 307236,
+            "hi": 375714,
+            "at": 519586,
+            "text": "Odzyskaj dystans krótkim krokiem w przód, bez wypadu.",
+            "count": false
+          },
+          {
+            "file": "demo/male176-0.888888888888889.wav",
+            "lo": 381704,
+            "hi": 402408,
+            "at": 621139,
+            "text": "Wróć do gardy.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned180-0.9244444444444445.wav",
+            "lo": 1545,
+            "hi": 73695,
+            "at": 707993,
+            "text": "Po sygnale wykonaj całość trzy razy w spokojnym tempie.",
+            "count": false
+          },
+          {
+            "at": 868343,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          }
+        ],
+        "end": 868343,
+        "voice": 429548,
+        "version": "b5738df0d8fc7bf4f97b9d8736618b2774995e0be3023da333675568c98d655c"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/male176-0.9411764705882354.wav",
+            "lo": 1784,
+            "hi": 26566,
+            "at": 0,
+            "text": "Zmiana dystansu.",
+            "count": false
+          },
+          {
+            "file": "demo/male176-0.9411764705882354.wav",
+            "lo": 32965,
+            "hi": 71567,
+            "at": 57857,
+            "text": "Stań w pozycji szermierczej.",
+            "count": false
+          },
+          {
+            "file": "demo/male176-0.9411764705882354.wav",
+            "lo": 77949,
+            "hi": 135103,
+            "at": 127329,
+            "text": "Sprawdź wolne miejsce przed sobą i za sobą.",
+            "count": false
+          },
+          {
+            "file": "demo/male176-0.9411764705882354.wav",
+            "lo": 141538,
+            "hi": 196873,
+            "at": 250633,
+            "text": "Wyobraź sobie, że przeciwnik podchodzi.",
+            "count": false
+          },
+          {
+            "file": "demo/male176-0.9411764705882354.wav",
+            "lo": 202996,
+            "hi": 279004,
+            "at": 339043,
+            "text": "Cofnij się o mały krok, kierując sztych na jego przedramię.",
+            "count": false
+          },
+          {
+            "file": "demo/male176-0.9411764705882354.wav",
+            "lo": 285631,
+            "hi": 320233,
+            "at": 470176,
+            "text": "Teraz przeciwnik się cofa.",
+            "count": false
+          },
+          {
+            "file": "demo/male176-0.9411764705882354.wav",
+            "lo": 327008,
+            "hi": 400301,
+            "at": 537853,
+            "text": "Odzyskaj dystans krótkim krokiem w przód, bez wypadu.",
+            "count": false
+          },
+          {
+            "file": "demo/male176-0.9411764705882354.wav",
+            "lo": 406657,
+            "hi": 427614,
+            "at": 644221,
+            "text": "Wróć do gardy.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned180-0.9788235294117649.wav",
+            "lo": 1614,
+            "hi": 78550,
+            "at": 731328,
+            "text": "Po sygnale wykonaj całość trzy razy w spokojnym tempie.",
+            "count": false
+          },
+          {
+            "at": 896464,
+            "lo": 0,
+            "hi": 2646,
+            "file": "",
+            "text": "Sygnał",
+            "count": false
+          }
+        ],
+        "end": 896464,
+        "voice": 457669,
+        "version": "cc2205442f424659ef40e476ace4f9d3a52ab5f803eea98a175611f2137e6b0a"
+      }
+    ]
+  },
+  {
+    "name": "Po stracie trafienia • forma męska",
+    "mental": true,
+    "variants": [
+      {
+        "cues": [
+          {
+            "file": "clips/92aceceb54317facd10e6865.wav",
+            "lo": 0,
+            "hi": 92928,
+            "at": 0,
+            "text": "Pierwsze trafienie dla rywala. Ruszyłeś za wcześnie i chcesz natychmiast wyrównać.",
+            "count": false
+          },
+          {
+            "file": "clips/857b34be3a7dc774baf57ac8.wav",
+            "lo": 0,
+            "hi": 56832,
+            "at": 154350,
+            "text": "Wracasz na linię. Zrób wydech. Co teraz zrobisz?",
+            "count": false
+          }
+        ],
+        "end": 321432,
+        "voice": 149760,
+        "version": "14720de33527599ca0a78471349c22ab3c4ee0d707e7eedae281a3eae81a5cdd"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/tuned166-1.073.wav",
+            "lo": 1761,
+            "hi": 40696,
+            "at": 0,
+            "text": "Pierwsze trafienie dla rywala.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned166-1.073.wav",
+            "lo": 47248,
+            "hi": 122389,
+            "at": 127135,
+            "text": "Ruszyłeś za wcześnie i chcesz natychmiast wyrównać.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned130-1.06.wav",
+            "lo": 2116,
+            "hi": 26847,
+            "at": 312526,
+            "text": "Wracasz na linię.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned130-1.06.wav",
+            "lo": 33842,
+            "hi": 53806,
+            "at": 403407,
+            "text": "Zrób wydech.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned130-1.06.wav",
+            "lo": 60334,
+            "hi": 86073,
+            "at": 511571,
+            "text": "Co teraz zrobisz?",
+            "count": false
+          }
+        ],
+        "end": 647560,
+        "voice": 184510,
+        "version": "183cca60e0c260fea6b13c99f27bf00ee1ab48063c292098dd43013c2b39cbfe"
+      },
+      {
+        "cues": [
+          {
+            "file": "demo/tuned166-1.1445333333333332.wav",
+            "lo": 2025,
+            "hi": 45343,
+            "at": 0,
+            "text": "Pierwsze trafienie dla rywala.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned166-1.1445333333333332.wav",
+            "lo": 52518,
+            "hi": 133423,
+            "at": 131518,
+            "text": "Ruszyłeś za wcześnie i chcesz natychmiast wyrównać.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned130-1.1306666666666667.wav",
+            "lo": 1892,
+            "hi": 28443,
+            "at": 322673,
+            "text": "Wracasz na linię.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned130-1.1306666666666667.wav",
+            "lo": 35645,
+            "hi": 57963,
+            "at": 415374,
+            "text": "Zrób wydech.",
+            "count": false
+          },
+          {
+            "file": "demo/tuned130-1.1306666666666667.wav",
+            "lo": 65028,
+            "hi": 90680,
+            "at": 525892,
+            "text": "Co teraz zrobisz?",
+            "count": false
+          }
+        ],
+        "end": 661794,
+        "voice": 198744,
+        "version": "6e40a9f4f144d2e8dd48db6730969b0b506bc0f573c139c933c407bf4f4af1d8"
+      }
+    ]
+  }
+]

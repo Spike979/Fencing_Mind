@@ -2,6 +2,8 @@ import {
   Bell, BookOpenText, CalendarDays, ClipboardList, Dumbbell, Ellipsis, House, Settings, UserRound, X,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { athleteLabel, profileTitle } from '../language'
+import { useLanguage } from '../use-language'
 import { TacticsKnightIcon, TargetArrowIcon } from './DashboardIcons'
 import type { ComponentType, SVGProps } from 'react'
 import { isPlannedRoute, primaryRoute, routeHref, type Route } from '../navigation'
@@ -15,7 +17,7 @@ const tactics: NavItem = { route: 'taktyka', label: 'Taktyka', icon: TacticsKnig
 const academy: NavItem = { route: 'akademia', label: 'Akademia Szpady', icon: BookOpenText }
 const diary: NavItem = { route: 'dziennik', label: 'Dziennik', icon: ClipboardList }
 const calendar: NavItem = { route: 'kalendarz', label: 'Kalendarz', icon: CalendarDays }
-const profile: NavItem = { route: 'profil', label: 'Profil zawodnika', icon: UserRound }
+const profile: NavItem = { route: 'profil', label: 'Mój profil', icon: UserRound }
 const settings: NavItem = { route: 'ustawienia', label: 'Ustawienia', icon: Settings }
 
 const desktopGroups = [
@@ -25,14 +27,13 @@ const desktopGroups = [
 ]
 
 const mobileItems = [{ ...start, label: 'Start' }, tactics, { ...academy, label: 'Akademia' }, diary]
-const moreItems = [calendar, profile, { ...training, label: 'Wszystkie treningi' }, settings]
+const moreItems = [calendar, profile, { route: 'rozgrzewka', label: 'Rozgrzewka', icon: Dumbbell } satisfies NavItem, { ...training, label: 'Wszystkie treningi' }, settings]
 
-function Brand() {
+export function Brand() {
   return (
     <a className="app-brand" href="#/" aria-label="Fencing Mind — strona główna">
-      <img src={`${import.meta.env.BASE_URL}icons/fencing-mind-192.png`} width="64" height="64" alt="" />
       <span className="brand-wordmark">
-        <span><b>FENCING</b><em>MIND</em></span>
+        <span><b>FENCING</b> <em>MIND</em></span>
         <small>Trening • Wiedza • Rozwój</small>
       </span>
     </a>
@@ -46,11 +47,12 @@ function NavigationLink({ item, route, badge = false, onClick }: {
   onClick?: () => void
 }) {
   const { route: target, label, icon: Icon } = item
+  const form = useLanguage()
   const current = route === target ? 'page' : primaryRoute(route) === target ? 'location' : undefined
   return (
     <a href={routeHref(target)} aria-current={current} onClick={onClick}>
       <Icon aria-hidden="true" size={21} strokeWidth={1.75} />
-      <span>{label}</span>
+      <span>{target === 'profil' ? profileTitle[form] : label}</span>
       {badge && isPlannedRoute(target) && <small className="nav-soon">Wkrótce</small>}
     </a>
   )
@@ -73,10 +75,8 @@ export function DesktopNavigation({ route }: { route: Route }) {
   )
 }
 
-/** Display-only athlete details for visual review. Not a saved profile or a ranking integration. */
-const previewAthlete = { name: 'Alicja Świt', club: 'Piast Gliwice' }
-
 export function AppHeader({ route }: { route: Route }) {
+  const form = useLanguage()
   return (
     <header className="app-header shell">
       <div className="mobile-brand"><Brand /></div>
@@ -86,8 +86,8 @@ export function AppHeader({ route }: { route: Route }) {
           title="Powiadomienia — wkrótce"><Bell size={27} strokeWidth={1.75} aria-hidden="true" /></span>
         <span className="header-divider" aria-hidden="true" />
         <a className="profile-link" href={routeHref('profil')} aria-current={route === 'profil' ? 'page' : undefined}
-          aria-label={`Profil zawodnika — podgląd: ${previewAthlete.name}, ${previewAthlete.club}`}>
-          <span className="profile-label"><strong>{previewAthlete.name}</strong><small>{previewAthlete.club}</small></span>
+          aria-label={profileTitle[form]}>
+          <span className="profile-label"><strong>Mój profil</strong><small>{athleteLabel[form]}</small></span>
           <span className="profile-avatar"><UserRound size={23} strokeWidth={1.7} aria-hidden="true" /></span>
         </a>
         <span className="ranking-placeholder" title="Pozycja PP pojawi się po podłączeniu zweryfikowanych danych sportowych"

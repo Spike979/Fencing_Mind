@@ -125,7 +125,7 @@ export function SchulteSession({ series, audio, onClose }: {
   }
 
   return createPortal(
-    <dialog ref={dialog} className="movement-session schulte-session" aria-labelledby="schulte-session-title"
+    <dialog ref={dialog} className="movement-session schulte-session fm-theme" aria-labelledby="schulte-session-title"
       onCancel={(event) => {
         event.preventDefault()
         if (result && storage !== 'saving') onClose()

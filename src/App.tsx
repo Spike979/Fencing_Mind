@@ -1,5 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AppHeader, DesktopNavigation, MobileNavigation } from './components/AppNavigation'
+import { LanguageContext, useLanguageSetting } from './use-language'
+import { LanguageProfile } from './components/LanguageProfile'
 import { BackLink } from './components/controls'
 import { History } from './components/History'
 import { Home, Proposals, TrainingDirectory } from './components/Home'
@@ -18,7 +20,12 @@ import { usePwa } from './pwa'
 import './dashboard.css'
 import './design-system.css'
 
+function warmup(name:keyof typeof import('./modules/Warmup')) {
+  return lazy(async () => ({ default:(await import('./modules/Warmup'))[name] }))
+}
+
 const pages = {
+  'rozgrzewka-audio': lazy(() => import('./modules/audio/Preview')),
   '': Home,
   'go-no-go': GoNoGo,
   'reakcje-ruchowe': Movement,
@@ -29,11 +36,17 @@ const pages = {
   'rankingi-go': GoRankings,
   treningi: TrainingDirectory,
   propozycje: Proposals,
+  rozgrzewka: warmup('Warmup'),
+  'rozgrzewka-cwiczenia': warmup('WarmupExercises'),
+  'rozgrzewka-mysli': warmup('WarmupThoughts'),
+  'rozgrzewka-kreator': warmup('WarmupCreator'),
+  'rozgrzewka-zapisane': warmup('WarmupSaved'),
+  'rozgrzewka-mental': warmup('WarmupMental'),
 } as const
 
 function currentRoute(): Route {
   const path = location.hash.replace(/^#\/?/, '')
-  if (path === 'ustawienia' || isPlannedRoute(path) || Object.hasOwn(pages, path)) return path as Route
+  if (path === 'profil' || path === 'ustawienia' || isPlannedRoute(path) || Object.hasOwn(pages, path)) return path as Route
   return ''
 }
 
@@ -57,10 +70,13 @@ export function App() {
   const previous = useRef(route)
   const { value, loading, error, save, reload } = useSetting('preferences')
   const pwa = usePwa()
+  const language = useLanguageSetting()
   const readsHistory = route === '' || route === 'historia'
   let page
-  if (route === 'ustawienia') {
-    page = <Settings preferences={value} loading={loading} error={error} save={save} pwa={pwa} onRestored={reload} />
+  if (route === 'profil') {
+    page = <LanguageProfile language={language} />
+  } else if (route === 'ustawienia') {
+    page = <Settings preferences={value} loading={loading} error={error} save={save} pwa={pwa} onRestored={() => { reload(); language.restored() }} />
   } else if (isPlannedRoute(route)) {
     page = <PlannedPage route={route} />
   } else {
@@ -88,21 +104,31 @@ export function App() {
     document.getElementById('page-title')?.focus({ preventScroll: true })
   }, [route])
 
-  return (
-    <div className={value.reducedMotion ? 'app app-frame reduce-motion' : 'app app-frame'}>
-      <a className="skip-content" href="#page-content" onClick={(event) => {
-        event.preventDefault()
-        document.getElementById('page-content')?.focus()
-      }}>Przejdź do treści</a>
-      <DesktopNavigation route={route} />
-      <div className="app-workspace">
-        <AppHeader route={route} />
-        <main className="shell site-main" id="page-content" tabIndex={-1}>
-          <UpdateBanner pwa={pwa} />
-          {page}
-        </main>
-      </div>
-      <MobileNavigation route={route} />
+  if (!language.form) return (
+    <div className="app app-frame fm-theme">
+      <main className="col-span-full">
+        {language.loading ? <p role="status">Wczytywanie ustawień…</p> : <LanguageProfile language={language} />}
+      </main>
     </div>
+  )
+
+  return (
+    <LanguageContext value={language.form}>
+      <div className={value.reducedMotion ? 'app app-frame fm-theme reduce-motion' : 'app app-frame fm-theme'}>
+        <a className="skip-content" href="#page-content" onClick={(event) => {
+          event.preventDefault()
+          document.getElementById('page-content')?.focus()
+        }}>Przejdź do treści</a>
+        <DesktopNavigation route={route} />
+        <div className="app-workspace">
+          <AppHeader route={route} />
+          <main className="shell site-main" id="page-content" tabIndex={-1}>
+            <UpdateBanner pwa={pwa} />
+            <Suspense fallback={<p role="status">Wczytywanie…</p>}>{page}</Suspense>
+          </main>
+        </div>
+        <MobileNavigation route={route} />
+      </div>
+    </LanguageContext>
   )
 }

@@ -1,4 +1,4 @@
-/* UI-02: values taken from the approved 05D home screen. */
+/* Values taken from the approved 05D home screen. */
 :root {
   --fm-canvas: #031a2d;
   --fm-surface: #06253f;
@@ -19,12 +19,17 @@
   --fm-focus: #d6faff;
 }
 
-/* A module opts in to the shared visual system with fm-theme. Legacy screens
-   keep their current appearance until their own approved migration. */
+/* Shared presentation for application views. Functional signal colours stay separate. */
 .fm-theme { color: var(--fm-text); }
 .fm-theme :focus-visible { outline-color: var(--fm-focus); }
+.fm-theme .control-input:focus-visible { outline: none; }
+.fm-theme .choice input:focus-visible + span,
+.fm-theme .switch-target input:focus-visible + span,
+.fm-theme .switch-row input:focus-visible + span { outline-color: var(--fm-focus); }
 .fm-theme .back-link { color: var(--fm-muted); }
 .fm-theme .back-link:hover { color: var(--fm-text); }
+.fm-theme .page-heading { margin-block: .8rem 1.4rem; padding-bottom: 1rem; border-bottom: 1px solid var(--fm-line-soft); }
+.fm-theme .page-heading h1 { font: 800 clamp(1.65rem, 5.3vw, 2.25rem)/1.12 var(--font-sans); letter-spacing: -.025em; text-transform: none; }
 
 .fm-theme .module-heading {
   gap: .85rem;
@@ -73,6 +78,12 @@
   color: var(--fm-accent);
 }
 .fm-theme .panel p, .fm-theme.modal p, .fm-theme .panel-meta { color: var(--fm-muted); }
+.fm-theme .history-retention, .fm-theme .session-list time, .fm-theme .session-list dt,
+.fm-theme .backup-counts dt, .fm-theme .install-details p { color: var(--fm-muted); }
+.fm-theme .session-list dd, .fm-theme .backup-counts dd { color: var(--fm-text); }
+.fm-theme .install-details, .fm-theme .backup-preview { border-color: var(--fm-control-line); }
+.fm-theme .pwa-update h2 svg { color: var(--fm-accent); }
+.fm-theme .panel .app-version { color: var(--fm-text); }
 .fm-theme .panel .error-text, .fm-theme.modal .error-text { color: #ffb6bc; }
 .fm-theme .color-row + .color-row, .fm-theme .signal-legend li { border-color: var(--fm-control-line); }
 .fm-theme .sequence-list li { border-color: var(--fm-control-line); background: var(--fm-surface-control); }
@@ -106,6 +117,7 @@
 }
 .fm-theme .select-control svg, .fm-theme .duration-unit, .fm-theme .duration-divider { color: var(--fm-muted); }
 .fm-theme .movement-volume input { accent-color: var(--fm-accent); }
+.fm-theme .stop-share input { accent-color: var(--fm-accent); }
 .fm-theme .color-name { color: var(--fm-text); }
 
 .fm-theme .primary-button {
@@ -125,8 +137,22 @@
   border-color: var(--fm-accent);
   background: #10425d;
 }
+.fm-theme.modal .icon-button:focus-visible {
+  border-color: transparent;
+  outline: 2px solid var(--fm-focus);
+  outline-offset: 2px;
+}
 .fm-theme .danger-button { border-radius: var(--fm-radius-control); }
 .fm-theme .preset-notice { color: #a4f5ff; }
+.fm-theme .ranking-list li {
+  border: 1px solid var(--fm-control-line);
+  border-radius: var(--fm-radius-control);
+  background: var(--fm-surface-control);
+  color: var(--fm-text);
+}
+.fm-theme .ranking-position, .fm-theme .ranking-qualification { color: var(--fm-accent); }
+.fm-theme .ranking-entry-copy time, .fm-theme .ranking-extra { color: var(--fm-muted); }
+.fm-theme .ranking-reward { border-radius: var(--fm-radius-control); box-shadow: var(--fm-glow); }
 
 /* Shared session presentation. The functional signal colour remains inline. */
 .movement-session.fm-theme { background: var(--fm-canvas); color: var(--fm-text); }
@@ -137,6 +163,50 @@
   color: var(--fm-text);
   box-shadow: 0 0 10px #009ee62a;
 }
+.reaction-session.fm-theme .reaction-pad:not([data-signal]) {
+  border-color: var(--fm-control-line);
+  background: var(--fm-surface-control);
+}
+.reaction-session.fm-theme .phase-copy h2,
+.schulte-session.fm-theme .schulte-paused h2 {
+  color: var(--fm-text);
+  font: 800 clamp(1.65rem, 5.3vw, 2.25rem)/1.12 var(--font-sans);
+  text-transform: none;
+}
+.reaction-session.fm-theme .reaction-summary > p,
+.reaction-session.fm-theme .reaction-details summary,
+.schulte-session.fm-theme .schulte-footer > span,
+.schulte-session.fm-theme .schulte-summary > p { color: var(--fm-muted); }
+.reaction-session.fm-theme .reaction-details dl { color: var(--fm-text); }
+.schulte-session.fm-theme .schulte-header h1 { color: var(--fm-text); }
+.schulte-session.fm-theme .schulte-target {
+  border: 1px solid var(--fm-control-line);
+  background: var(--fm-surface-control);
+  color: var(--fm-muted);
+}
+.schulte-session.fm-theme .schulte-target strong,
+.schulte-session.fm-theme .schulte-result-time { color: var(--fm-accent); }
+.schulte-session.fm-theme .schulte-cell {
+  border-color: var(--fm-control-line);
+  background: var(--fm-surface-control);
+  color: var(--fm-text);
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+.schulte-session.fm-theme .schulte-cell[data-found] {
+  border-color: var(--fm-line-soft);
+  background: var(--fm-rail);
+  color: var(--fm-muted);
+}
+.schulte-session.fm-theme .schulte-cell[data-error] { border-color: #e2938c; background: #3a2b3b; }
+.schulte-session.fm-theme .schulte-results {
+  border: 1.4px solid var(--fm-line);
+  border-radius: var(--fm-radius);
+  background: var(--fm-surface-raised);
+  padding: .95rem;
+  box-shadow: var(--fm-glow);
+}
+.schulte-session.fm-theme .schulte-results dt { color: var(--fm-muted); }
 .movement-session.fm-theme[data-phase="signal"] .round-clock {
   border-color: #0b1528;
   background: #0b1528;
@@ -152,6 +222,7 @@
   line-height: 1.06;
   text-transform: none;
 }
+.movement-session.fm-theme .session-summary h1:focus { outline: none; }
 .movement-session.fm-theme .rest-clock { color: var(--fm-text); }
 .movement-session.fm-theme .summary-mark {
   border-color: var(--fm-line);
@@ -173,5 +244,6 @@
 
 @media (max-width: 430px) {
   .fm-theme .module-heading h1 { font-size: clamp(1.55rem, 7vw, 1.9rem); }
+  .fm-theme .page-heading h1 { font-size: clamp(1.55rem, 7vw, 1.9rem); }
   .fm-theme .panel { padding: .95rem; }
 }

@@ -23,7 +23,7 @@ const proposals = [
 
 const dateFormat = new Intl.DateTimeFormat('pl-PL', { dateStyle: 'short', timeStyle: 'short' })
 
-function TrainingCards({ heading: Heading = 'h3' }: { heading?: 'h2' | 'h3' }) {
+function TrainingCards({ heading: Heading = 'h3', includeWarmup = false }: { heading?: 'h2' | 'h3'; includeWarmup?: boolean }) {
   return (
     <ul className="dashboard-cards" role="list">
       {cards.map(({ id, title, description, icon: Icon }) => {
@@ -41,7 +41,21 @@ function TrainingCards({ heading: Heading = 'h3' }: { heading?: 'h2' | 'h3' }) {
           </li>
         )
       })}
+      {includeWarmup && <WarmupTile />}
     </ul>
+  )
+}
+
+function WarmupTile() {
+  return (
+    <li className="dashboard-proposals dashboard-warmup">
+      <a href={routeHref('rozgrzewka')}>
+        <Dumbbell size={23} aria-hidden="true" />
+        <img className="dashboard-warmup-art" src={`${import.meta.env.BASE_URL}illustrations/rozgrzewka-final.png`} alt="" aria-hidden="true" />
+        <span>Rozgrzewka</span>
+        <ChevronRight size={17} aria-hidden="true" />
+      </a>
+    </li>
   )
 }
 
@@ -99,6 +113,13 @@ export function Home() {
         </h2>
         <TrainingCards />
       </section>
+      <section className="dashboard-panel proposals-panel" aria-labelledby="proposals-title">
+        <header>
+          <h2 className="dashboard-heading" id="proposals-title"><Dumbbell aria-hidden="true" /> Propozycje treningowe</h2>
+          <a href={routeHref('propozycje')}>Pokaż wszystkie <ChevronRight size={16} aria-hidden="true" /></a>
+        </header>
+        <ProposalLinks />
+      </section>
       <div className="dashboard-information">
         <section className="dashboard-panel" aria-labelledby="upcoming-title">
           <h2 className="dashboard-heading" id="upcoming-title"><CalendarDays aria-hidden="true" /> Najbliższe wydarzenia</h2>
@@ -107,15 +128,13 @@ export function Home() {
             <a href={routeHref('kalendarz')}>Kalendarz <ChevronRight size={15} aria-hidden="true" /></a>
           </div>
         </section>
+      </div>
+      <ul className="dashboard-cards" aria-label="Asystent rozgrzewki">
+        <WarmupTile />
+      </ul>
+      <div className="dashboard-information">
         <RecentActivity />
       </div>
-      <section className="dashboard-panel proposals-panel" aria-labelledby="proposals-title">
-        <header>
-          <h2 className="dashboard-heading" id="proposals-title"><Dumbbell aria-hidden="true" /> Propozycje treningowe</h2>
-          <a href={routeHref('propozycje')}>Pokaż wszystkie <ChevronRight size={16} aria-hidden="true" /></a>
-        </header>
-        <ProposalLinks />
-      </section>
     </div>
   )
 }
@@ -125,7 +144,7 @@ export function TrainingDirectory() {
     <div className="dashboard">
       <BackLink />
       <h1 id="page-title" className="dashboard-heading" tabIndex={-1}><Target aria-hidden="true" /> Wszystkie treningi</h1>
-      <TrainingCards heading="h2" />
+      <TrainingCards heading="h2" includeWarmup />
       <div className="dashboard-panel-links">
         <a href="#/historia">Historia treningów <ChevronRight size={16} aria-hidden="true" /></a>
         <a href="#/rankingi">Rankingi TOP 10 <Trophy size={16} aria-hidden="true" /></a>

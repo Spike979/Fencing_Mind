@@ -1,6 +1,6 @@
 # Fencing Mind — system wizualny
 
-Stan po etapie UI-02. Źródłem rozstrzygającym jest zatwierdzona strona główna z etapu 05D oraz jej rzeczywiste style w `src/dashboard.css`. Ten dokument opisuje wyciągnięte z niej zasady, a nie nową identyfikację. Reakcje ruchowe są pierwszym ekranem używającym wspólnych tokenów. Pozostałe moduły przechodzą na nie dopiero w zatwierdzonych etapach.
+Stan po etapie UI-03. Źródłem rozstrzygającym jest zatwierdzona strona główna z etapu 05D oraz jej rzeczywiste style w `src/dashboard.css`. Ten dokument opisuje wyciągnięte z niej zasady, a nie nową identyfikację. Reakcje ruchowe były pierwszym ekranem używającym wspólnych tokenów w UI-02; UI-03 stosuje je we wszystkich istniejących widokach i w samodzielnym prototypie R06.
 
 ## Fundament
 
@@ -28,7 +28,7 @@ Obowiązujące wartości są zdefiniowane w `src/design-system.css`. Alias `--da
 | Odstęp sekcji | `--fm-space` | `1.25rem` |
 | Światło panelu i obrys fokusu | `--fm-glow`, `--fm-focus` | cień z `dashboard.css`, `#d6faff` |
 
-Nie używaj starej palety `--color-canvas`, `--color-surface`, `--color-accent` przy nowych widokach. Pozostaje ona w starszych modułach do czasu ich migracji. Stosuj tokeny dla funkcji wizualnych; kolor sygnału i stan błędu mają osobne znaczenie.
+Nie używaj starej palety `--color-canvas`, `--color-surface`, `--color-accent` przy nowych widokach. Stare definicje pozostają w bazowym arkuszu dla zgodności z istniejącymi klasami, lecz widoki w `fm-theme` pobierają wartości `--fm-*`. Stosuj tokeny dla funkcji wizualnych; kolor sygnału i stan błędu mają osobne znaczenie.
 
 ## Typografia, rytm i stany
 
@@ -50,10 +50,12 @@ Nie używaj starej palety `--color-canvas`, `--color-surface`, `--color-accent` 
 | Nawigacja, wybór, przełącznik, lista, dialog, błąd | `src/components/controls.tsx`: `BackLink`, `Choices`, `Toggle`, `SelectField`, `Modal`, `ErrorText` | Użyj istniejącego API; dla dialogu w nowej stylistyce przekaż `visualSystem`. |
 | Suwak i dźwięk | `src/components/TrainingSoundFields.tsx` | Wspólne pole głośności z etykietą i akcją odsłuchu. |
 | Przyciski | istniejące klasy `.primary-button`, `.secondary-button`, `.icon-button` w `src/styles.css` i wariant w `src/design-system.css` | Wybierz klasę według znaczenia akcji; nie twórz wariantu modułowego. |
-| Historia, ranking, nagroda | `src/components/History.tsx`, `Rankings.tsx`, `RankingReward.tsx` | Wspólne widoki i dane różnych modułów; ich migracja wizualna wymaga osobnego etapu. |
+| Historia, ranking, nagroda | `src/components/History.tsx`, `Rankings.tsx`, `RankingReward.tsx` | Wspólne widoki i dane różnych modułów; ich powierzchnie i typografia używają `fm-theme`, a barwy medali zachowują znaczenie. |
 | Ikony i rama | `DashboardIcons.tsx`, `AppNavigation.tsx` | Korzystaj z istniejących zasobów i nawigacji. |
 
-Nowa stylistyka jest aktywowana klasą `fm-theme` na korzeniu widoku lub dialogu. Jest to zakres stylów, który pozwala migrować moduły etapami bez zmiany pozostałych ekranów. Formularz i sesja Reakcji ruchowych pokazują wzorzec w `ModulePage.tsx`, `MovementFields.tsx`, `MovementPresets.tsx` i `MovementSession.tsx`.
+Wspólna stylistyka jest aktywowana klasą `fm-theme` na korzeniu aplikacji i osobno na dialogach renderowanych do `document.body`. `ModulePage` korzysta z `ScreenHeading` i ikon zgodnych z kartami Startu we wszystkich czterech modułach. Panele, przyciski, wybory, przełączniki, pola, suwaki, historia, ranking i ustawienia dzielą jeden zestaw reguł w `src/design-system.css`. Formularz i sesja Reakcji ruchowych pozostają wzorcem składania komponentów w `ModulePage.tsx`, `MovementFields.tsx`, `MovementPresets.tsx` i `MovementSession.tsx`.
+
+W UI-03 sesje GO/NO-GO i Stop-Signal używają `fm-theme` na pełnoekranowym dialogu. Neutralny obszar odpowiedzi ma granatową powierzchnię, lecz zielony, czerwony i żółty bodziec zachowują pełne pole koloru. Sesja Schultego używa granatowych komórek i cyjanowego wyniku; błąd oraz barwy medali nadal są semantyczne. Samodzielny R06 ma lokalne odpowiedniki tokenów w `prototypes/r06/index.html`, bez importowania kodu aplikacji i bez zmian harmonogramu audio.
 
 ```tsx
 <main className="config-page fm-theme">

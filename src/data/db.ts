@@ -5,10 +5,36 @@ import { protectUpdate } from '../update-protection.ts'
 import { backupFormat, backupVersion, validateBackup, type BackupV1 } from './backup.ts'
 import { hasSessionHistory, isExpiredSession } from './history.ts'
 import { defaults, type Settings, type TrainingSession } from './model.ts'
+import { defaultCopy, validateWarmup, type WarmupCopy } from '../modules/warmup-plan.ts'
 
 const storeNames = ['settings', 'presets', 'sessions', 'rankings'] as const
 type StoreName = typeof storeNames[number]
 let connection: Promise<IDBDatabase> | undefined
+const warmupKey = 'warmup.v1'
+
+export async function readWarmup(): Promise<WarmupCopy> {
+  const value = await transaction<unknown>('settings', 'readonly', store => store.get(warmupKey))
+  return value === undefined ? defaultCopy() : validateWarmup(value,'read')
+}
+const changedMessage='Plan się zmienił w innej karcie. Otwórz go ponownie.'
+export function writeWarmup(input: unknown,expected?:WarmupCopy,restore=false) {
+  const copy = validateWarmup(structuredClone(input),restore?undefined:expected)
+  const snapshot=JSON.stringify(expected)
+  return protectUpdate(async()=>{
+    const db=await openDatabase()
+    return new Promise<void>((resolve,reject)=>{
+      const tx=db.transaction('settings','readwrite')
+      const store=tx.objectStore('settings')
+      const read=store.get(warmupKey)
+      tx.oncomplete=()=>resolve()
+      tx.onabort=()=>reject(tx.error??Error(changedMessage))
+      read.onsuccess=()=>{
+        if(expected&&JSON.stringify(read.result??defaultCopy())!==snapshot){tx.abort();return}
+        store.put(copy,warmupKey)
+      }
+    })
+  })
+}
 
 export function createRecordId() {
   return crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint32Array(4)), (word) => word.toString(16).padStart(8, '0')).join('')
@@ -186,7 +212,10 @@ export async function exportBackup(now = Date.now()): Promise<BackupV1> {
 
     operation.oncomplete = () => {
       try {
-        const savedSettings = Object.fromEntries(settingKeys.result.map((key, index) => {
+        const warmupIndex = settingKeys.result.indexOf(warmupKey)
+        const warmup = warmupIndex < 0 ? undefined : validateWarmup(settingValues.result[warmupIndex],'read')
+        const savedSettings = Object.fromEntries(settingKeys.result.flatMap((key, index) => {
+          if (key === warmupKey) return []
           if (typeof key !== 'string' || !Object.hasOwn(defaults, key)) {
             throw new Error('Znaleziono ustawienie w nieobsługiwanym formacie.')
           }
@@ -194,17 +223,17 @@ export async function exportBackup(now = Date.now()): Promise<BackupV1> {
           if (value === null || typeof value !== 'object' || Array.isArray(value)) {
             throw new Error('Znaleziono ustawienie w nieobsługiwanym formacie.')
           }
-          return [key, withSettingDefaults(key as keyof Settings, value)]
+          return [[key, withSettingDefaults(key as keyof Settings, value)]]
         }))
         const records: TrainingSession[] = sessions.result
         resolve(validateBackup({
           format: backupFormat, version: backupVersion, exportedAt: new Date(now).toISOString(),
           data: {
-            settings: savedSettings, presets: presets.result, rankings: rankings.result,
+            settings: savedSettings, presets: presets.result, rankings: rankings.result, ...(warmup ? { warmup } : {}),
             sessions: records.filter((session) => hasSessionHistory(session) && !isExpiredSession(session, now)),
             archivedSessions: records.filter((session) => !hasSessionHistory(session)),
           },
-        }))
+        },true))
       } catch (error) {
         reject(error)
       }
@@ -213,11 +242,11 @@ export async function exportBackup(now = Date.now()): Promise<BackupV1> {
   })
 }
 
-export function importBackup(input: unknown, now = Date.now()) {
-  return protectUpdate(() => restoreBackup(input, now))
+export function importBackup(input: unknown, now = Date.now(),expected?:WarmupCopy) {
+  return protectUpdate(() => restoreBackup(input, now,expected))
 }
 
-async function restoreBackup(input: unknown, now: number) {
+async function restoreBackup(input: unknown, now: number,expected?:WarmupCopy) {
   const { data } = validateBackup(structuredClone(input))
   const database = await openDatabase()
   return new Promise<void>((resolve, reject) => {
@@ -230,7 +259,16 @@ async function restoreBackup(input: unknown, now: number) {
       const sessions = operation.objectStore('sessions')
       const rankings = operation.objectStore('rankings')
 
-      for (const name of storeNames) operation.objectStore(name).clear()
+      for (const name of storeNames) if (name !== 'settings') operation.objectStore(name).clear()
+      if(data.warmup&&expected){
+        const read=settings.get(warmupKey)
+        read.onsuccess=()=>{if(JSON.stringify(read.result??defaultCopy())!==JSON.stringify(expected))operation.abort()}
+      }
+      // A pre-LANG backup carries no decision about the local language form.
+      for (const key of Object.keys(defaults)) {
+        if (key !== 'language' || data.settings.language) settings.delete(key)
+      }
+      if (data.warmup) settings.put(data.warmup, warmupKey)
       for (const [key, value] of Object.entries(data.settings)) settings.add(value, key)
       for (const preset of data.presets) presets.add(preset)
       for (const session of data.sessions) {

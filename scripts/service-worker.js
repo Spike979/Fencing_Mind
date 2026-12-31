@@ -41,6 +41,7 @@ self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return
 
+  if (request.url.startsWith(new URL('./r08/', self.registration.scope).href)) return
   if (request.mode === 'navigate') {
     event.respondWith(caches.open(cacheName).then(async (cache) => (await cache.match(index)) ?? fetch(request)))
   } else if (files.has(request.url)) {

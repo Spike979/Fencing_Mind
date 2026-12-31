@@ -1,0 +1,63 @@
+.welcome {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #03192c;
+  padding: max(1rem, env(safe-area-inset-top)) 0 max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.welcome .brand-wordmark > span {
+  display: block;
+  white-space: nowrap;
+  font-size: clamp(2.7rem, 12vw, 3.8rem);
+}
+.welcome .brand-wordmark small {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(.85rem, 3.6vw, 1.1rem);
+  margin-top: .3rem;
+}
+
+.welcome-athletes {
+  width: min(100%, max(14rem, 55svh), 34rem);
+  height: auto;
+  margin-top: clamp(.5rem, 2svh, 1.5rem);
+  mask-image: linear-gradient(transparent, black 7%, black 70%, transparent 98%),
+    linear-gradient(to right, transparent, black 10%, black 94%, transparent);
+  mask-composite: intersect;
+}
+
+.welcome h1 {
+  margin-top: -3svh;
+  font-size: clamp(2rem, 8vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.welcome h1::after {
+  content: '';
+  display: block;
+  width: 8rem;
+  height: 1px;
+  margin: .8rem auto;
+  background: linear-gradient(90deg, transparent, var(--fm-accent), transparent);
+}
+.welcome > p {
+  max-width: min(90%, 21rem);
+  color: var(--fm-muted);
+  text-wrap: balance;
+}
+.welcome > fieldset { width: min(90%, 24rem); margin-top: 1.3rem; }
+.welcome legend { position: absolute; clip-path: inset(50%); }
+.welcome .choice-list { gap: .8rem; }
+.welcome .choice span { min-height: 3.4rem; font-size: 1rem; }
+
+@media (max-height: 700px) {
+  .welcome .brand-wordmark > span { font-size: 2.6rem; }
+  .welcome .brand-wordmark small { font-size: .82rem; }
+  .welcome-athletes { width: min(100%, max(13rem, 45svh)); }
+  .welcome h1::after { margin: .5rem auto; }
+  .welcome > fieldset { margin-top: .8rem; }
+}

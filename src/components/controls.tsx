@@ -11,7 +11,7 @@ export function Choices<T extends string | number>({
 }: {
   label: string
   name: string
-  value: T
+  value: T | undefined
   options: readonly { value: T; label: string }[]
   onChange: (value: T) => void
 }) {
@@ -73,7 +73,7 @@ export function SelectField({
 }
 
 export function Modal({
-  title, onClose, children, visualSystem = false,
+  title, onClose, children, visualSystem = true,
 }: {
   title: string
   onClose: () => void

@@ -1,8 +1,8 @@
-import { Play } from 'lucide-react'
+import { Grid3X3, Play } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { modules, type ModuleId } from '../modules/catalog'
 import { BackLink, ErrorText, Modal } from './controls'
-import { RunningFencerIcon } from './DashboardIcons'
+import { GoNoGoIcon, RunningFencerIcon, StopHandIcon } from './DashboardIcons'
 import { ScreenHeading } from './VisualSystem'
 
 export function ModulePage({
@@ -16,23 +16,22 @@ export function ModulePage({
   children: ReactNode
   previewOnly?: boolean
 }) {
-  const { title, description, icon: Icon, accent } = modules[module]
-  const pilot = module === 'reakcje-ruchowe'
+  const { title, description } = modules[module]
+  const moduleIcons = {
+    'go-no-go': <GoNoGoIcon size={29} strokeWidth={1.7} />,
+    'reakcje-ruchowe': <RunningFencerIcon size={29} strokeWidth={1.7} />,
+    'tablice-schultego': <Grid3X3 size={29} strokeWidth={1.7} />,
+    'stop-signal': <StopHandIcon size={29} strokeWidth={1.7} />,
+  }
   const [notice, setNotice] = useState(false)
   const [startError, setStartError] = useState('')
   const [showValidation, setShowValidation] = useState(false)
   const [starting, setStarting] = useState(false)
 
   return (
-    <div className={pilot ? 'config-page fm-theme' : 'config-page'}>
+    <div className="config-page fm-theme">
       <BackLink />
-      {pilot ? <ScreenHeading icon={<RunningFencerIcon size={29} strokeWidth={1.7} />} title={title} description={description} /> : <header className="module-heading" data-accent={accent}>
-        <span className="module-icon"><Icon size={29} strokeWidth={1.7} aria-hidden="true" /></span>
-        <div>
-          <h1 id="page-title" tabIndex={-1}>{title}</h1>
-          <p>{description}</p>
-        </div>
-      </header>}
+      <ScreenHeading icon={moduleIcons[module]} title={title} description={description} />
       {loading ? <p className="panel" role="status">Wczytywanie konfiguracji…</p> : (
         <form className="config-form" onSubmit={async (event) => {
           event.preventDefault()
@@ -60,7 +59,7 @@ export function ModulePage({
         </form>
       )}
       {notice && (
-        <Modal title="Konfiguracja zapisana" onClose={() => setNotice(false)} visualSystem={pilot}>
+        <Modal title="Konfiguracja zapisana" onClose={() => setNotice(false)} visualSystem>
           <p>Trening będzie dostępny w kolejnym etapie aplikacji.</p>
           <button className="primary-button w-full" type="button" onClick={() => setNotice(false)}>Wróć do ustawień treningu</button>
         </Modal>

@@ -1,3 +1,4 @@
+import type { LanguageForm } from '../language.ts'
 import type { ModuleId } from '../modules/catalog'
 import { defaultMovementConfig } from '../modules/movement-model.ts'
 import type { MovementConfig } from '../modules/movement-model'
@@ -10,6 +11,7 @@ export interface Settings {
   'reakcje-ruchowe': MovementConfig
   'tablice-schultego': SchulteConfig
   'stop-signal': StopSignalConfig
+  language: { form?: LanguageForm }
   preferences: { reducedMotion: boolean; rewardSounds: boolean }
 }
 
@@ -18,6 +20,7 @@ export const defaults: Settings = {
   'reakcje-ruchowe': defaultMovementConfig,
   'tablice-schultego': { boardSize: 5, boardCount: 1, showTimer: true },
   'stop-signal': { mode: 'stop-screen', trials: 30, stopShare: defaultStopShare, stopDelay: defaultStopDelay, delayMode: 'fixed', sound: true, volume: 70 },
+  language: {},
   preferences: { reducedMotion: false, rewardSounds: true },
 }
 

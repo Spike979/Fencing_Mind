@@ -1,8 +1,10 @@
+import { isLanguageForm } from '../language.ts'
 import { colorIds, exercises, intervalLimits, intervalStepMs, roundLimits, type MovementPreset, type StoredMovementConfig } from '../modules/movement-model.ts'
 import { stopDelayRange, stopDelayStep, stopShareRange, stopShareStep, trialRange } from '../modules/reaction-model.ts'
 import { compareRankingEntries, rankingKey, type RankingBucket } from '../modules/ranking-model.ts'
 import { hasSessionHistory, isExpiredSession } from './history.ts'
 import type { Settings, TrainingSession } from './model.ts'
+import { validateWarmup, type WarmupCopy } from '../modules/warmup-plan.ts'
 
 export const backupFormat = 'fencing-mind-backup'
 export const backupVersion = 1
@@ -19,6 +21,7 @@ export interface BackupV1 {
     sessions: TrainingSession[]
     archivedSessions: TrainingSession[]
     rankings: RankingBucket[]
+    warmup?: WarmupCopy
   }
 }
 
@@ -98,6 +101,7 @@ const settingChecks: Fields = {
   'reakcje-ruchowe': movementConfig,
   'tablice-schultego': (value) => fields(value, { boardSize: size, boardCount: oneOf(1, 3), showTimer: boolean },
     { direction: oneOf('ascending', 'descending') }),
+  language: (value) => fields(value, { form: isLanguageForm }),
   preferences: (value) => fields(value, { reducedMotion: boolean, rewardSounds: boolean }),
 }
 
@@ -167,7 +171,7 @@ function validDate(value: unknown) {
   return Number.isFinite(time) && new Date(time).toISOString() === value
 }
 
-function validateV1(value: unknown): BackupV1 {
+function validateV1(value: unknown, reading=false): BackupV1 {
   if (!fields(value, {
     format: oneOf(backupFormat), version: oneOf(backupVersion), exportedAt: validDate, data: isObject,
   })) throw new Error('Nagłówek kopii zapasowej jest niepoprawny.')
@@ -177,7 +181,7 @@ function validateV1(value: unknown): BackupV1 {
     sessions: arrayOf(session),
     archivedSessions: arrayOf(session),
     rankings: arrayOf(ranking),
-  })) throw new Error('Kopia zawiera niepoprawne ustawienia, zestawy, sesje lub rankingi.')
+  }, { warmup: (value) => { validateWarmup(value,reading?'read':undefined); return true } })) throw new Error('Kopia zawiera niepoprawne ustawienia, zestawy, sesje lub rankingi.')
   const backup = value as unknown as BackupV1
   const { presets, sessions, archivedSessions, rankings } = backup.data
   if (!unique(presets.map(({ id }) => id)) || !unique(rankings.map(({ key }) => key)) ||
@@ -189,10 +193,10 @@ function validateV1(value: unknown): BackupV1 {
   return backup
 }
 
-export function validateBackup(value: unknown): BackupV1 {
+export function validateBackup(value: unknown, reading=false): BackupV1 {
   if (!isObject(value) || value.format !== backupFormat) throw new Error('To nie jest kopia zapasowa Fencing Mind.')
   switch (value.version) {
-    case 1: return validateV1(value)
+    case 1: return validateV1(value,reading)
     default: throw new Error('Ta wersja kopii zapasowej nie jest obsługiwana.')
   }
 }
@@ -216,5 +220,6 @@ export function summarizeBackup({ data }: BackupV1, now = Date.now()) {
     sessions,
     expiredSessions: data.sessions.length - sessions,
     archivedSessions: data.archivedSessions.length,
+    ...(data.warmup ? { warmupPlans: data.warmup.plany.length } : {}),
   }
 }
