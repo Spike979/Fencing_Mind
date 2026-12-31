@@ -1,3 +1,5 @@
+import { NavigationSettings } from './AppNavigation'
+import { navigationLayout } from '../navigation-layout'
 import { ChevronDown, Download } from 'lucide-react'
 import type { Settings as StoredSettings } from '../data/model'
 import type { Pwa } from '../pwa'
@@ -27,6 +29,8 @@ export function Settings({
       <BackLink />
       <header className="page-heading"><h1 id="page-title" tabIndex={-1}>Ustawienia</h1></header>
       <div className="config-form">
+        {!loading && <NavigationSettings shortcuts={navigationLayout(preferences.shortcuts)}
+          onChange={(shortcuts) => save({ ...preferences, shortcuts })} />}
         <section className="panel" aria-labelledby="accessibility-title">
           <h2 id="accessibility-title">Dostępność</h2>
           {loading ? <p role="status">Wczytywanie ustawień…</p> : (

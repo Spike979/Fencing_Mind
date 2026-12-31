@@ -1,3 +1,4 @@
+import type { Shortcut } from '../navigation-layout.ts'
 import type { LanguageForm } from '../language.ts'
 import type { ModuleId } from '../modules/catalog'
 import { defaultMovementConfig } from '../modules/movement-model.ts'
@@ -12,7 +13,7 @@ export interface Settings {
   'tablice-schultego': SchulteConfig
   'stop-signal': StopSignalConfig
   language: { form?: LanguageForm }
-  preferences: { reducedMotion: boolean; rewardSounds: boolean }
+  preferences: { reducedMotion: boolean; rewardSounds: boolean; shortcuts?: Shortcut[] }
 }
 
 export const defaults: Settings = {

@@ -602,3 +602,29 @@ body:has(.more-sheet[open]) { overflow: hidden; }
     gap: .6em;
   }
 }
+
+.shortcut-settings { display: grid; gap: .75rem; min-width: 0; }
+.shortcut-preview {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  padding-block: .75rem;
+  background: var(--fm-rail);
+  border-radius: var(--fm-radius-control);
+  container-type: inline-size;
+}
+.shortcut-preview li {
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  font-size: min(3.23cqi, .76rem);
+  font-weight: 750;
+}
+.shortcut-preview svg { color: var(--dash-accent); }
+.shortcut-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: .4rem; align-items: center; }
+.shortcut-row .icon-button:disabled { opacity: .35; }
+.mobile-navigation a span { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 24rem) {
+  .shortcut-row .select-control select { font-size: .8rem; padding-inline: .4rem 1.5rem; }
+  .mobile-navigation a[href="#/rozgrzewka"] span { font-size: .92em; }
+}

@@ -188,3 +188,6 @@ Po próbie zamknięcia procesu dodano kopię ostatniej pauzy w transakcji Indexe
 
 ## UI-04B
 Usunięto sygnet z nagłówka, zestawiono napis i hasło, ukryto podpis profilu na telefonach. Zmieniono tytuł i kolejność Startu, dopasowano wiersze propozycji. Zachowano ikony PWA i grafikę rozgrzewki.
+
+## UI-04C • Personalizacja nawigacji
+Dodano Pasek nawigacji z podglądem, wyborem i zmianą kolejności trzech skrótów, resetem oraz automatycznym zapisem w preferencjach. Menu Więcej i panel boczny stosują zapisany układ. Dodano walidację kopii v1 i testy nawigacji.

@@ -1,5 +1,5 @@
 import {
-  Bell, BookOpenText, CalendarDays, ClipboardList, Dumbbell, Ellipsis, House, Settings, UserRound, X,
+  ArrowDown, ArrowUp, Bell, BookOpenText, CalendarDays, ClipboardList, Dumbbell, Ellipsis, House, Settings, UserRound, X,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { athleteLabel, profileTitle } from '../language'
@@ -7,6 +7,8 @@ import { useLanguage } from '../use-language'
 import { TacticsKnightIcon, TargetArrowIcon } from './DashboardIcons'
 import type { ComponentType, SVGProps } from 'react'
 import { isPlannedRoute, primaryRoute, routeHref, type Route } from '../navigation'
+import { defaultShortcuts, isNavigationLayout, remainingRoutes, shortcutRoutes, type Shortcut } from '../navigation-layout'
+import { SelectField } from './controls'
 
 type NavIcon = ComponentType<SVGProps<SVGSVGElement> & { size?: number; strokeWidth?: number }>
 type NavItem = { route: Route; label: string; icon: NavIcon }
@@ -20,14 +22,72 @@ const calendar: NavItem = { route: 'kalendarz', label: 'Kalendarz', icon: Calend
 const profile: NavItem = { route: 'profil', label: 'Mój profil', icon: UserRound }
 const settings: NavItem = { route: 'ustawienia', label: 'Ustawienia', icon: Settings }
 
-const desktopGroups = [
-  [start, training, academy, tactics, { route: 'propozycje', label: 'Propozycje treningowe', icon: Dumbbell } satisfies NavItem],
-  [calendar, diary, profile],
-  [settings],
-]
+const choices: Record<Shortcut, NavItem> = {
+  taktyka: tactics,
+  akademia: { ...academy, label: 'Akademia' },
+  dziennik: diary,
+  kalendarz: calendar,
+  profil: { ...profile, label: 'Profil' },
+  rozgrzewka: { route: 'rozgrzewka', label: 'Rozgrzewka', icon: Dumbbell },
+  treningi: { ...training, label: 'Wszystkie treningi' },
+}
+const home = { ...start, label: 'Start' }
+const proposals: NavItem = { route: 'propozycje', label: 'Propozycje treningowe', icon: Dumbbell }
+type NavigationProps = { route: Route; shortcuts: Shortcut[] }
 
-const mobileItems = [{ ...start, label: 'Start' }, tactics, { ...academy, label: 'Akademia' }, diary]
-const moreItems = [calendar, profile, { route: 'rozgrzewka', label: 'Rozgrzewka', icon: Dumbbell } satisfies NavItem, { ...training, label: 'Wszystkie treningi' }, settings]
+function remaining(shortcuts: Shortcut[]) {
+  return remainingRoutes(shortcuts).map(key => choices[key])
+}
+
+function compactLabel(item: NavItem) {
+  return item.route === 'treningi' ? 'Treningi' : item.label
+}
+
+export function NavigationSettings({ shortcuts, onChange }: {
+  shortcuts: Shortcut[]
+  onChange: (items: Shortcut[]) => void
+}) {
+  const form = useLanguage()
+  function move(index: number, offset: number) {
+    const next = [...shortcuts]
+    const target = index + offset
+    next[index] = shortcuts[target]
+    next[target] = shortcuts[index]
+    onChange(next)
+  }
+
+  return (
+    <section className="panel shortcut-settings" aria-labelledby="shortcuts-title">
+      <h2 id="shortcuts-title">Pasek nawigacji</h2>
+      <ul className="shortcut-preview" aria-label="Podgląd paska nawigacji">
+        {[home, ...shortcuts.map(key => choices[key]), { label: 'Więcej', icon: Ellipsis, route: 'ustawienia' } satisfies NavItem].map(item => (
+          <li key={item.route}><item.icon size={22} aria-hidden="true" />{compactLabel(item)}</li>
+        ))}
+      </ul>
+      <p className="offline-message">Wybierz trzy skróty. Strzałkami zmienisz kolejność. Zmiany zapisują się automatycznie.</p>
+      {shortcuts.map((key, index) => (
+        <div className="shortcut-row" key={index}>
+          <SelectField label={'Skrót ' + (index + 1)} hideLabel value={key}
+            onChange={value => {
+              const next = shortcuts.map((entry, position) => position === index ? value : entry)
+              if (isNavigationLayout(next)) onChange(next)
+            }}>
+            {shortcutRoutes.filter(route => route === key || !shortcuts.includes(route)).map(route => (
+              <option key={route} value={route}>{route === 'profil' ? profileTitle[form] : choices[route].label}</option>
+            ))}
+          </SelectField>
+          <button type="button" className="icon-button" disabled={index === 0}
+            aria-label={'Przesuń w górę: ' + choices[key].label} onClick={() => move(index, -1)}><ArrowUp size={18} /></button>
+          <button type="button" className="icon-button" disabled={index === shortcuts.length - 1}
+            aria-label={'Przesuń w dół: ' + choices[key].label} onClick={() => move(index, 1)}><ArrowDown size={18} /></button>
+        </div>
+      ))}
+      <button type="button" className="secondary-button" onClick={() => onChange([...defaultShortcuts])}>
+        Przywróć domyślny układ
+      </button>
+    </section>
+  )
+}
 
 export function Brand() {
   return (
@@ -40,25 +100,31 @@ export function Brand() {
   )
 }
 
-function NavigationLink({ item, route, badge = false, onClick }: {
+function NavigationLink({ item, route, badge = false, compact = false, onClick }: {
   item: NavItem
   route: Route
   badge?: boolean
+  compact?: boolean
   onClick?: () => void
 }) {
   const { route: target, label, icon: Icon } = item
   const form = useLanguage()
   const current = route === target ? 'page' : primaryRoute(route) === target ? 'location' : undefined
   return (
-    <a href={routeHref(target)} aria-current={current} onClick={onClick}>
+    <a href={routeHref(target)} aria-label={target === 'profil' ? profileTitle[form] : label} aria-current={current} onClick={onClick}>
       <Icon aria-hidden="true" size={21} strokeWidth={1.75} />
-      <span>{target === 'profil' ? profileTitle[form] : label}</span>
+      <span>{compact ? compactLabel(item) : target === 'profil' ? profileTitle[form] : label}</span>
       {badge && isPlannedRoute(target) && <small className="nav-soon">Wkrótce</small>}
     </a>
   )
 }
 
-export function DesktopNavigation({ route }: { route: Route }) {
+export function DesktopNavigation({ route, shortcuts }: NavigationProps) {
+  const desktopGroups = [
+    [start, ...shortcuts.map(key => choices[key])],
+    [...remaining(shortcuts), proposals],
+    [settings],
+  ]
   return (
     <aside className="desktop-rail">
       <div className="desktop-rail-inner">
@@ -97,7 +163,9 @@ export function AppHeader({ route }: { route: Route }) {
   )
 }
 
-export function MobileNavigation({ route }: { route: Route }) {
+export function MobileNavigation({ route, shortcuts }: NavigationProps) {
+  const mobileItems = [home, ...shortcuts.map(key => choices[key])]
+  const moreItems = [...remaining(shortcuts), settings]
   const sheet = useRef<HTMLDialogElement>(null)
   const [expanded, setExpanded] = useState(false)
   const activeSection = primaryRoute(route)
@@ -123,7 +191,7 @@ export function MobileNavigation({ route }: { route: Route }) {
     <>
       <nav className="mobile-navigation" aria-label="Nawigacja mobilna">
         <ul role="list">
-          {mobileItems.map((item) => <li key={item.route}><NavigationLink item={item} route={route} /></li>)}
+          {mobileItems.map((item) => <li key={item.route}><NavigationLink compact item={item} route={route} /></li>)}
           <li>
             <button type="button" aria-haspopup="dialog" aria-controls="more-navigation" aria-expanded={expanded}
               aria-current={moreActive ? 'location' : undefined} onClick={showMore}>

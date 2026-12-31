@@ -125,3 +125,6 @@ Właściciel wskazał telefony na turniejach wyjazdowych jako podstawowe środow
 
 ## UI-04B
 Właściciel zatwierdził R08.2, sygnet jako ikonę PWA, jednoliniowy napis bez sygnetu, hasło pod nim i kolejność Startu: moduły, propozycje, wydarzenia, rozgrzewka, aktywność. Tytuł propozycji i Pokaż wszystkie w jednym rzędzie. R09 po UI-04.
+
+## UI-04C • Personalizacja nawigacji
+Właściciel zatwierdził pomniejszony logotyp i tytuł Startu. Stałe pozycje Start i Więcej, trzy wybieralne skróty, automatyczny zapis i dostęp do pozostałych pozycji w Więcej. UI-04D wymaga odbioru UI-04C.

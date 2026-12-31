@@ -1,3 +1,4 @@
+import { navigationLayout } from './navigation-layout'
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AppHeader, DesktopNavigation, MobileNavigation } from './components/AppNavigation'
 import { LanguageContext, useLanguageSetting } from './use-language'
@@ -71,6 +72,7 @@ export function App() {
   const { value, loading, error, save, reload } = useSetting('preferences')
   const pwa = usePwa()
   const language = useLanguageSetting()
+  const shortcuts = navigationLayout(value?.shortcuts)
   const readsHistory = route === '' || route === 'historia'
   let page
   if (route === 'profil') {
@@ -119,7 +121,7 @@ export function App() {
           event.preventDefault()
           document.getElementById('page-content')?.focus()
         }}>Przejdź do treści</a>
-        <DesktopNavigation route={route} />
+        <DesktopNavigation route={route} shortcuts={shortcuts} />
         <div className="app-workspace">
           <AppHeader route={route} />
           <main className="shell site-main" id="page-content" tabIndex={-1}>
@@ -127,7 +129,7 @@ export function App() {
             <Suspense fallback={<p role="status">Wczytywanie…</p>}>{page}</Suspense>
           </main>
         </div>
-        <MobileNavigation route={route} />
+        <MobileNavigation route={route} shortcuts={shortcuts} />
       </div>
     </LanguageContext>
   )

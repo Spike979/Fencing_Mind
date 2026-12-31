@@ -1,3 +1,4 @@
+import { isNavigationLayout } from '../navigation-layout.ts'
 import { isLanguageForm } from '../language.ts'
 import { colorIds, exercises, intervalLimits, intervalStepMs, roundLimits, type MovementPreset, type StoredMovementConfig } from '../modules/movement-model.ts'
 import { stopDelayRange, stopDelayStep, stopShareRange, stopShareStep, trialRange } from '../modules/reaction-model.ts'
@@ -102,7 +103,7 @@ const settingChecks: Fields = {
   'tablice-schultego': (value) => fields(value, { boardSize: size, boardCount: oneOf(1, 3), showTimer: boolean },
     { direction: oneOf('ascending', 'descending') }),
   language: (value) => fields(value, { form: isLanguageForm }),
-  preferences: (value) => fields(value, { reducedMotion: boolean, rewardSounds: boolean }),
+  preferences: (value) => fields(value, { reducedMotion: boolean, rewardSounds: boolean }, { shortcuts: isNavigationLayout }),
 }
 
 const trial: Check = (value) => {

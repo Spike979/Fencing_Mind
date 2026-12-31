@@ -202,3 +202,6 @@ Priorytetem jest telefon z dostępem do internetu na turnieju wyjazdowym. Odbió
 
 ## UI-04B
 Odbiór UI-04B przez właściciela. Raport UI-04B.html i lokalny checkpoint/ui-04b (zmienione pliki). R09 po UI-04. UI-04C czeka.
+
+## UI-04C • Personalizacja nawigacji
+Odbiór UI-04C. Zrzuty i wyniki w UI-04C.html. Sprawdzić na fizycznym telefonie. UI-04D czeka na zgodę właściciela.

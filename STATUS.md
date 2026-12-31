@@ -251,3 +251,6 @@ Po regresji wykryto utratę pozycji przy wymuszonym zakończeniu Chrome tuż po 
 
 ## UI-04B
 UI-04B do odbioru. Edge 320/390/430/1440 px, pojedynczy wiersz propozycji, profil, lint, typecheck, build i diff --check OK. Telefon fizyczny do sprawdzenia.
+
+## UI-04C • Personalizacja nawigacji
+UI-04C do odbioru. Edge 320, 390, 430 i 1440 px, zmiana trzech pól, strzałki, menu, przeładowanie, reset, eksport i import IndexedDB oraz starsza kopia. 210 układów sprawdzono w testach podziału skrótów. Lint, typecheck, build i git diff --check OK.
