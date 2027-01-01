@@ -22,7 +22,7 @@ const benefits = {
     title: 'Tablice Schultego',
     summary: 'Ćwiczysz koncentrację i sprawne wyszukiwanie kolejnych liczb wzrokiem.',
     details: [
-      ['Przeszukiwanie wzrokowe', 'Po znalezieniu liczby przenosisz uwagę na kolejną. W szpadzie możesz spróbować podobnie przenosić uwagę między ostrzem a dłonią rywala. Czas na tablicy mówi o wykonaniu tego zadania.'],
+      ['Przeszukiwanie wzrokowe', 'Ćwiczysz sprawne przeszukiwanie wzrokowe, utrzymywanie koncentracji i przenoszenie uwagi na kolejne elementy zadania. Trening może wspierać ogólne przygotowanie uwagi przed walką. Wynik na tablicy pokazuje jednak sprawność wykonania tego konkretnego ćwiczenia, a nie umiejętność obserwowania przeciwnika na planszy.'],
     ],
   },
   'stop-signal': {
@@ -30,7 +30,7 @@ const benefits = {
     summary: 'Po sygnale do działania może pojawić się STOP. Ćwiczysz wycofanie reakcji, którą już przygotowujesz.',
     details: [
       ['Wariant ekranowy', 'Po GO przygotowujesz dotknięcie ekranu. Jeśli pojawi się STOP, spróbuj zatrzymać palec przed dotknięciem. W walce podobnej zmiany decyzji może wymagać rezygnacja z przygotowanej odpowiedzi.'],
-      ['Wariant fizyczny', 'Po GO zaczynasz ruch. Na STOP powstrzymaj go lub bezpiecznie przerwij, jeśli już trwa. Na planszy może się to przydać przy skracaniu kroku, gdy rywal nagle zmniejsza dystans.'],
+      ['Wariant fizyczny', 'Po sygnale GO rozpoczynasz ustalony ruch. Jeżeli pojawi się STOP, powstrzymujesz reakcję lub bezpiecznie przerywasz rozpoczęty ruch. Ćwiczysz kontrolę impulsów ruchowych i zmianę decyzji po pojawieniu się nowej informacji. W szpadzie podobne umiejętności są potrzebne, gdy sytuacja zmienia się w trakcie przygotowywania akcji.'],
     ],
   },
   rozgrzewka: {
@@ -39,7 +39,7 @@ const benefits = {
     details: [
       ['Asystent rozgrzewki', 'Stopniowo przechodzisz od rozgrzania i mobilizacji do pracy nóg. W planie ze szpadą łączysz też ruch ręki z krokiem. Przed walką możesz sprawdzić, czy swobodnie wykonujesz krok w przód i w tył.'],
       ['Mental przed walką', 'Porządkujesz myśli i wyobrażasz sobie początek walki. Wybierasz zadanie na pierwsze akcje. Na planszy możesz na przykład obserwować, jak rywal reaguje na Twój krok.'],
-      ['Mental po stracie trafienia', 'Robisz spokojny wydech. Szukasz jednej przyczyny straty trafienia i wybierasz następne działanie. Na przykład jeśli rywal zaskoczył Cię z bliska, po powrocie na linię możesz zacząć od krótszego kroku.'],
+      ['Mental po stracie trafienia', 'Ćwiczysz spokojny powrót do walki po stracie trafienia. Robisz spokojny wydech, krótko analizujesz poprzednią akcję i wybierasz zadanie na kolejne starcie. Jeżeli nie potrafisz szybko ustalić przyczyny straty trafienia, nie analizujesz jej na siłę. Skupiasz się na kontroli dystansu, obserwacji i kolejnej decyzji.'],
     ],
   },
 }
@@ -49,7 +49,7 @@ export function Benefits({ id, compact = false }: { id: keyof typeof benefits; c
   const { title, summary, details } = benefits[id]
   const label = 'Co daje Ci ten trening?'
   return <>
-    <button type="button" className={compact ? 'benefit-icon' : 'secondary-button'}
+    <button type="button" className={compact ? 'benefit-icon' : 'secondary-button benefits-wide'}
       aria-label={compact ? label + ' ' + title : label} aria-haspopup="dialog" onClick={() => setOpen(true)}>
       <Info aria-hidden="true" size={22} />{!compact && label}
     </button>

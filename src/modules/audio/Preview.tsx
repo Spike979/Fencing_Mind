@@ -1,3 +1,4 @@
+import { Toggle } from '../../components/controls'
 import { Demos } from './Demos'
 import { MentalReview, ReviewPlayer } from './MentalReview'
 import type { Review } from './review'
@@ -204,13 +205,12 @@ function Studio({request,demo=false,review}:{request:Request;demo?:boolean;revie
   return <>
     <SectionPanel id="sound" title="Dźwięk">
       <fieldset style={{minWidth:0}} disabled={working} className="warmup-form">
-        <SelectField label="Podkład" value={options.enabled?options.bed:'off'}
-          onChange={v=>update(v==='off'?{enabled:false}:{enabled:true,bed:v as Levels['bed']})}>
-          {mental ? <><option value="bed1">Ambient</option><option value="bed3">Ambient • Przypływ</option></>
-            : <><option value="bed0">Elektronika</option><option value="bed2">Elektronika • Puls</option></>}
-          <option value="off">Bez muzyki</option>
-        </SelectField>
-        {(['voice','music'] as const).map(k=><label className="field-label" key={k}>
+        <Toggle label="Muzyka" checked={options.enabled} onChange={enabled=>update({enabled})}/>
+    {options.enabled&&<SelectField label="Utwór" value={options.bed} onChange={id=>update({bed:id as Levels['bed']})}>
+      {mental ? <><option value="bed1">Harmonia</option><option value="bed3">Przypływ</option></>
+            : <><option value="bed0">Impuls</option><option value="bed2">Puls</option></>}
+    </SelectField>}
+        {(['voice','music'] as const).filter(k=>k==='voice'||options.enabled).map(k=><label className="field-label" key={k}>
           {k==='voice'?'Lektor':'Muzyka'} • {Math.round(options[k]*100)}%
           <input style={{width:'100%'}} type="range" min={0} max={100} value={Math.round(options[k]*100)}
             aria-valuetext={Math.round(options[k]*100)+'%'} onChange={e=>update({[k]:e.target.valueAsNumber/100})}/>

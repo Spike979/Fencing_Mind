@@ -4,6 +4,7 @@ import { planConditions, userId, type Conditions, type Plan } from '../warmup-pl
 import { rate } from './speech.ts'
 import { header, type Levels } from './mixer.ts'
 import { nextSegment } from './timeline.ts'
+import { soloTasks } from './ending.ts'
 import { execution, phaseAt, type AudioSet, type Break, type Environment, type Training } from './training.ts'
 
 export const lastRun='fm.warmup.run.1'
@@ -11,7 +12,7 @@ type State='setup'|'ready'|'starting'|'playing'|'paused'|'board'|'complete'|'han
 type Checkpoint={
   id:string;source:string;form:string;original?:Plan;plan:Plan;position:number;duration:number
   equipment:Conditions;space:boolean;review:boolean
-  breaks:Break[];pausedAt:number;skipped:string[];extra:number;sound:Levels;started:number
+  ranges?:[number,number][];anchor?:number;breaks:Break[];pausedAt:number;skipped:string[];extra:number;sound:Levels;started:number
 }
 
 export function recover(t:Training):Checkpoint|undefined {
@@ -22,6 +23,10 @@ export function recover(t:Training):Checkpoint|undefined {
       JSON.stringify(s.original)!==JSON.stringify(t.request.copy.plany.find(p=>p.id===t.id))||
       !Number.isSafeInteger(s.position)||s.position<0||s.position>=s.duration||
       !Number.isSafeInteger(s.extra)||s.extra<0||s.plan.szablon!==t.request.plan.szablon)return
+    if(s.ranges!==undefined&&(!Array.isArray(s.ranges)||s.ranges.some(span=>
+      !Array.isArray(span)||span.length!==2||span.some(n=>!Number.isSafeInteger(n))||
+      span[0]<0||span[1]<span[0]||span[1]>s.duration)))return
+    if(s.anchor!==undefined&&(!Number.isSafeInteger(s.anchor)||s.anchor<0||s.anchor>s.position))return
     return s
   } catch {return}
 }
@@ -41,7 +46,48 @@ export class Session {
   segment=0
   transfer?:number
   breaks:Break[]=[]
+  ranges:[number,number][]=[]
+  anchor=0
   skipped:string[]=[]
+  performed(){
+    const track=this.ready!.tracks[0]
+    const end=this.transfer??this.position
+    const steps=execution(track,end)
+    if(!this.ranges.length&&!this.anchor)return steps
+    const spans=[...this.ranges,[this.anchor,end]]
+    const parts=spans.map(([from,to])=>[execution(track,from),execution(track,to)])
+    return steps.map((step,i)=>{
+      const sum=(field:'played'|'move'|'rest'|'equipment')=>parts.reduce((n,[a,b])=>n+b[i][field]-a[i][field],0)
+      const move=sum('move')
+      return {...step,played:sum('played'),move,remaining:Math.max(0,step.move+step.remaining-move),rest:sum('rest'),equipment:sum('equipment')}
+    })
+  }
+  playedSteps(){
+    const plan=this.training.request.plan
+    const request=this.training.request
+    const extra=request.autoSolo?soloTasks(plan.szablon==='short_weapon',request.profile?request.form:undefined):[]
+    const spans=[...this.ranges,[this.anchor,this.position]]
+    return spans.flatMap(([from,to],i)=>this.track.chapters.flatMap((c,j)=>{
+      const step=plan.kroki.find(x=>x.uid===c.uid)??extra.find(x=>x.id===c.id)
+      if(!step||from>=c.end||to<=c.start)return []
+      // Count partial work conservatively for load, but never certify a skipped series.
+      const moving=this.track.windows.filter(w=>w.kind==='move'&&w.start>=c.start&&w.start<c.end)
+      if(moving.length&&!moving.some(w=>w.start<to&&w.end>from))return []
+      return [{...step,serie:1,uid:step.uid+'-'+i+'-'+j}]
+    }))
+  }
+  selectStart(at:number){
+    if(at===this.position)return
+    if(this.started){
+      this.ranges.push([this.anchor,this.position])
+      this.extra+=Math.max(0,this.position-at)
+    }
+    this.anchor=at
+    // Keep the prepared mix. The next explicit play loads the same blob at the new sample.
+    this.detach()
+    this.position=at
+    this.emit()
+  }
   extra=0
   pausedAt=0
   warning=''
@@ -100,6 +146,8 @@ export class Session {
     this.breaks=s.breaks
     this.pausedAt=s.pausedAt
     this.extra=s.extra
+    this.ranges=s.ranges??[]
+    this.anchor=s.anchor??0
     this.skipped=s.skipped
     this.ready=set
     Object.assign(this.env,s.equipment,{space:s.space})
@@ -118,14 +166,14 @@ export class Session {
     const resume:Checkpoint|undefined=this.state==='paused'&&!review&&this.transfer===undefined?{
       id:this.id,source:id,form:request.form,original:request.copy.plany.find(p=>p.id===id),
       plan:request.plan,position:this.position,duration:this.track.end,breaks:this.breaks,pausedAt:this.pausedAt,
-      skipped:this.skipped,extra:this.extra,sound:this.sound,started:this.started,
+      ranges:this.ranges,anchor:this.anchor,skipped:this.skipped,extra:this.extra,sound:this.sound,started:this.started,
       equipment:{szpada:this.env.szpada,ściana:this.env.ściana,partnerka:this.env.partnerka},
       space:this.env.space,review:this.reviewConditions||this.env.tired||this.env.cold,
     }:undefined
     const record={id:this.id,source:id,state:this.state,started:this.started,updated:Date.now(),segment:this.segment,
       position:this.position,breaks:this.breaks,skipped:this.skipped,extra:this.extra,resume,
       boards:this.board.frame().results.map(r=>r.elapsedMs),
-      steps:review?undefined:execution(this.ready.tracks[0],this.transfer??this.position),
+      steps:review?undefined:this.performed(),
       transfer:this.transfer,elapsedPauseMs:this.pauseMs}
     if(this.state!==this.recordedState||this.state==='paused')persistPause(record)
     this.recordedState=this.state

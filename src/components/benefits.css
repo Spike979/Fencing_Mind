@@ -22,3 +22,10 @@
 .dashboard-warmup .benefit-icon { top: 50%; transform: translateY(-50%); }
 .dashboard-cards .benefit-icon:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 50%; }
 .modal:has(> section) section + section { margin-top: .5rem; }
+
+.benefits-wide.secondary-button {
+  width: 100%;
+  min-height: 48px;
+  justify-content: center;
+  margin-block: .5rem 1rem;
+}

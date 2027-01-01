@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState } from 'react'
+import { useEffect, useReducer, useRef, useMemo, useState } from 'react'
 import { ErrorText, Modal, SelectField, Toggle } from '../../components/controls'
 import { SessionTimer } from '../../components/VisualSystem'
 import { formatClock } from '../../components/format-clock'
@@ -8,8 +8,9 @@ import { guardTrainingRoute } from '../training-navigation'
 import { useWakeLock } from '../use-wake-lock'
 import { Consent } from '../WarmupConsent'
 import { isPhysical } from '../warmup-load'
-import { catalog, withPlanConditions, displayedStepName, type WarmupCopy } from '../warmup-plan'
-import { type Change } from '../warmup-operation'
+import { activeSteps, weaponNeeded, sourceId, catalog, withPlanConditions, displayedStepName, type WarmupCopy } from '../warmup-plan'
+import { soloTasks } from './ending'
+import { admission, type Change } from '../warmup-operation'
 import { check, script } from './script'
 import { errorMessage } from './prepare'
 import { readSound, saveSound } from './preferences'
@@ -17,17 +18,16 @@ import type { Levels } from './mixer'
 import { reviewScript } from './review'
 import { restorePause } from './recovery'
 import { lastRun, recover, Session } from './session'
-import { assess, checkBudget, compile, editRun, estimate, phaseAt, personalized, physicalDose, seconds, total, training, type Training } from './training'
+import { motionTime, plannedMotion, assess, checkBudget, compile, editRun, estimate, phaseAt, personalized, physicalDose, seconds, total, training, type Training } from './training'
 
 function Sound({value,mental,change}:{value:Levels;mental:boolean;change:(v:Levels)=>void}){
   return <>
-    <SelectField label="Podkład" value={value.enabled?value.bed:'off'}
-      onChange={v=>change({...value,enabled:v!=='off',bed:v==='off'?value.bed:v as Levels['bed']})}>
-      {mental?<><option value="bed1">Ambient</option><option value="bed3">Ambient • Przypływ</option></>
-        :<><option value="bed0">Elektronika</option><option value="bed2">Elektronika • Puls</option></>}
-      <option value="off">Bez muzyki</option>
-    </SelectField>
-    {(['voice','music'] as const).map(k=><label key={k} className="field-label">
+    <Toggle label="Muzyka" checked={value.enabled} onChange={enabled=>change({...value,enabled})}/>
+    {value.enabled&&<SelectField label="Utwór" value={value.bed} onChange={id=>change({...value,bed:id as Levels['bed']})}>
+      {mental?<><option value="bed1">Harmonia</option><option value="bed3">Przypływ</option></>
+        :<><option value="bed0">Impuls</option><option value="bed2">Puls</option></>}
+    </SelectField>}
+    {(['voice','music'] as const).filter(k=>k==='voice'||value.enabled).map(k=><label key={k} className="field-label">
       {k==='voice'?'Lektor':'Muzyka'} • {Math.round(value[k]*100)}%
       <input type="range" min={0} max={100} value={Math.round(value[k]*100)}
         onChange={e=>change({...value,[k]:e.target.valueAsNumber/100})}/>
@@ -111,9 +111,9 @@ export function Player(props:Props){
 
 function pausedSteps(s:Session){
   if(s.state!=='paused'||s.training.review)return []
-  const finished=new Set(s.track.chapters.filter(c=>c.end<=s.position).map(c=>c.uid))
+  const finished=new Set(s.performed().filter(c=>c.end<=s.position&&c.remaining===0&&c.played>0).map(c=>c.uid))
   return s.training.request.plan.kroki.filter(step=>isPhysical(step)&&finished.has(step.uid)&&
-    s.track.chapters.filter(c=>c.uid===step.uid&&c.end<=s.position).length===step.serie)
+    s.performed().filter(c=>c.uid===step.uid&&c.end<=s.position&&c.remaining===0&&c.played>0).length===step.serie)
 }
 
 function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
@@ -122,6 +122,8 @@ function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
   const [s]=useState(()=>new Session(initial,readSound(mental),refresh))
   const [resume,setResume]=useState<ReturnType<typeof recover>>()
   const [audioEdit,setAudioEdit]=useState<Levels>()
+  const [choice,setChoice]=useState<number>()
+  const [picking,setPicking]=useState(false)
   const [confirm,setConfirm]=useState(false)
   const [question,setQuestion]=useState<{change:Change;accept:()=>void}>()
   const [job,setJob]=useState('')
@@ -223,6 +225,7 @@ function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
         if(set.tracks[0].end!==checkpoint.duration){s.release();throw Error('Nagranie się zmieniło. Rozpocznij nową sesję.')}
         s.training=chosen
         s.sound=sound
+        setChoice(undefined)
         s.restore(checkpoint,set)
         watch()
         setResume(undefined)
@@ -251,12 +254,35 @@ function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
     if(change.pending)setQuestion({change,accept})
     else accept()
   }
+  function selectionGate(index:number,now:ReturnType<typeof assess>){
+    const selected=s.track.chapters[index]
+    const done=s.playedSteps()
+    const steps=activeSteps(now.plan)
+    const from=steps.findIndex(step=>step.uid===selected.uid)
+    let remaining=steps.slice(from)
+    if(from<0){
+      const tasks=soloTasks(plan.szablon==='short_weapon',t.request.profile?t.request.form:undefined)
+      const task=tasks.findIndex(step=>step.id===selected.id)
+      if(!t.request.autoSolo||task<0)throw Error('Sprawdź plan i wybierz ćwiczenie ponownie.')
+      remaining=tasks.slice(task)
+    }
+    remaining[0]={...remaining[0],serie:remaining[0].serie-selected.series+1}
+    const gate=admission(now.plan,now.context,{done,remaining})
+    if(gate.error||gate.scope)throw Error(gate.error||'Sprawdź przygotowanie przed ćwiczeniem.')
+    check({...t.request,...now,autoSolo:from>=0&&t.request.autoSolo,plan:gate.candidate})
+    return gate
+  }
   function start(){
-    if(!s.ready||s.listening||confirm||question||s.state==='starting')return
+    if(!s.ready||s.listening||confirm||question||picking||s.state==='starting')return
     void run('Sprawdzam warunki…',async signal=>{
       await current(signal)
       const now=assess(plan,s.env,s.pauseMs)
-      const gate=check({...t.request,...now})
+      let gate=check({...t.request,...now})
+      if(choice!==undefined&&s.track.chapters[choice].start!==s.position){
+        const at=s.track.chapters[choice].start
+        checkBudget(t,s.ready!,s.extraSamples+Math.max(0,s.position-at))
+        gate=selectionGate(choice,now)
+      }
       if(s.reviewConditions&&!s.env.tired&&!s.env.cold)throw Error('Sprawdź samopoczucie po przerwie i potwierdź gotowość.')
       checkBudget(t,s.ready!,s.extraSamples)
       await s.claim(signal)
@@ -265,6 +291,10 @@ function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
         try{checkBudget(t,s.ready!,s.extraSamples)}catch(e){s.message=errorMessage(e);refresh();return}
         watch()
         setResume(undefined)
+        if(choice!==undefined){
+          s.selectStart(s.track.chapters[choice].start)
+          setChoice(undefined)
+        }
         s.play()
       })
     })
@@ -298,6 +328,7 @@ function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
         checkBudget(op.next,set,s.extraSamples+elapsed)
         s.extra+=elapsed
         if(op.skipped)s.skipped.push(op.skipped)
+        setChoice(undefined)
         s.replace(op.next,set,s.sound,op.offset)
         s.message='Plan zmieniony. Sprawdź następne ćwiczenie.'
       })
@@ -305,7 +336,19 @@ function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
       else {pending.current=null;setJob('');approve(op.change,apply)}
     })
   }
-  const conditions=!mental&&!s.listening&&<details className="warmup-card"><summary>Sprzęt i samopoczucie</summary>
+  const steps=activeSteps(plan)
+  const weapon=!mental&&steps.some(step=>weaponNeeded(plan,step))
+  const support=!mental&&steps.some(step=>['M02','M03'].includes(sourceId(step))||catalog.indeks[sourceId(step)]?.warunek==='ściana do podparcia'||step.migawka?.wymagania.includes('ściana do podparcia'))
+  const equipment=!mental&&<section className="warmup-card">
+    <h3>Co będzie potrzebne?</h3>
+    <ul>
+      {weapon&&<li>Szpada.</li>}
+      {support&&<li>Ściana, barierka lub pomoc trenera, partnera albo partnerki do podtrzymania równowagi.</li>}
+      {(t.request.autoSolo||plan.sparing)&&<li>Partner lub partnerka do sparingu{t.request.autoSolo?' (opcjonalnie)':''}.</li>}
+      {!weapon&&!support&&!plan.sparing&&!t.request.autoSolo&&<li>Wolne miejsce do ćwiczeń.</li>}
+    </ul>
+  </section>
+  const conditions=!mental&&!s.listening&&<details className="warmup-card"><summary>Zmień warunki po przerwie</summary>
     <div className="warmup-detail">{([
       ['space','Mam miejsce do ćwiczeń'],['szpada','Mam szpadę'],['ściana','Mam ścianę do podparcia'],
       ['partnerka','Mogę sparować'],['tired','Czuję zmęczenie'],['cold','Zaczynam bez rozgrzania'],
@@ -322,12 +365,20 @@ function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
       s.conditionsChanged()
     }}/>)}</div>
   </details>
-  const currentChapter=s.ready&&phaseAt(s.track,s.position,mental).chapter
-  const completed=pausedSteps(s)
-  const isMind=plan.szablon==='mind'
+  const track=!mental&&s.ready?s.ready.tracks[0]:undefined
+  const offset=track&&choice!==undefined?track.chapters[choice].start:s.position
   const unknown=!!initial.request.copy.plany.some(p=>p.id===t.id)||t.id==='mind'&&personalized(t.request.copy)
   const checking=job==='Sprawdzam zapisany trening…'
   const length=s.ready?seconds(total(s.ready,t)):!unknown?estimate(plan.szablon,t.request.form,s.sound):undefined
+  const planned=useMemo(()=>plannedMotion(t),[t])
+  const movement=track?motionTime(track.windows,offset):planned
+  const times=movement!==undefined&&s.transfer===undefined&&<div className="warmup-times">
+    <div>{offset?'Pozostały czas':'Całkowity czas'}<strong>{s.ready?formatClock(seconds(total(s.ready,t)-offset)):length?'≈ '+formatClock(length):'Po przygotowaniu audio'}</strong></div>
+    <div>Czas w ruchu<strong>{formatClock(seconds(movement))}</strong></div>
+  </div>
+  const currentChapter=s.ready&&phaseAt(s.track,s.position,mental).chapter
+  const completed=pausedSteps(s)
+  const isMind=plan.szablon==='mind'
   const paused=s.state==='paused'
   return <Modal title={t.title} onClose={close}>
     <div className="warmup-form warmup-player" data-preserve-on-update="" data-state={s.state} aria-busy={!!job}>
@@ -340,9 +391,21 @@ function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
           {s.state!=='starting'&&!s.inFade&&!s.listening&&!job&&!audioEdit&&<button className="secondary-button" onClick={()=>{s.pause();setAudioEdit(s.sound)}}>Dźwięk</button>}
         </div>:<>
           {resume&&<button className="secondary-button" disabled={!!job} onClick={()=>build(false,resume)}>Wróć do pauzy • {formatClock(seconds(resume.position))}</button>}
-          <p><strong>{s.ready?'Łącznie':length?'Około':'Czas po przygotowaniu'} {length&&formatClock(length)}</strong>{isMind?' + czas trzech tablic 5×5':''}</p>
+          {times??<p><strong>{s.ready?'Łącznie':length?'Około':'Czas po przygotowaniu'} {length&&formatClock(length)}</strong>{isMind?' + czas trzech tablic 5×5':''}</p>}
           {t.request.autoSolo&&<p>Po zapowiedzi możesz przejść do sparingu. Bez wyboru ćwiczysz dalej ze szpadą.</p>}
           {!mental&&<small>Przy bólu lub utracie kontroli naciśnij Stop.</small>}
+        </>}
+        {track&&(!s.active||paused)&&!question&&!job&&!audioEdit&&!s.listening&&s.transfer===undefined&&<>
+          {paused&&times}
+          <button className="secondary-button" onClick={()=>setPicking(true)}>Wybierz ćwiczenie</button>
+          {choice!==undefined&&<p>Od pozycji {choice+1} • {track.chapters[choice].name}. Sprawdź przygotowanie, sprzęt i miejsce. <button className="secondary-button" onClick={()=>setChoice(undefined)}>Anuluj wybór</button></p>}
+          {picking&&<Modal title="Wybierz ćwiczenie" onClose={()=>setPicking(false)}>
+            {track.chapters.map((c,i)=>c.id!=='offer'&&<button key={i} className="secondary-button" onClick={()=>{setChoice(i);setPicking(false);s.message=''}}>
+              {i+1}. {c.name} • {formatClock(seconds(c.end-c.start))}
+              {s.started&&c.start<=s.position&&s.position<c.end?' • Teraz':''}
+            </button>)}
+            <button className="secondary-button" onClick={()=>setPicking(false)}>Anuluj</button>
+          </Modal>}
         </>}
         {job&&!checking?<><strong role="status">{job}</strong><button className="secondary-button" onClick={cancel}>Anuluj</button></>:
           audioEdit?<><p>Trening jest wstrzymany. Po zmianie dźwięku wrócisz do tego samego miejsca.</p>
@@ -351,10 +414,10 @@ function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
             <button className="secondary-button" onClick={()=>setAudioEdit(undefined)}>Anuluj</button></>:
           !s.active?<>
             <Sound mental={mental} value={s.sound} change={sound=>{
-              s.sound=sound;save(sound);s.ready=undefined;s.state='setup';refresh();cancel();build(true)
+              setChoice(undefined);s.position=0;s.sound=sound;save(sound);s.ready=undefined;s.state='setup';refresh();cancel();build(true)
             }}/>
+            {equipment}
             <button className="primary-button" disabled={checking} onClick={s.ready?start:()=>build()}>{checking?job:s.ready?'Start':s.message?'Spróbuj ponownie':'Przygotuj audio'}</button>
-            {conditions}
             <Outline t={t}/>
             {isMind&&<a href="#/rozgrzewka-mental" className="secondary-button" onClick={onClose}>Mój plan mentalny</a>}
           </>:<>
@@ -363,7 +426,7 @@ function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
             {paused&&<>
               {conditions}
               {s.reviewConditions&&<button className="secondary-button" onClick={()=>{s.reviewConditions=false;s.message='';s.conditionsChanged()}}>Potwierdzam samopoczucie po przerwie</button>}
-              {!mental&&s.transfer===undefined&&!s.inFade&&<details className="warmup-card"><summary>Ćwiczenia</summary>
+              {!mental&&!s.anchor&&!s.ranges.length&&s.transfer===undefined&&!s.inFade&&<details className="warmup-card"><summary>Ćwiczenia</summary>
                 <div className="warmup-detail">
                   {currentChapter&&<button className="secondary-button" onClick={()=>s.instruction()}>{s.listening?'Zatrzymaj odsłuch':'Posłuchaj instrukcji'}</button>}
                   {!s.listening&&<>

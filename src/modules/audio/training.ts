@@ -158,3 +158,21 @@ export const physicalDose=(plan:Plan,uid:string)=> {
   const step=plan.kroki.find(s=>s.uid===uid)
   return step?.migawka?.powtórzenia??(step&&catalog.indeks[step.id]?.dawka_na_ekran)
 }
+
+export function motionTime(windows:Track['windows'],offset=0){
+  // Windows can overlap. Count only the part not covered by a previous interval.
+  let edge=offset
+  let duration=0
+  for(const w of windows.filter(w=>w.kind==='move').sort((a,b)=>a.start-b.start)){
+    duration+=Math.max(0,w.end-Math.max(edge,w.start))
+    edge=Math.max(edge,w.end)
+  }
+  return duration
+}
+
+export function plannedMotion(t:Training){
+  if(t.review)return
+  try{
+    return script(t.request).blocks.reduce((sum,b)=>sum+motionTime(b.windows),0)
+  }catch{return}
+}
