@@ -128,3 +128,7 @@ Właściciel zatwierdził R08.2, sygnet jako ikonę PWA, jednoliniowy napis bez 
 
 ## UI-04C • Personalizacja nawigacji
 Właściciel zatwierdził pomniejszony logotyp i tytuł Startu. Stałe pozycje Start i Więcej, trzy wybieralne skróty, automatyczny zapis i dostęp do pozostałych pozycji w Więcej. UI-04D wymaga odbioru UI-04C.
+
+## PWA-ICON — zatwierdzony zakres 01.01.2027
+
+Właściciel zlecił powiększenie zbyt małej ikony PWA i zatwierdził zmianę bezpośrednio w repozytorium GitHub. Zachować zatwierdzone logo i wygląd aplikacji; poprawić wyłącznie wariant instalacyjny Androida.

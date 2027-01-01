@@ -191,3 +191,7 @@ Usunięto sygnet z nagłówka, zestawiono napis i hasło, ukryto podpis profilu 
 
 ## UI-04C • Personalizacja nawigacji
 Dodano Pasek nawigacji z podglądem, wyborem i zmianą kolejności trzech skrótów, resetem oraz automatycznym zapisem w preferencjach. Menu Więcej i panel boczny stosują zapisany układ. Dodano walidację kopii v1 i testy nawigacji.
+
+## PWA-ICON — 01.01.2027
+
+Dodano `public/icons/fencing-mind-maskable-v2.png` (512 × 512, bez wewnętrznego obramowania, większy znak, pełne tło). Podmieniono wskazanie wariantu maskable w manifeście, zachowując wszystkie pozostałe ikony i dane PWA. Zmiana zasobu automatycznie zmienia wersję precache przy budowaniu.

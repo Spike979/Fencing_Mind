@@ -205,3 +205,7 @@ Odbiór UI-04B przez właściciela. Raport UI-04B.html i lokalny checkpoint/ui-0
 
 ## UI-04C • Personalizacja nawigacji
 Odbiór UI-04C. Zrzuty i wyniki w UI-04C.html. Sprawdzić na fizycznym telefonie. UI-04D czeka na zgodę właściciela.
+
+## PWA-ICON — 01.01.2027
+
+Poprawka ikony adaptacyjnej przygotowana bez zmian kodu aplikacji; sprawdzić wynik workflow Pages i wygląd ikony na fizycznym Androidzie po odświeżeniu PWA. Jeżeli system nadal pokazuje stary znak, przed ewentualnym ponownym dodaniem aplikacji wykonać eksport JSON. Zmiana w zdalnym `main`: przed kolejną lokalną publikacją pobrać i bezpiecznie zintegrować nowe zmiany, zachowując lokalne prace.

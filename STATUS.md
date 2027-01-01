@@ -254,3 +254,7 @@ UI-04B do odbioru. Edge 320/390/430/1440 px, pojedynczy wiersz propozycji, profi
 
 ## UI-04C • Personalizacja nawigacji
 UI-04C do odbioru. Edge 320, 390, 430 i 1440 px, zmiana trzech pól, strzałki, menu, przeładowanie, reset, eksport i import IndexedDB oraz starsza kopia. 210 układów sprawdzono w testach podziału skrótów. Lint, typecheck, build i git diff --check OK.
+
+## PWA-ICON — 01.01.2027
+
+Przygotowano nową ikonę adaptacyjną Androida z zatwierdzonego znaku 512 px: bez wewnętrznej ramki, z nieprzezroczystym granatowym tłem i znakiem szerszym o ok. 35%. PNG 512 × 512, RGB 8-bit; symulacja okręgu bezpieczeństwa o promieniu 40% nie przycina istotnych elementów znaku. Manifest wskazuje nowy plik `fencing-mind-maskable-v2.png`; zachowano poprzednią ikonę, identyfikator PWA i pozostałe zasoby. Test na fizycznym Androidzie oraz wynik CI po publikacji pozostają do potwierdzenia.
