@@ -209,3 +209,7 @@ Odbiór UI-04C. Zrzuty i wyniki w UI-04C.html. Sprawdzić na fizycznym telefonie
 ## PWA-ICON — 01.01.2027
 
 Poprawka ikony adaptacyjnej przygotowana bez zmian kodu aplikacji; sprawdzić wynik workflow Pages i wygląd ikony na fizycznym Androidzie po odświeżeniu PWA. Jeżeli system nadal pokazuje stary znak, przed ewentualnym ponownym dodaniem aplikacji wykonać eksport JSON. Zmiana w zdalnym `main`: przed kolejną lokalną publikacją pobrać i bezpiecznie zintegrować nowe zmiany, zachowując lokalne prace.
+
+## R09 • Asystent rozgrzewki
+
+Punkt kodu ec86904. Przed publikacją potwierdzić źródła eSpeak i warunki konta Sound, uzgodnić lokalne ikony v2, wykonać próby telefonu z [R09](R09.html) i uzyskać akceptację. Push na main uruchamia Pages.

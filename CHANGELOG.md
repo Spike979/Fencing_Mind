@@ -195,3 +195,7 @@ Dodano Pasek nawigacji z podglądem, wyborem i zmianą kolejności trzech skrót
 ## PWA-ICON — 01.01.2027
 
 Dodano `public/icons/fencing-mind-maskable-v2.png` (512 × 512, bez wewnętrznego obramowania, większy znak, pełne tło). Podmieniono wskazanie wariantu maskable w manifeście, zachowując wszystkie pozostałe ikony i dane PWA. Zmiana zasobu automatycznie zmienia wersję precache przy budowaniu.
+
+## R09 • Asystent rozgrzewki
+
+Przywrócono pomijanie i powtarzanie po wyborze początku. Historia sesji zachowuje zakresy po zmianie nagrania. Częściowy ruch obciąża sesję i nie odblokowuje następnego ćwiczenia. Wycofano trasę podglądu audio, dodano odsyłacz do autorstwa w HTML i dwie regresje R09.

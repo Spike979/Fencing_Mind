@@ -132,3 +132,7 @@ Właściciel zatwierdził pomniejszony logotyp i tytuł Startu. Stałe pozycje S
 ## PWA-ICON — zatwierdzony zakres 01.01.2027
 
 Właściciel zlecił powiększenie zbyt małej ikony PWA i zatwierdził zmianę bezpośrednio w repozytorium GitHub. Zachować zatwierdzone logo i wygląd aplikacji; poprawić wyłącznie wariant instalacyjny Androida.
+
+## R09 • Asystent rozgrzewki
+
+Właściciel potwierdził odbiór UI-04E. Publikacja na GitHub Pages wymaga odrębnej akceptacji właściciela.

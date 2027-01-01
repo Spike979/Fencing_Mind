@@ -258,3 +258,7 @@ UI-04C do odbioru. Edge 320, 390, 430 i 1440 px, zmiana trzech pól, strzałki, 
 ## PWA-ICON — 01.01.2027
 
 Przygotowano nową ikonę adaptacyjną Androida z zatwierdzonego znaku 512 px: bez wewnętrznej ramki, z nieprzezroczystym granatowym tłem i znakiem szerszym o ok. 35%. PNG 512 × 512, RGB 8-bit; symulacja okręgu bezpieczeństwa o promieniu 40% nie przycina istotnych elementów znaku. Manifest wskazuje nowy plik `fencing-mind-maskable-v2.png`; zachowano poprzednią ikonę, identyfikator PWA i pozostałe zasoby. Test na fizycznym Androidzie oraz wynik CI po publikacji pozostają do potwierdzenia.
+
+## R09 • Asystent rozgrzewki
+
+Właściciel zaakceptował UI-04E. R09 • kod ec86904, 298/298, lint, typecheck, build i Chrome offline po skoku i pominięciu. Do odbioru na urządzeniu i wyjaśnienia dystrybucja audio. [Raport](R09.html).
