@@ -1,0 +1,24 @@
+.dashboard-cards li { position: relative; }
+.dashboard-cards .benefit-icon {
+  position: absolute;
+  z-index: 2;
+  right: 2px;
+  top: 2px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+.benefit-icon svg {
+  background: #04263f;
+  border-radius: 50%;
+  color: #55d5ff;
+}
+.dashboard-cards .dashboard-warmup > a { padding-right: 56px; }
+.dashboard-warmup .benefit-icon { top: 50%; transform: translateY(-50%); }
+.dashboard-cards .benefit-icon:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 50%; }
+.modal:has(> section) section + section { margin-top: .5rem; }

@@ -1,3 +1,4 @@
+import { Benefits } from '../components/Benefits'
 import {
   Brain, CalendarDays, Check, ChevronRight, Dumbbell, Footprints, Grid3X3, Target, TrendingUp, Trophy,
 } from 'lucide-react'
@@ -38,6 +39,7 @@ function TrainingCards({ heading: Heading = 'h3', includeWarmup = false }: { hea
                 <span className="dashboard-card-arrow"><ChevronRight size={17} aria-hidden="true" /></span>
               </div>
             </a>
+            <Benefits id={id} compact />
           </li>
         )
       })}
@@ -55,6 +57,7 @@ function WarmupTile() {
         <span>Rozgrzewka</span>
         <ChevronRight size={17} aria-hidden="true" />
       </a>
+      <Benefits id='rozgrzewka' compact />
     </li>
   )
 }

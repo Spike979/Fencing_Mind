@@ -1,3 +1,4 @@
+import { Benefits } from '../components/Benefits'
 import { Grid3X3, Play } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { modules, type ModuleId } from '../modules/catalog'
@@ -32,6 +33,7 @@ export function ModulePage({
     <div className="config-page fm-theme">
       <BackLink />
       <ScreenHeading icon={moduleIcons[module]} title={title} description={description} />
+      <Benefits id={module} />
       {loading ? <p className="panel" role="status">Wczytywanie konfiguracji…</p> : (
         <form className="config-form" onSubmit={async (event) => {
           event.preventDefault()

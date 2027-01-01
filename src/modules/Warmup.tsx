@@ -1,3 +1,4 @@
+import { Benefits } from '../components/Benefits'
 import { useLanguage } from '../use-language'
 import { factoryText } from './warmup-language'
 import { useState } from 'react'
@@ -40,7 +41,7 @@ export function Warmup(){
     const time=saved||id==='mind'&&copy&&personalized(copy)?'Otwórz':formatClock(estimate(program,form,readSound(!showHeart)))
     return <div key={id} className="warmup-list-item"><button className="warmup-list-link" type="button" onClick={()=>setSelected(id)}><span><strong>{title}</strong>{saved?.tylko_wybrane&&<small className="block">Wybrane ćwiczenia</small>}</span><span className="warmup-time">{time}{program==='mind'&&' + 3 tablice'}</span></button>{showHeart&&copy&&saved&&<PlanWarning copy={copy} plan={saved} onEdit={setDraft}/>}{showHeart&&copy&&<FavoriteButton label={title+' '+time} favorite={isFavorite(copy,id)} disabled={busy} onClick={()=>void commit(toggleFavorite(copy,id))}/>}</div>}
   if(draft&&copy)return <div className="config-page warmup-page"><ScreenHeading icon={<Dumbbell size={29}/>} title="Kreator rozgrzewek" description="Zapis na tym urządzeniu"/><ErrorText>{error}</ErrorText><PlanEditor initial={draft} copy={copy} commit={commit} busy={busy} onClose={()=>setDraft(undefined)}/></div>
-  return <div className="config-page warmup-page"><BackLink/><ScreenHeading icon={<Dumbbell size={29}/>} title="Asystent rozgrzewki" description="Wybierz rozgrzewkę lub trening mentalny"/>
+  return <div className="config-page warmup-page"><BackLink/><ScreenHeading icon={<Dumbbell size={29}/>} title="Asystent rozgrzewki" description="Wybierz rozgrzewkę lub trening mentalny"/><Benefits id="rozgrzewka"/>
     <ErrorText>{error}</ErrorText>{copy?<><SectionPanel id="warmup-physical" title="Rozgrzewka fizyczna">{orderedPhysical(copy).map(id=>row(id,true))}</SectionPanel><SectionPanel id="warmup-mental" title="Trening mentalny">{['mind',...(personalized(copy)?['defaultMind']:[]),'reset',...copy.plany.filter(p=>p.rodzaj==='mental').map(p=>p.id)].map(id=>row(id,false))}</SectionPanel>
     <SectionPanel id="warmup-shortcuts" title="Moje plany"><a className="secondary-button" href="#/rozgrzewka-kreator">Stwórz własną rozgrzewkę</a><a className="secondary-button" href="#/rozgrzewka-zapisane">Zarządzaj rozgrzewkami</a><a className="secondary-button" href="#/rozgrzewka-mental">Mój plan mentalny</a></SectionPanel></>:!error&&<p role="status">Wczytywanie rozgrzewek…</p>}
     <SectionPanel id="warmup-library" title="Biblioteki"><a className="secondary-button" href="#/rozgrzewka-cwiczenia"><BookOpenText size={20}/> Biblioteka ćwiczeń</a><a className="secondary-button" href="#/rozgrzewka-mysli"><Brain size={20}/> Biblioteka myśli</a></SectionPanel>
