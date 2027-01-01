@@ -1,3 +1,4 @@
+import { admission } from '../src/modules/warmup-operation.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -9,7 +10,7 @@ import { levels } from '../src/modules/audio/mixer.ts'
 import { timeline } from '../src/modules/audio/timeline.ts'
 import { reviewScript, reviewTracks } from '../src/modules/audio/review.ts'
 import { mentalKey } from '../src/modules/audio/review-mix.ts'
-import { training, motionTime, plannedMotion, type Training } from '../src/modules/audio/training.ts'
+import { editRun, training, motionTime, plannedMotion, type Training } from '../src/modules/audio/training.ts'
 import { lastRun, recover, Session } from '../src/modules/audio/session.ts'
 
 const wav=(id:string)=>readFileSync('public/r08/clips/'+id+'.wav')
@@ -98,4 +99,53 @@ test('UI04E • a paused jump keeps the recording, earlier effort and checkpoint
     assert.deepEqual(saved.ranges,session.ranges)
     assert.equal(JSON.parse(data.get(lastRun)!).steps[0].move,0)
   }finally{Reflect.deleteProperty(globalThis,'localStorage')}
+})
+
+test('R09 • chronological load, skip, rewind and distinct repeat',()=>{
+  const t=custom('F01 F02 F03 F06 F08')
+  const track=tracks(t)[0]
+  const s=new Session(t,levels({},false),()=>{})
+  s.ready={tracks:[track],blobs:[],stats:{saved:true,fresh:0,hits:0}}
+  const [first,second,third]=track.chapters
+  s.anchor=second.start
+  s.position=third.start
+  const edit=(uid?:string)=>editRun(t,track,s.position,s.env,uid,s.editHistory())
+  assert.throws(()=>edit(first.uid),/wykonany/)
+  const skip=edit()
+  assert.ok(!skip.next.request.plan.kroki.some(x=>x.uid===third.uid))
+  assert.deepEqual(skip.change.candidate.kroki.map(x=>x.id),['F02','F06','F08'])
+  s.ranges=[[second.start,third.start]]
+  s.anchor=s.position=first.start
+  const op=edit(second.uid)
+  const next=tracks(op.next)[0]
+  assert.notEqual(next.chapters[0].uid,second.uid)
+  const ranges=s.remapRanges(next,op.offset)
+  s.training=op.next
+  s.ready.tracks=[next]
+  s.ranges=ranges
+  s.position=s.anchor=op.offset
+  assert.deepEqual(s.editHistory().finished,[second.uid])
+  assert.equal(s.performed()[0].move,0)
+  assert.equal(s.playedSteps().length,1)
+  s.ranges.push([next.chapters[1].start,next.chapters[1].end-1])
+  assert.throws(()=>edit())
+  assert.ok(!s.editHistory().finished.includes(first.uid))
+  assert.equal(s.editHistory().done.length,2)
+  assert.equal(s.editHistory().incomplete.length,1)
+})
+
+test('R09 • partial W10 counts towards load but cannot unlock W12',()=>{
+  const t=custom('PRE W10 W12')
+  const track=tracks(t)[0]
+  const s=new Session(t,levels({},false),()=>{})
+  s.ready={tracks:[track],blobs:[],stats:{saved:true,fresh:0,hits:0}}
+  const [,hand,attack]=track.chapters
+  s.ranges=[[0,hand.end-1]]
+  s.position=s.anchor=attack.start
+  const history=s.editHistory()
+  assert.equal(history.done.at(-1)?.id,'W10')
+  assert.throws(()=>editRun(t,track,s.position,s.env,hand.uid,history),/wykonany/)
+  const plan=t.request.plan
+  const gate=admission(plan,{incomplete:history.incomplete},{done:history.done,remaining:plan.kroki.slice(2)})
+  assert.match(gate.error,/Najpierw/)
 })

@@ -543,7 +543,7 @@ export function inspectPlan(p:Plan,conditions:Conditions=planConditions(p),conte
       phase=Math.max(phase,r)
     }
     if(ix?.rodzaj==='organizacja'&&s.serie!==1)hard('K03','Sprawdź powtórzenie kroku organizacyjnego.',i)
-    prior.push(id)
+    if(!context.incomplete?.includes(s.uid))prior.push(id)
   }
   const missing=[...new Set(findings.filter(x=>x.id==='K01').map(x=>x.text))]
   const controls=[...new Set([...(missing.length?['sprzęt']:[]),...requirements])]

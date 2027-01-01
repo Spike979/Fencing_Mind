@@ -111,9 +111,8 @@ export function Player(props:Props){
 
 function pausedSteps(s:Session){
   if(s.state!=='paused'||s.training.review)return []
-  const finished=new Set(s.performed().filter(c=>c.end<=s.position&&c.remaining===0&&c.played>0).map(c=>c.uid))
-  return s.training.request.plan.kroki.filter(step=>isPhysical(step)&&finished.has(step.uid)&&
-    s.performed().filter(c=>c.uid===step.uid&&c.end<=s.position&&c.remaining===0&&c.played>0).length===step.serie)
+  const {finished}=s.editHistory()
+  return s.training.request.plan.kroki.filter(step=>isPhysical(step)&&finished.includes(step.uid))
 }
 
 function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
@@ -256,7 +255,7 @@ function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
   }
   function selectionGate(index:number,now:ReturnType<typeof assess>){
     const selected=s.track.chapters[index]
-    const done=s.playedSteps()
+    const {done,incomplete}=s.editHistory()
     const steps=activeSteps(now.plan)
     const from=steps.findIndex(step=>step.uid===selected.uid)
     let remaining=steps.slice(from)
@@ -267,9 +266,9 @@ function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
       remaining=tasks.slice(task)
     }
     remaining[0]={...remaining[0],serie:remaining[0].serie-selected.series+1}
-    const gate=admission(now.plan,now.context,{done,remaining})
+    const gate=admission(now.plan,{...now.context,incomplete},{done,remaining})
     if(gate.error||gate.scope)throw Error(gate.error||'Sprawdź przygotowanie przed ćwiczeniem.')
-    check({...t.request,...now,autoSolo:from>=0&&t.request.autoSolo,plan:gate.candidate})
+    check({...t.request,...now,context:{...now.context,incomplete},autoSolo:from>=0&&t.request.autoSolo,plan:gate.candidate})
     return gate
   }
   function start(){
@@ -316,7 +315,7 @@ function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
   function edit(uid?:string){
     void run('Sprawdzam obciążenie…',async signal=>{
       await current(signal)
-      const op=editRun(t,s.track,s.position,s.env,uid)
+      const op=editRun(t,s.track,s.position,s.env,uid,s.editHistory())
       const apply=()=>void run('Aktualizuję trening…',async(signal,progress)=>{
         await current(signal)
         const set=await compile(op.next,s.sound,signal,progress)
@@ -326,6 +325,10 @@ function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
         if(JSON.stringify(prefix(s.track))!==JSON.stringify(prefix(set.tracks[0])))throw Error('Zmiana naruszyłaby wykonane kroki.')
         const elapsed=s.position-op.offset
         checkBudget(op.next,set,s.extraSamples+elapsed)
+        if(s.anchor||s.ranges.length){
+          s.ranges=s.remapRanges(set.tracks[0],op.offset)
+          s.anchor=op.offset
+        }
         s.extra+=elapsed
         if(op.skipped)s.skipped.push(op.skipped)
         setChoice(undefined)
@@ -426,7 +429,7 @@ function Controller({initial,onClose}:{initial:Training;onClose:()=>void}){
             {paused&&<>
               {conditions}
               {s.reviewConditions&&<button className="secondary-button" onClick={()=>{s.reviewConditions=false;s.message='';s.conditionsChanged()}}>Potwierdzam samopoczucie po przerwie</button>}
-              {!mental&&!s.anchor&&!s.ranges.length&&s.transfer===undefined&&!s.inFade&&<details className="warmup-card"><summary>Ćwiczenia</summary>
+              {!mental&&s.transfer===undefined&&!s.inFade&&<details className="warmup-card"><summary>Ćwiczenia</summary>
                 <div className="warmup-detail">
                   {currentChapter&&<button className="secondary-button" onClick={()=>s.instruction()}>{s.listening?'Zatrzymaj odsłuch':'Posłuchaj instrukcji'}</button>}
                   {!s.listening&&<>

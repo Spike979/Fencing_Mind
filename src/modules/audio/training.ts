@@ -114,7 +114,7 @@ export function assess(plan:Plan,env:Environment,pauseMs:number,elapsed?:number)
 
 // Only the unstarted suffix may change. A partially performed series stays on
 // its original timeline, with the original UID and all remaining windows.
-export function editRun(t:Training,track:Track,pos:number,env:Environment,repeatUid?:string){
+export function editRun(t:Training,track:Track,pos:number,env:Environment,repeatUid?:string,history?:{done:Plan['kroki'];finished:string[];started:string[];incomplete:string[]}){
   const {plan,context}=assess(t.request.plan,env,0)
   const c=phaseAt(track,pos,false).chapter
   const index=c?plan.kroki.findIndex(s=>s.uid===c.uid):plan.kroki.length
@@ -124,15 +124,20 @@ export function editRun(t:Training,track:Track,pos:number,env:Environment,repeat
   if(t.review||index<0||tail>=0&&index>=tail||pos>=track.zero||
     c&&(!step||c.series!==1||window&&pos>=window.start)||
     !c&&track.hold>pos)throw Error('Dokończ bieżące ćwiczenie. Zmień plan przed następnym ruchem.')
-  const done=plan.kroki.slice(0,index)
-  const repeat=repeatUid?done.find(s=>s.uid===repeatUid&&isPhysical(s)):undefined
+  const prefix=plan.kroki.slice(0,index)
+  const done=history?.done??prefix
+  const repeat=repeatUid?plan.kroki.find(s=>s.uid===repeatUid&&isPhysical(s)&&(history?history.finished.includes(s.uid):prefix.includes(s))):undefined
   if(repeatUid&&!repeat)throw Error('Możesz powtórzyć tylko wykonany ruch.')
-  if(!repeat&&(!step||!isPhysical(step)||!window||step.blokada||step.serie!==1||step.przerwa_po_s))
+  if(!repeat&&(!step||history?.started.includes(step.uid)||!isPhysical(step)||!window||step.blokada||step.serie!==1||step.przerwa_po_s))
     throw Error('Tego kroku nie można pominąć.')
   const remaining=plan.kroki.slice(index+(repeat?0:1))
-  const change=admission(plan,context,{done,remaining,repeat})
+  const actual={...context,incomplete:history?.incomplete}
+  const change=admission(plan,actual,{done,remaining,repeat})
   if(change.error||change.scope)throw Error(change.error||'Sprawdź plan.')
-  const next={...t,request:{...t.request,plan:change.candidate,context}}
+  // Evaluate the chronological load separately from the recording's stable chapter IDs.
+  check({...t.request,plan:change.candidate,context:actual})
+  const nextPlan={...plan,kroki:[...prefix,...change.candidate.kroki.slice(done.length)]}
+  const next={...t,request:{...t.request,plan:nextPlan,context}}
   check(next.request)
   return {change,next,offset:c?.start??track.hold,skipped:repeat?undefined:step.uid}
 }

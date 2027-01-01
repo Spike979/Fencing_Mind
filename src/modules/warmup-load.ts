@@ -2,7 +2,7 @@ import { needsPurpose } from './warmup-assessment.ts'
 import { catalog, currentId, legacy, newPlan, sourceId, stepCatalog, stepName, stepSeconds, version, weaponNeeded, type Exercise, type Occurrence, type PhysicalTemplate, type Plan } from './warmup-plan.ts'
 
 export const policy='R07.3E.2A-1.1'
-export type Context={stop?:boolean;pain?:boolean;lostControl?:boolean;elapsed?:number;longPause?:boolean;tired?:boolean;cold?:boolean;prepared?:boolean;harder?:string[];space?:boolean}
+export type Context={incomplete?:string[];stop?:boolean;pain?:boolean;lostControl?:boolean;elapsed?:number;longPause?:boolean;tired?:boolean;cold?:boolean;prepared?:boolean;harder?:string[];space?:boolean}
 export type Finding={id:string;level:number;metric:string;value:number;text:string;step:number}
 type Dose={n:number;seconds:number;count:number;parts:number[];name:string;ids:string[]}
 const budgets={full_weapon:1800,short_weapon:1200,re5:300,re10:600,re15:900}

@@ -9,7 +9,7 @@ export const plannedPages = {
 
 export type PlannedRoute = keyof typeof plannedPages
 export type Route = '' | ModuleId | PlannedRoute | 'treningi' | 'propozycje' | 'historia' |
-  'rankingi' | 'rankingi-go' | 'profil' | 'ustawienia' | 'rozgrzewka' | 'rozgrzewka-cwiczenia' | 'rozgrzewka-mysli' | 'rozgrzewka-kreator' | 'rozgrzewka-zapisane' | 'rozgrzewka-mental' | 'rozgrzewka-audio'
+  'rankingi' | 'rankingi-go' | 'profil' | 'ustawienia' | 'rozgrzewka' | 'rozgrzewka-cwiczenia' | 'rozgrzewka-mysli' | 'rozgrzewka-kreator' | 'rozgrzewka-zapisane' | 'rozgrzewka-mental'
 
 export function isModuleRoute(route: string): route is ModuleId {
   return Object.hasOwn(modules, route)

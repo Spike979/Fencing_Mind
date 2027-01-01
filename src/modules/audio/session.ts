@@ -4,6 +4,7 @@ import { planConditions, userId, type Conditions, type Plan } from '../warmup-pl
 import { rate } from './speech.ts'
 import { header, type Levels } from './mixer.ts'
 import { nextSegment } from './timeline.ts'
+import type { Track } from './timeline.ts'
 import { soloTasks } from './ending.ts'
 import { execution, phaseAt, type AudioSet, type Break, type Environment, type Training } from './training.ts'
 
@@ -62,7 +63,7 @@ export class Session {
       return {...step,played:sum('played'),move,remaining:Math.max(0,step.move+step.remaining-move),rest:sum('rest'),equipment:sum('equipment')}
     })
   }
-  playedSteps(){
+  playedSteps(incomplete?:string[]){
     const plan=this.training.request.plan
     const request=this.training.request
     const extra=request.autoSolo?soloTasks(plan.szablon==='short_weapon',request.profile?request.form:undefined):[]
@@ -73,8 +74,51 @@ export class Session {
       // Count partial work conservatively for load, but never certify a skipped series.
       const moving=this.track.windows.filter(w=>w.kind==='move'&&w.start>=c.start&&w.start<c.end)
       if(moving.length&&!moving.some(w=>w.start<to&&w.end>from))return []
-      return [{...step,serie:1,uid:step.uid+'-'+i+'-'+j}]
+      const uid=step.uid+'-'+i+'-'+j
+      if(from>c.start||to<c.end)incomplete?.push(uid)
+      return [{...step,serie:1,uid}]
     }))
+  }
+  editHistory(){
+    const spans=[...this.ranges,[this.anchor,this.position]]
+    const started:string[]=[],finished:string[]=[]
+    for(const step of this.training.request.plan.kroki){
+      const chapters=this.track.chapters.filter(c=>c.uid===step.uid)
+      if(chapters.length!==step.serie)continue
+      const first=chapters[0],last=chapters[chapters.length-1]
+      const moves=this.track.windows.filter(w=>w.kind==='move'&&w.start>=first.start&&w.start<last.end)
+      if(moves.some(w=>spans.some(([a,b])=>a<w.end&&b>w.start)))started.push(step.uid)
+      // Replaying the same fragment twice cannot complete a series.
+      if(moves.length&&spans.some(([a,b])=>a<=first.start&&b>=last.end))finished.push(step.uid)
+    }
+    const incomplete:string[]=[]
+    const done=this.playedSteps(incomplete)
+    return {done,started,finished,incomplete}
+  }
+  remapRanges(next:Track,offset:number){
+    const changed=()=>Error('Zmiana naruszyłaby wykonane kroki.')
+    const relative=(track:Track,start:number,end:number)=>track.windows
+      .filter(w=>w.start>=start&&w.start<end)
+      .map(w=>[w.kind,w.start-start,w.end-start])
+    return [...this.ranges,[this.anchor,offset]].flatMap(([from,to])=>{
+      const mapped:[number,number][]=[]
+      for(const c of this.track.chapters){
+        const a=Math.max(from,c.start),b=Math.min(to,c.end)
+        if(a>=b)continue
+        const target=next.chapters.find(x=>x.uid===c.uid&&x.series===c.series&&x.id===c.id)
+        if(!target){
+          if(this.track.windows.some(w=>w.kind==='move'&&w.start<b&&w.end>a))throw changed()
+          continue
+        }
+        if(target.end-target.start!==c.end-c.start||
+          JSON.stringify(relative(this.track,c.start,c.end))!==JSON.stringify(relative(next,target.start,target.end)))throw changed()
+        const shift=target.start-c.start
+        const previous=mapped.at(-1)
+        if(previous&&previous[1]===a+shift)previous[1]=b+shift
+        else mapped.push([a+shift,b+shift])
+      }
+      return mapped
+    })
   }
   selectStart(at:number){
     if(at===this.position)return

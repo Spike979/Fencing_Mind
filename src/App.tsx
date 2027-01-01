@@ -26,7 +26,6 @@ function warmup(name:keyof typeof import('./modules/Warmup')) {
 }
 
 const pages = {
-  'rozgrzewka-audio': lazy(() => import('./modules/audio/Preview')),
   '': Home,
   'go-no-go': GoNoGo,
   'reakcje-ruchowe': Movement,
