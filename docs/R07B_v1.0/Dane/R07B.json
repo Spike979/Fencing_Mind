@@ -1,0 +1,5103 @@
+{
+  "etap": "R07B",
+  "wersja": "1.0",
+  "data": "2026-12-28",
+  "źródło": "R07A v1.4",
+  "sha256_źródła": "034101278b3b9388c4021f89e206335b73950255c1f12333d9ad07799dd1a17a",
+  "programy": {
+    "full_weapon": {
+      "nazwa": "Pełna rozgrzewka – około 30 minut",
+      "tryb": "indywidualnie w słuchawkach",
+      "czas_s": 1780,
+      "kroki": [
+        {
+          "id": "IN",
+          "nazwa": "Pełna rozgrzewka",
+          "od_s": 0,
+          "do_s": 10,
+          "czas_s": 10,
+          "wystąpienie": "full_weapon.01",
+          "ze_szpadą": false
+        },
+        {
+          "id": "G07",
+          "nazwa": "Trucht",
+          "od_s": 10,
+          "do_s": 210,
+          "czas_s": 200,
+          "wystąpienie": "full_weapon.02",
+          "ze_szpadą": false
+        },
+        {
+          "id": "G08",
+          "nazwa": "Bieg bokiem krokiem odstawno-dostawnym",
+          "od_s": 210,
+          "do_s": 265,
+          "czas_s": 55,
+          "wystąpienie": "full_weapon.03",
+          "ze_szpadą": false
+        },
+        {
+          "id": "G09",
+          "nazwa": "Trucht z unoszeniem kolan",
+          "od_s": 265,
+          "do_s": 315,
+          "czas_s": 50,
+          "wystąpienie": "full_weapon.04",
+          "ze_szpadą": false
+        },
+        {
+          "id": "M01",
+          "nazwa": "Mobilizacja stawu skokowego w wykroku",
+          "od_s": 315,
+          "do_s": 365,
+          "czas_s": 50,
+          "wystąpienie": "full_weapon.05",
+          "ze_szpadą": false
+        },
+        {
+          "id": "M02",
+          "nazwa": "Otwieranie bioder",
+          "od_s": 365,
+          "do_s": 410,
+          "czas_s": 45,
+          "wystąpienie": "full_weapon.06",
+          "ze_szpadą": false
+        },
+        {
+          "id": "M04",
+          "nazwa": "Skręty tułowia",
+          "od_s": 410,
+          "do_s": 455,
+          "czas_s": 45,
+          "wystąpienie": "full_weapon.07",
+          "ze_szpadą": false
+        },
+        {
+          "id": "M05",
+          "nazwa": "Krążenia barków i sięganie w przód",
+          "od_s": 455,
+          "do_s": 520,
+          "czas_s": 65,
+          "wystąpienie": "full_weapon.08",
+          "ze_szpadą": false
+        },
+        {
+          "id": "M06",
+          "nazwa": "Zginanie nadgarstków i rozkładanie palców",
+          "od_s": 520,
+          "do_s": 565,
+          "czas_s": 45,
+          "wystąpienie": "full_weapon.09",
+          "ze_szpadą": false
+        },
+        {
+          "id": "A01",
+          "nazwa": "Półprzysiady",
+          "od_s": 565,
+          "do_s": 615,
+          "czas_s": 50,
+          "wystąpienie": "full_weapon.10",
+          "ze_szpadą": false
+        },
+        {
+          "id": "A02",
+          "nazwa": "Wspięcia na palce",
+          "od_s": 615,
+          "do_s": 650,
+          "czas_s": 35,
+          "wystąpienie": "full_weapon.11",
+          "ze_szpadą": false
+        },
+        {
+          "id": "A04",
+          "nazwa": "Zakroki",
+          "od_s": 650,
+          "do_s": 740,
+          "czas_s": 90,
+          "wystąpienie": "full_weapon.12",
+          "ze_szpadą": false
+        },
+        {
+          "id": "A05",
+          "nazwa": "Przenoszenie ciężaru w bok",
+          "od_s": 740,
+          "do_s": 780,
+          "czas_s": 40,
+          "wystąpienie": "full_weapon.13",
+          "ze_szpadą": false
+        },
+        {
+          "id": "PAU",
+          "nazwa": "Przerwa",
+          "od_s": 780,
+          "do_s": 810,
+          "czas_s": 30,
+          "wystąpienie": "full_weapon.14",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F01",
+          "nazwa": "Praca w pozycji szermierczej",
+          "od_s": 810,
+          "do_s": 845,
+          "czas_s": 35,
+          "wystąpienie": "full_weapon.15",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F02",
+          "nazwa": "Kroki szermiercze w przód i w tył",
+          "od_s": 845,
+          "do_s": 900,
+          "czas_s": 55,
+          "wystąpienie": "full_weapon.16",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F03",
+          "nazwa": "Zmiana tempa kroków",
+          "od_s": 900,
+          "do_s": 955,
+          "czas_s": 55,
+          "wystąpienie": "full_weapon.17",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F06",
+          "nazwa": "Hamowanie po dwóch krokach",
+          "od_s": 955,
+          "do_s": 1010,
+          "czas_s": 55,
+          "wystąpienie": "full_weapon.18",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F04",
+          "nazwa": "Wypady z pozycji szermierczej",
+          "od_s": 1010,
+          "do_s": 1060,
+          "czas_s": 50,
+          "wystąpienie": "full_weapon.19",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F07",
+          "nazwa": "Kontrola dystansu",
+          "od_s": 1060,
+          "do_s": 1115,
+          "czas_s": 55,
+          "wystąpienie": "full_weapon.20",
+          "ze_szpadą": false
+        },
+        {
+          "id": "PAU",
+          "nazwa": "Przerwa",
+          "od_s": 1115,
+          "do_s": 1145,
+          "czas_s": 30,
+          "wystąpienie": "full_weapon.21",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F05",
+          "nazwa": "Wypady po kroku w przód",
+          "od_s": 1145,
+          "do_s": 1200,
+          "czas_s": 55,
+          "wystąpienie": "full_weapon.22",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F08",
+          "nazwa": "Przyspieszenia w pozycji szermierczej",
+          "od_s": 1200,
+          "do_s": 1245,
+          "czas_s": 45,
+          "wystąpienie": "full_weapon.23",
+          "ze_szpadą": false
+        },
+        {
+          "id": "PRE",
+          "nazwa": "Przygotowanie szpady",
+          "od_s": 1245,
+          "do_s": 1280,
+          "czas_s": 35,
+          "wystąpienie": "full_weapon.24",
+          "ze_szpadą": false
+        },
+        {
+          "id": "W10",
+          "nazwa": "Wyprost ręki ze szpadą",
+          "od_s": 1280,
+          "do_s": 1325,
+          "czas_s": 45,
+          "wystąpienie": "full_weapon.25",
+          "ze_szpadą": true
+        },
+        {
+          "id": "W11",
+          "nazwa": "Prowadzenie sztychu palcami",
+          "od_s": 1325,
+          "do_s": 1370,
+          "czas_s": 45,
+          "wystąpienie": "full_weapon.26",
+          "ze_szpadą": true
+        },
+        {
+          "id": "W12",
+          "nazwa": "Krok z wyprostem ręki",
+          "od_s": 1370,
+          "do_s": 1425,
+          "czas_s": 55,
+          "wystąpienie": "full_weapon.27",
+          "ze_szpadą": true
+        },
+        {
+          "id": "W13",
+          "nazwa": "Zasłona i odpowiedź",
+          "od_s": 1425,
+          "do_s": 1480,
+          "czas_s": 55,
+          "wystąpienie": "full_weapon.28",
+          "ze_szpadą": true
+        },
+        {
+          "id": "N02",
+          "nazwa": "Krok próbny i kontrola dystansu",
+          "od_s": 1480,
+          "do_s": 1550,
+          "czas_s": 70,
+          "wystąpienie": "full_weapon.29",
+          "ze_szpadą": true
+        },
+        {
+          "id": "N01",
+          "nazwa": "Wypady ze szpadą",
+          "od_s": 1550,
+          "do_s": 1610,
+          "czas_s": 60,
+          "wystąpienie": "full_weapon.30",
+          "ze_szpadą": true
+        },
+        {
+          "id": "WYB_B",
+          "nazwa": "Zakończenie indywidualne lub sparing",
+          "od_s": 1610,
+          "do_s": 1640,
+          "czas_s": 30,
+          "wystąpienie": "full_weapon.31",
+          "ze_szpadą": false
+        },
+        {
+          "id": "K01",
+          "nazwa": "Pierwszy krok i reakcja rywalki",
+          "od_s": 1640,
+          "do_s": 1700,
+          "czas_s": 60,
+          "wystąpienie": "full_weapon.32",
+          "ze_szpadą": false
+        },
+        {
+          "id": "P04",
+          "nazwa": "Powrót po stracie",
+          "od_s": 1700,
+          "do_s": 1720,
+          "czas_s": 20,
+          "wystąpienie": "full_weapon.33",
+          "ze_szpadą": false
+        },
+        {
+          "id": "K03",
+          "nazwa": "Wznowienie i powrót do pozycji",
+          "od_s": 1720,
+          "do_s": 1760,
+          "czas_s": 40,
+          "wystąpienie": "full_weapon.34",
+          "ze_szpadą": false
+        },
+        {
+          "id": "END",
+          "nazwa": "Koniec rozgrzewki",
+          "od_s": 1760,
+          "do_s": 1780,
+          "czas_s": 20,
+          "wystąpienie": "full_weapon.35",
+          "ze_szpadą": false
+        }
+      ],
+      "wariant_sparing": {
+        "koniec_audio_s": 1640,
+        "ostatnie_zadanie": "B10",
+        "w_miejsce": [
+          "K01",
+          "P04",
+          "K03",
+          "END"
+        ],
+        "zejscie_i_zbiorka_s": 20,
+        "bez_glosu": true
+      },
+      "zadania_bez_sparingu": [
+        [
+          "K01"
+        ],
+        [
+          "P04",
+          "K03"
+        ]
+      ],
+      "rodzaj": "rozgrzewka",
+      "szpada": true,
+      "limit_wypadów": 6,
+      "zakończenie": "rozgrzewka"
+    },
+    "short_weapon": {
+      "nazwa": "Skrócona rozgrzewka – około 20 minut",
+      "tryb": "indywidualnie w słuchawkach",
+      "czas_s": 1275,
+      "kroki": [
+        {
+          "id": "IS",
+          "nazwa": "Skrócona rozgrzewka",
+          "od_s": 0,
+          "do_s": 10,
+          "czas_s": 10,
+          "wystąpienie": "short_weapon.01",
+          "ze_szpadą": false
+        },
+        {
+          "id": "T2",
+          "nazwa": "Trucht",
+          "od_s": 10,
+          "do_s": 105,
+          "czas_s": 95,
+          "wystąpienie": "short_weapon.02",
+          "ze_szpadą": false
+        },
+        {
+          "id": "G08",
+          "nazwa": "Bieg bokiem krokiem odstawno-dostawnym",
+          "od_s": 105,
+          "do_s": 160,
+          "czas_s": 55,
+          "wystąpienie": "short_weapon.03",
+          "ze_szpadą": false
+        },
+        {
+          "id": "G09",
+          "nazwa": "Trucht z unoszeniem kolan",
+          "od_s": 160,
+          "do_s": 210,
+          "czas_s": 50,
+          "wystąpienie": "short_weapon.04",
+          "ze_szpadą": false
+        },
+        {
+          "id": "M01",
+          "nazwa": "Mobilizacja stawu skokowego w wykroku",
+          "od_s": 210,
+          "do_s": 260,
+          "czas_s": 50,
+          "wystąpienie": "short_weapon.05",
+          "ze_szpadą": false
+        },
+        {
+          "id": "M02",
+          "nazwa": "Otwieranie bioder",
+          "od_s": 260,
+          "do_s": 305,
+          "czas_s": 45,
+          "wystąpienie": "short_weapon.06",
+          "ze_szpadą": false
+        },
+        {
+          "id": "K3",
+          "nazwa": "Krążenia barków",
+          "od_s": 305,
+          "do_s": 345,
+          "czas_s": 40,
+          "wystąpienie": "short_weapon.07",
+          "ze_szpadą": false
+        },
+        {
+          "id": "M06",
+          "nazwa": "Zginanie nadgarstków i rozkładanie palców",
+          "od_s": 345,
+          "do_s": 390,
+          "czas_s": 45,
+          "wystąpienie": "short_weapon.08",
+          "ze_szpadą": false
+        },
+        {
+          "id": "P3",
+          "nazwa": "Półprzysiady",
+          "od_s": 390,
+          "do_s": 425,
+          "czas_s": 35,
+          "wystąpienie": "short_weapon.09",
+          "ze_szpadą": false
+        },
+        {
+          "id": "A02",
+          "nazwa": "Wspięcia na palce",
+          "od_s": 425,
+          "do_s": 460,
+          "czas_s": 35,
+          "wystąpienie": "short_weapon.10",
+          "ze_szpadą": false
+        },
+        {
+          "id": "SHORT",
+          "nazwa": "Zakroki",
+          "od_s": 460,
+          "do_s": 515,
+          "czas_s": 55,
+          "wystąpienie": "short_weapon.11",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F01",
+          "nazwa": "Praca w pozycji szermierczej",
+          "od_s": 515,
+          "do_s": 550,
+          "czas_s": 35,
+          "wystąpienie": "short_weapon.12",
+          "ze_szpadą": false
+        },
+        {
+          "id": "TWO",
+          "nazwa": "Kroki szermiercze w przód i w tył",
+          "od_s": 550,
+          "do_s": 585,
+          "czas_s": 35,
+          "wystąpienie": "short_weapon.13",
+          "ze_szpadą": false
+        },
+        {
+          "id": "PRO",
+          "nazwa": "Zmiana tempa kroków",
+          "od_s": 585,
+          "do_s": 620,
+          "czas_s": 35,
+          "wystąpienie": "short_weapon.14",
+          "ze_szpadą": false
+        },
+        {
+          "id": "STOP",
+          "nazwa": "Hamowanie po dwóch krokach",
+          "od_s": 620,
+          "do_s": 660,
+          "czas_s": 40,
+          "wystąpienie": "short_weapon.15",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F04",
+          "nazwa": "Wypady z pozycji szermierczej",
+          "od_s": 660,
+          "do_s": 710,
+          "czas_s": 50,
+          "wystąpienie": "short_weapon.16",
+          "ze_szpadą": false
+        },
+        {
+          "id": "PAU",
+          "nazwa": "Przerwa",
+          "od_s": 710,
+          "do_s": 740,
+          "czas_s": 30,
+          "wystąpienie": "short_weapon.17",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F05",
+          "nazwa": "Wypady po kroku w przód",
+          "od_s": 740,
+          "do_s": 795,
+          "czas_s": 55,
+          "wystąpienie": "short_weapon.18",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F08",
+          "nazwa": "Przyspieszenia w pozycji szermierczej",
+          "od_s": 795,
+          "do_s": 840,
+          "czas_s": 45,
+          "wystąpienie": "short_weapon.19",
+          "ze_szpadą": false
+        },
+        {
+          "id": "PRE",
+          "nazwa": "Przygotowanie szpady",
+          "od_s": 840,
+          "do_s": 875,
+          "czas_s": 35,
+          "wystąpienie": "short_weapon.20",
+          "ze_szpadą": false
+        },
+        {
+          "id": "W10",
+          "nazwa": "Wyprost ręki ze szpadą",
+          "od_s": 875,
+          "do_s": 920,
+          "czas_s": 45,
+          "wystąpienie": "short_weapon.21",
+          "ze_szpadą": true
+        },
+        {
+          "id": "W12",
+          "nazwa": "Krok z wyprostem ręki",
+          "od_s": 920,
+          "do_s": 975,
+          "czas_s": 55,
+          "wystąpienie": "short_weapon.22",
+          "ze_szpadą": true
+        },
+        {
+          "id": "N02",
+          "nazwa": "Krok próbny i kontrola dystansu",
+          "od_s": 975,
+          "do_s": 1045,
+          "czas_s": 70,
+          "wystąpienie": "short_weapon.23",
+          "ze_szpadą": true
+        },
+        {
+          "id": "N01",
+          "nazwa": "Wypady ze szpadą",
+          "od_s": 1045,
+          "do_s": 1105,
+          "czas_s": 60,
+          "wystąpienie": "short_weapon.24",
+          "ze_szpadą": true
+        },
+        {
+          "id": "WYB_B",
+          "nazwa": "Zakończenie indywidualne lub sparing",
+          "od_s": 1105,
+          "do_s": 1135,
+          "czas_s": 30,
+          "wystąpienie": "short_weapon.25",
+          "ze_szpadą": false
+        },
+        {
+          "id": "K01",
+          "nazwa": "Pierwszy krok i reakcja rywalki",
+          "od_s": 1135,
+          "do_s": 1195,
+          "czas_s": 60,
+          "wystąpienie": "short_weapon.26",
+          "ze_szpadą": false
+        },
+        {
+          "id": "P04",
+          "nazwa": "Powrót po stracie",
+          "od_s": 1195,
+          "do_s": 1215,
+          "czas_s": 20,
+          "wystąpienie": "short_weapon.27",
+          "ze_szpadą": false
+        },
+        {
+          "id": "K03",
+          "nazwa": "Wznowienie i powrót do pozycji",
+          "od_s": 1215,
+          "do_s": 1255,
+          "czas_s": 40,
+          "wystąpienie": "short_weapon.28",
+          "ze_szpadą": false
+        },
+        {
+          "id": "END",
+          "nazwa": "Koniec rozgrzewki",
+          "od_s": 1255,
+          "do_s": 1275,
+          "czas_s": 20,
+          "wystąpienie": "short_weapon.29",
+          "ze_szpadą": false
+        }
+      ],
+      "wariant_sparing": {
+        "koniec_audio_s": 1135,
+        "ostatnie_zadanie": "B10",
+        "w_miejsce": [
+          "K01",
+          "P04",
+          "K03",
+          "END"
+        ],
+        "zejscie_i_zbiorka_s": 20,
+        "bez_glosu": true
+      },
+      "zadania_bez_sparingu": [
+        [
+          "K01"
+        ],
+        [
+          "P04",
+          "K03"
+        ]
+      ],
+      "rodzaj": "rozgrzewka",
+      "szpada": true,
+      "limit_wypadów": 6,
+      "zakończenie": "rozgrzewka"
+    },
+    "re5": {
+      "nazwa": "Dogrzanie na 5 minut",
+      "tryb": "indywidualnie w słuchawkach",
+      "czas_s": 300,
+      "kroki": [
+        {
+          "id": "INR",
+          "nazwa": "Dogrzanie",
+          "od_s": 0,
+          "do_s": 10,
+          "czas_s": 10,
+          "wystąpienie": "re5.01",
+          "ze_szpadą": false
+        },
+        {
+          "id": "G05",
+          "nazwa": "Marsz w miejscu",
+          "od_s": 10,
+          "do_s": 85,
+          "czas_s": 75,
+          "wystąpienie": "re5.02",
+          "ze_szpadą": false
+        },
+        {
+          "id": "M01",
+          "nazwa": "Mobilizacja stawu skokowego w wykroku",
+          "od_s": 85,
+          "do_s": 135,
+          "czas_s": 50,
+          "wystąpienie": "re5.03",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F02",
+          "nazwa": "Kroki szermiercze w przód i w tył",
+          "od_s": 135,
+          "do_s": 190,
+          "czas_s": 55,
+          "wystąpienie": "re5.04",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F06",
+          "nazwa": "Hamowanie po dwóch krokach",
+          "od_s": 190,
+          "do_s": 245,
+          "czas_s": 55,
+          "wystąpienie": "re5.05",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F08",
+          "nazwa": "Przyspieszenia w pozycji szermierczej",
+          "od_s": 245,
+          "do_s": 290,
+          "czas_s": 45,
+          "wystąpienie": "re5.06",
+          "ze_szpadą": false
+        },
+        {
+          "id": "FIN",
+          "nazwa": "Koniec dogrzania",
+          "od_s": 290,
+          "do_s": 300,
+          "czas_s": 10,
+          "wystąpienie": "re5.07",
+          "ze_szpadą": false
+        }
+      ],
+      "rodzaj": "dogrzewanie",
+      "szpada": false,
+      "limit_wypadów": 0,
+      "zakończenie": "dogrzewanie"
+    },
+    "re10": {
+      "nazwa": "Dogrzanie na 10 minut",
+      "tryb": "indywidualnie w słuchawkach",
+      "czas_s": 600,
+      "kroki": [
+        {
+          "id": "INR",
+          "nazwa": "Dogrzanie",
+          "od_s": 0,
+          "do_s": 10,
+          "czas_s": 10,
+          "wystąpienie": "re10.01",
+          "ze_szpadą": false
+        },
+        {
+          "id": "T10",
+          "nazwa": "Trucht",
+          "od_s": 10,
+          "do_s": 135,
+          "czas_s": 125,
+          "wystąpienie": "re10.02",
+          "ze_szpadą": false
+        },
+        {
+          "id": "M01",
+          "nazwa": "Mobilizacja stawu skokowego w wykroku",
+          "od_s": 135,
+          "do_s": 185,
+          "czas_s": 50,
+          "wystąpienie": "re10.03",
+          "ze_szpadą": false
+        },
+        {
+          "id": "M05",
+          "nazwa": "Krążenia barków i sięganie w przód",
+          "od_s": 185,
+          "do_s": 250,
+          "czas_s": 65,
+          "wystąpienie": "re10.04",
+          "ze_szpadą": false
+        },
+        {
+          "id": "A02",
+          "nazwa": "Wspięcia na palce",
+          "od_s": 250,
+          "do_s": 285,
+          "czas_s": 35,
+          "wystąpienie": "re10.05",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F01",
+          "nazwa": "Praca w pozycji szermierczej",
+          "od_s": 285,
+          "do_s": 320,
+          "czas_s": 35,
+          "wystąpienie": "re10.06",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F02",
+          "nazwa": "Kroki szermiercze w przód i w tył",
+          "od_s": 320,
+          "do_s": 375,
+          "czas_s": 55,
+          "wystąpienie": "re10.07",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F06",
+          "nazwa": "Hamowanie po dwóch krokach",
+          "od_s": 375,
+          "do_s": 430,
+          "czas_s": 55,
+          "wystąpienie": "re10.08",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F04",
+          "nazwa": "Wypady z pozycji szermierczej",
+          "od_s": 430,
+          "do_s": 480,
+          "czas_s": 50,
+          "wystąpienie": "re10.09",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F08",
+          "nazwa": "Przyspieszenia w pozycji szermierczej",
+          "od_s": 480,
+          "do_s": 525,
+          "czas_s": 45,
+          "wystąpienie": "re10.10",
+          "ze_szpadą": false
+        },
+        {
+          "id": "N03",
+          "nazwa": "Wyprost ręki z miejsca i z krokiem",
+          "od_s": 525,
+          "do_s": 590,
+          "czas_s": 65,
+          "wystąpienie": "re10.11",
+          "ze_szpadą": false
+        },
+        {
+          "id": "FIN",
+          "nazwa": "Koniec dogrzania",
+          "od_s": 590,
+          "do_s": 600,
+          "czas_s": 10,
+          "wystąpienie": "re10.12",
+          "ze_szpadą": false
+        }
+      ],
+      "rodzaj": "dogrzewanie",
+      "szpada": false,
+      "limit_wypadów": 2,
+      "zakończenie": "dogrzewanie"
+    },
+    "re15": {
+      "nazwa": "Dogrzanie na 15 minut",
+      "tryb": "indywidualnie w słuchawkach",
+      "czas_s": 900,
+      "kroki": [
+        {
+          "id": "INR",
+          "nazwa": "Dogrzanie",
+          "od_s": 0,
+          "do_s": 10,
+          "czas_s": 10,
+          "wystąpienie": "re15.01",
+          "ze_szpadą": false
+        },
+        {
+          "id": "T15",
+          "nazwa": "Trucht",
+          "od_s": 10,
+          "do_s": 195,
+          "czas_s": 185,
+          "wystąpienie": "re15.02",
+          "ze_szpadą": false
+        },
+        {
+          "id": "M01",
+          "nazwa": "Mobilizacja stawu skokowego w wykroku",
+          "od_s": 195,
+          "do_s": 245,
+          "czas_s": 50,
+          "wystąpienie": "re15.03",
+          "ze_szpadą": false
+        },
+        {
+          "id": "M02",
+          "nazwa": "Otwieranie bioder",
+          "od_s": 245,
+          "do_s": 290,
+          "czas_s": 45,
+          "wystąpienie": "re15.04",
+          "ze_szpadą": false
+        },
+        {
+          "id": "M05",
+          "nazwa": "Krążenia barków i sięganie w przód",
+          "od_s": 290,
+          "do_s": 355,
+          "czas_s": 65,
+          "wystąpienie": "re15.05",
+          "ze_szpadą": false
+        },
+        {
+          "id": "M06",
+          "nazwa": "Zginanie nadgarstków i rozkładanie palców",
+          "od_s": 355,
+          "do_s": 400,
+          "czas_s": 45,
+          "wystąpienie": "re15.06",
+          "ze_szpadą": false
+        },
+        {
+          "id": "A01",
+          "nazwa": "Półprzysiady",
+          "od_s": 400,
+          "do_s": 450,
+          "czas_s": 50,
+          "wystąpienie": "re15.07",
+          "ze_szpadą": false
+        },
+        {
+          "id": "A02",
+          "nazwa": "Wspięcia na palce",
+          "od_s": 450,
+          "do_s": 485,
+          "czas_s": 35,
+          "wystąpienie": "re15.08",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F01",
+          "nazwa": "Praca w pozycji szermierczej",
+          "od_s": 485,
+          "do_s": 520,
+          "czas_s": 35,
+          "wystąpienie": "re15.09",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F02",
+          "nazwa": "Kroki szermiercze w przód i w tył",
+          "od_s": 520,
+          "do_s": 575,
+          "czas_s": 55,
+          "wystąpienie": "re15.10",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F06",
+          "nazwa": "Hamowanie po dwóch krokach",
+          "od_s": 575,
+          "do_s": 630,
+          "czas_s": 55,
+          "wystąpienie": "re15.11",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F04",
+          "nazwa": "Wypady z pozycji szermierczej",
+          "od_s": 630,
+          "do_s": 680,
+          "czas_s": 50,
+          "wystąpienie": "re15.12",
+          "ze_szpadą": false
+        },
+        {
+          "id": "PAU",
+          "nazwa": "Przerwa",
+          "od_s": 680,
+          "do_s": 710,
+          "czas_s": 30,
+          "wystąpienie": "re15.13",
+          "ze_szpadą": false
+        },
+        {
+          "id": "F08",
+          "nazwa": "Przyspieszenia w pozycji szermierczej",
+          "od_s": 710,
+          "do_s": 755,
+          "czas_s": 45,
+          "wystąpienie": "re15.14",
+          "ze_szpadą": false
+        },
+        {
+          "id": "N03",
+          "nazwa": "Wyprost ręki z miejsca i z krokiem",
+          "od_s": 755,
+          "do_s": 820,
+          "czas_s": 65,
+          "wystąpienie": "re15.15",
+          "ze_szpadą": false
+        },
+        {
+          "id": "N02",
+          "nazwa": "Krok próbny i kontrola dystansu",
+          "od_s": 820,
+          "do_s": 890,
+          "czas_s": 70,
+          "wystąpienie": "re15.16",
+          "ze_szpadą": false
+        },
+        {
+          "id": "FIN",
+          "nazwa": "Koniec dogrzania",
+          "od_s": 890,
+          "do_s": 900,
+          "czas_s": 10,
+          "wystąpienie": "re15.17",
+          "ze_szpadą": false
+        }
+      ],
+      "rodzaj": "dogrzewanie",
+      "szpada": false,
+      "limit_wypadów": 2,
+      "zakończenie": "dogrzewanie"
+    },
+    "mind": {
+      "nazwa": "Mental przed walką",
+      "tryb": "samodzielnie poza walką, prowadzenie w słuchawkach",
+      "czas_s": 180,
+      "kroki": [
+        {
+          "id": "P01",
+          "nazwa": "Spokojny oddech",
+          "od_s": 0,
+          "do_s": 20,
+          "czas_s": 20,
+          "wystąpienie": "mind.01",
+          "ze_szpadą": false
+        },
+        {
+          "id": "P02",
+          "nazwa": "Początek bez presji",
+          "od_s": 20,
+          "do_s": 45,
+          "czas_s": 25,
+          "wystąpienie": "mind.02",
+          "ze_szpadą": false
+        },
+        {
+          "id": "P03",
+          "nazwa": "Pierwsza akcja",
+          "od_s": 45,
+          "do_s": 85,
+          "czas_s": 40,
+          "wystąpienie": "mind.03",
+          "ze_szpadą": false
+        },
+        {
+          "id": "P04",
+          "nazwa": "Powrót po stracie",
+          "od_s": 85,
+          "do_s": 105,
+          "czas_s": 20,
+          "wystąpienie": "mind.04",
+          "ze_szpadą": false
+        },
+        {
+          "id": "P06",
+          "nazwa": "Gra z przewagą",
+          "od_s": 105,
+          "do_s": 145,
+          "czas_s": 40,
+          "wystąpienie": "mind.05",
+          "ze_szpadą": false
+        },
+        {
+          "id": "P05",
+          "nazwa": "Gotowość do walki",
+          "od_s": 145,
+          "do_s": 180,
+          "czas_s": 35,
+          "wystąpienie": "mind.06",
+          "ze_szpadą": false
+        }
+      ],
+      "rodzaj": "mental",
+      "szpada": false,
+      "limit_wypadów": null,
+      "zakończenie": "mental"
+    },
+    "reset": {
+      "nazwa": "Mental po stracie trafienia",
+      "tryb": "samodzielnie poza walką, prowadzenie w słuchawkach",
+      "czas_s": 100,
+      "kroki": [
+        {
+          "id": "L0",
+          "nazwa": "Mental po stracie trafienia",
+          "od_s": 0,
+          "do_s": 18,
+          "czas_s": 18,
+          "wystąpienie": "reset.01",
+          "ze_szpadą": false
+        },
+        {
+          "id": "L1",
+          "nazwa": "Pierwsze trafienie dla rywalki",
+          "od_s": 18,
+          "do_s": 44,
+          "czas_s": 26,
+          "wystąpienie": "reset.02",
+          "ze_szpadą": false
+        },
+        {
+          "id": "L2",
+          "nazwa": "Nadal prowadzisz",
+          "od_s": 44,
+          "do_s": 67,
+          "czas_s": 23,
+          "wystąpienie": "reset.03",
+          "ze_szpadą": false
+        },
+        {
+          "id": "L3",
+          "nazwa": "Nie wiesz, co się stało",
+          "od_s": 67,
+          "do_s": 88,
+          "czas_s": 21,
+          "wystąpienie": "reset.04",
+          "ze_szpadą": false
+        },
+        {
+          "id": "L4",
+          "nazwa": "Na planszy",
+          "od_s": 88,
+          "do_s": 100,
+          "czas_s": 12,
+          "wystąpienie": "reset.05",
+          "ze_szpadą": false
+        }
+      ],
+      "rodzaj": "mental",
+      "szpada": false,
+      "limit_wypadów": null,
+      "zakończenie": "mental"
+    }
+  },
+  "bloki": {
+    "IN": {
+      "nazwa": "Pełna rozgrzewka",
+      "czas_s": 10,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Pełna rozgrzewka. Zaczynamy bez szpady. Najpierw słuchasz, a po sygnale ruszasz."
+        }
+      ],
+      "cel": "",
+      "zasada": "",
+      "intensywność_orientacyjna": "",
+      "obciążenie_wypadami": 0,
+      "typ": "organizacja"
+    },
+    "IS": {
+      "nazwa": "Skrócona rozgrzewka",
+      "czas_s": 10,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Skrócona rozgrzewka. Zaczynamy bez szpady. Najpierw słuchasz, a po sygnale ruszasz."
+        }
+      ],
+      "cel": "",
+      "zasada": "",
+      "intensywność_orientacyjna": "",
+      "obciążenie_wypadami": 0,
+      "typ": "organizacja"
+    },
+    "INR": {
+      "nazwa": "Dogrzanie",
+      "czas_s": 10,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Dogrzanie. Po sygnale zaczynasz ruch. Powiem ci, kiedy zmienić stronę."
+        }
+      ],
+      "cel": "",
+      "zasada": "",
+      "intensywność_orientacyjna": "",
+      "obciążenie_wypadami": 0,
+      "typ": "organizacja"
+    },
+    "G07": {
+      "nazwa": "Trucht",
+      "czas_s": 200,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Trucht. Biegnij przed siebie krótkimi krokami. Pracuj swobodnie rękami. Zacznij bardzo lekko."
+        },
+        {
+          "od_s": 10,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 40,
+          "typ": "mowa",
+          "tekst": "Teraz możesz trochę przyspieszyć. Utrzymaj tempo, w którym możesz swobodnie rozmawiać."
+        },
+        {
+          "od_s": 115,
+          "typ": "mowa",
+          "tekst": "Rozluźnij barki. Biegnij dalej w równym rytmie."
+        },
+        {
+          "od_s": 190,
+          "typ": "mowa",
+          "tekst": "Zwolnij do marszu. Przygotuj się do biegu bokiem."
+        }
+      ],
+      "cel": "Podniesienie temperatury w biegu bez pracy na zmęczenie",
+      "zasada": "",
+      "intensywność_orientacyjna": "2–3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "G08": {
+      "nazwa": "Bieg bokiem krokiem odstawno-dostawnym",
+      "czas_s": 55,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Bieg bokiem krokiem odstawno-dostawnym. Stań bokiem do trasy, lekko ugnij nogi."
+        },
+        {
+          "od_s": 7,
+          "typ": "mowa",
+          "tekst": "Odstawiaj prawą stopę w prawo, lewą dostawiaj. Zostaw odstęp między stopami. Biegnij piętnaście sekund w prawo, potem tyle samo w lewo."
+        },
+        {
+          "od_s": 20,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 30,
+          "typ": "mowa",
+          "tekst": "Na sygnał w lewo. Prowadź lewą nogą."
+        },
+        {
+          "od_s": 35,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 50,
+          "typ": "mowa",
+          "tekst": "Zwolnij i obróć się przodem do trasy."
+        }
+      ],
+      "cel": "Przygotowanie przywodzicieli i bocznego przenoszenia obciążenia",
+      "zasada": "",
+      "intensywność_orientacyjna": "3–4",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie",
+      "odcinki_s": [
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ]
+      ],
+      "zmiana_kierunku_s": 35
+    },
+    "G09": {
+      "nazwa": "Trucht z unoszeniem kolan",
+      "czas_s": 50,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Trucht z unoszeniem kolan. Przez trzydzieści sekund unoś kolana na zmianę nieco wyżej niż w zwykłym truchcie. Przeciwna ręka idzie w przód."
+        },
+        {
+          "od_s": 15,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 30,
+          "typ": "mowa",
+          "tekst": "Utrzymaj równy rytm. Biegnij dalej."
+        },
+        {
+          "od_s": 45,
+          "typ": "mowa",
+          "tekst": "Zwolnij i zatrzymaj się."
+        }
+      ],
+      "cel": "Koordynacja naprzemienna i ruch biodra podczas truchtu",
+      "zasada": "",
+      "intensywność_orientacyjna": "3–4",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie",
+      "odcinki_s": [
+        [
+          15,
+          45
+        ]
+      ]
+    },
+    "M01": {
+      "nazwa": "Mobilizacja stawu skokowego w wykroku",
+      "czas_s": 50,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Mobilizacja stawu skokowego w wykroku. Wysuń prawą stopę o mały krok. Palce obu stóp skieruj przed siebie."
+        },
+        {
+          "od_s": 10,
+          "typ": "mowa",
+          "tekst": "Przesuń prawe kolano w kierunku palców i cofnij. Prawa pięta zostaje na podłodze. Lewe kolano swobodne. Trzy razy."
+        },
+        {
+          "od_s": 20,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 30,
+          "typ": "mowa",
+          "tekst": "Zmień nogi. Lewa stopa z przodu. Lewa pięta na podłodze. Trzy razy przesuń lewe kolano w przód i cofnij."
+        },
+        {
+          "od_s": 40,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 48,
+          "typ": "mowa",
+          "tekst": "Stań równo."
+        }
+      ],
+      "cel": "Sprawdzenie zgięcia grzbietowego przy stabilnej pięcie",
+      "zasada": "Kolano nogi z przodu przesuwa się nad stopą w kierunku palców. Pięta tej stopy zostaje na podłodze. Tylna noga pomaga utrzymać równowagę.",
+      "intensywność_orientacyjna": "2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "M02": {
+      "nazwa": "Otwieranie bioder",
+      "czas_s": 45,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Otwieranie bioder. Stań prosto. Unieś prawe kolano, poprowadź je małym łukiem w prawo. Wróć tą samą drogą i opuść stopę. Dwa razy."
+        },
+        {
+          "od_s": 13,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 24,
+          "typ": "mowa",
+          "tekst": "Zmień stronę. Unieś lewe kolano, otwórz je w lewo i wróć. Dwa razy."
+        },
+        {
+          "od_s": 32,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 42,
+          "typ": "mowa",
+          "tekst": "Postaw obie stopy."
+        }
+      ],
+      "cel": "Kontrolowany ruch biodra przy podporze jednonóż",
+      "zasada": "",
+      "intensywność_orientacyjna": "2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "M04": {
+      "nazwa": "Skręty tułowia",
+      "czas_s": 45,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Skręty tułowia. Stań w lekkim rozkroku. Dłonie na dolnych żebrach. Obróć klatkę piersiową w prawo i wróć do środka. Biodra zostają w miejscu."
+        },
+        {
+          "od_s": 13,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 17,
+          "typ": "mowa",
+          "tekst": "Teraz w lewo i do środka."
+        },
+        {
+          "od_s": 21,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 25,
+          "typ": "mowa",
+          "tekst": "Jeszcze dwa razy na każdą stronę, na zmianę. Zacznij w prawo."
+        },
+        {
+          "od_s": 31,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 42,
+          "typ": "mowa",
+          "tekst": "Wróć do środka."
+        }
+      ],
+      "cel": "Swobodna rotacja odcinka piersiowego",
+      "zasada": "",
+      "intensywność_orientacyjna": "2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "M05": {
+      "nazwa": "Krążenia barków i sięganie w przód",
+      "czas_s": 65,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Krążenia barków i sięganie w przód. Stań prosto. Zostaw dłonie przy udach. Koła zataczają tylko barki."
+        },
+        {
+          "od_s": 9,
+          "typ": "mowa",
+          "tekst": "Unieś oba barki, przesuń je w przód, opuść i cofnij. Trzy małe koła."
+        },
+        {
+          "od_s": 17,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 26,
+          "typ": "mowa",
+          "tekst": "Teraz trzy koła w tył. W górę, w tył, w dół i do przodu."
+        },
+        {
+          "od_s": 34,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 43,
+          "typ": "mowa",
+          "tekst": "Zatrzymaj barki. Wyciągnij ręce przed siebie na wysokości barków. Sięgnij dłońmi trochę dalej, potem cofnij. Trzy razy."
+        },
+        {
+          "od_s": 53,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 62,
+          "typ": "mowa",
+          "tekst": "Opuść ręce."
+        }
+      ],
+      "cel": "Swoboda barku przed prowadzeniem szpady",
+      "zasada": "Dłonie są przy udach tylko podczas kół. Do sięgania unieś ręce przed siebie. Nie unoś przy tym barków do uszu.",
+      "intensywność_orientacyjna": "2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "M06": {
+      "nazwa": "Zginanie nadgarstków i rozkładanie palców",
+      "czas_s": 45,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Zginanie nadgarstków i rozkładanie palców. Łokcie przy bokach, przedramiona przed sobą, dłonie wnętrzem w dół."
+        },
+        {
+          "od_s": 9,
+          "typ": "mowa",
+          "tekst": "Poruszaj tylko dłońmi. Palce lekko w dół, potem w górę. Cztery razy."
+        },
+        {
+          "od_s": 16,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 26,
+          "typ": "mowa",
+          "tekst": "Ustaw dłonie w linii przedramion. Cztery razy rozsuń i złącz wyprostowane palce. Nie zaciskaj pięści."
+        },
+        {
+          "od_s": 35,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 43,
+          "typ": "mowa",
+          "tekst": "Opuść ręce."
+        }
+      ],
+      "cel": "Czucie dłoni i swoboda nadgarstków",
+      "zasada": "Dwa różne ruchy. Najpierw dłonie poruszają się w nadgarstkach. Potem rozkładasz i łączysz wyprostowane palce.",
+      "intensywność_orientacyjna": "1–2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "A01": {
+      "nazwa": "Półprzysiady",
+      "czas_s": 50,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Półprzysiady. Rozstaw stopy na szerokość bioder. Cofnij biodra, jakbyś chciała usiąść. Kolana prowadź w kierunku palców stóp."
+        },
+        {
+          "od_s": 10,
+          "typ": "mowa",
+          "tekst": "Opuszczaj biodra przez dwie sekundy. Zejdź płytko i płynnie wstań. Pięć razy."
+        },
+        {
+          "od_s": 17,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 27,
+          "typ": "mowa",
+          "tekst": "Całe stopy na podłodze. Utrzymaj równy rytm."
+        },
+        {
+          "od_s": 44,
+          "typ": "mowa",
+          "tekst": "Po piątym powtórzeniu stań swobodnie."
+        }
+      ],
+      "cel": "Kontrola osi kończyn i obustronnego obciążenia",
+      "zasada": "Pięty i przód stóp pozostają na podłodze. Przerwij, gdy pojawi się ból.",
+      "intensywność_orientacyjna": "3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "A02": {
+      "nazwa": "Wspięcia na palce",
+      "czas_s": 35,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Wspięcia na palce. Stopy na szerokość bioder. Unieś obie pięty i powoli je opuść. Pięć razy, bez kołysania."
+        },
+        {
+          "od_s": 11,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 31,
+          "typ": "mowa",
+          "tekst": "Oprzyj całe stopy na podłodze."
+        }
+      ],
+      "cel": "Przygotowanie łydki do odbicia",
+      "zasada": "",
+      "intensywność_orientacyjna": "3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "A04": {
+      "nazwa": "Zakroki",
+      "czas_s": 90,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Zakroki. Stań prosto, stopy na szerokość bioder. Posłuchaj, jak wygląda jeden ruch."
+        },
+        {
+          "od_s": 8,
+          "typ": "mowa",
+          "tekst": "Cofnij prawą stopę i oprzyj ją na palcach. Lewa zostaje cała na podłodze. Ugnij lekko oba kolana, żeby biodra zeszły trochę w dół."
+        },
+        {
+          "od_s": 22,
+          "typ": "mowa",
+          "tekst": "Wyprostuj nogi. Przesuń prawą stopę z powrotem obok lewej. Zachowaj odstęp. Zaczynamy od prawej."
+        },
+        {
+          "od_s": 33,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 39,
+          "typ": "mowa",
+          "tekst": "Teraz lewa w tył. Ugnij kolana, wstań i wróć."
+        },
+        {
+          "od_s": 45,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 51,
+          "typ": "mowa",
+          "tekst": "Powtórz prawą nogą."
+        },
+        {
+          "od_s": 54,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 60,
+          "typ": "mowa",
+          "tekst": "Powtórz lewą nogą."
+        },
+        {
+          "od_s": 63,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 69,
+          "typ": "mowa",
+          "tekst": "Jeszcze raz prawą."
+        },
+        {
+          "od_s": 72,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 78,
+          "typ": "mowa",
+          "tekst": "Ostatni raz lewą."
+        },
+        {
+          "od_s": 81,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 87,
+          "typ": "mowa",
+          "tekst": "Stań równo."
+        }
+      ],
+      "cel": "Kontrola podporu wykrocznego i powrotu",
+      "zasada": "Stopa z przodu nie przesuwa się. Po ugięciu nóg stopa, którą cofnęłaś, wraca do pozycji wyjściowej.",
+      "intensywność_orientacyjna": "3–4",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "A05": {
+      "nazwa": "Przenoszenie ciężaru w bok",
+      "czas_s": 40,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Przenoszenie ciężaru w bok. Stań szerzej niż biodra. Cofnij lekko biodra. Przenieś ciężar w prawo, uginając prawe kolano. Obie stopy na podłodze. Wróć do środka."
+        },
+        {
+          "od_s": 15,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 19,
+          "typ": "mowa",
+          "tekst": "Teraz w lewo i wróć."
+        },
+        {
+          "od_s": 22,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 26,
+          "typ": "mowa",
+          "tekst": "Powtórz w prawo i w lewo."
+        },
+        {
+          "od_s": 30,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 37,
+          "typ": "mowa",
+          "tekst": "Wróć do środka."
+        }
+      ],
+      "cel": "Przeniesienie obciążenia między nogami",
+      "zasada": "",
+      "intensywność_orientacyjna": "3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "PAU": {
+      "nazwa": "Przerwa",
+      "czas_s": 30,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Przerwa. Masz trzydzieści sekund. Przejdź się spokojnie, rozluźnij nogi."
+        },
+        {
+          "od_s": 25,
+          "typ": "mowa",
+          "tekst": "Za chwilę wracamy do pracy nóg."
+        }
+      ],
+      "cel": "",
+      "zasada": "",
+      "intensywność_orientacyjna": "",
+      "obciążenie_wypadami": 0,
+      "typ": "organizacja"
+    },
+    "F01": {
+      "nazwa": "Praca w pozycji szermierczej",
+      "czas_s": 35,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Praca w pozycji szermierczej. Przyjmij swoją pozycję. Płynnie przenoś ciężar lekko w przód i w tył, bez odrywania stóp."
+        },
+        {
+          "od_s": 12,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 23,
+          "typ": "mowa",
+          "tekst": "Zachowaj swobodę ruchu w obie strony."
+        },
+        {
+          "od_s": 32,
+          "typ": "mowa",
+          "tekst": "Wyprostuj nogi."
+        }
+      ],
+      "cel": "Powrót do własnego ustawienia i gotowość odbicia",
+      "zasada": "",
+      "intensywność_orientacyjna": "3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "F02": {
+      "nazwa": "Kroki szermiercze w przód i w tył",
+      "czas_s": 55,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Kroki szermiercze w przód i w tył. Z pozycji dwa małe kroki w przód, dwa w tył. Powtórz całość dwa razy."
+        },
+        {
+          "od_s": 12,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 28,
+          "typ": "mowa",
+          "tekst": "Wróć do wyjściowego rozstawu stóp. Teraz jeszcze dwie takie sekwencje."
+        },
+        {
+          "od_s": 35,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 51,
+          "typ": "mowa",
+          "tekst": "Zakończ powrót i stań swobodnie."
+        }
+      ],
+      "cel": "Odtworzenie rozstawu i rytmu przemieszczania",
+      "zasada": "",
+      "intensywność_orientacyjna": "3–4",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "F03": {
+      "nazwa": "Zmiana tempa kroków",
+      "czas_s": 55,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Zmiana tempa kroków. Z pozycji szermierczej jeden spokojny krok w przód, drugi szybszy. Utrzymaj rozstaw stóp. Wróć dwoma spokojnymi krokami w tył."
+        },
+        {
+          "od_s": 13,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 25,
+          "typ": "mowa",
+          "tekst": "Druga próba. Wolny krok, szybszy i powrót."
+        },
+        {
+          "od_s": 30,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 42,
+          "typ": "mowa",
+          "tekst": "Trzecia próba. Zacznij spokojnie."
+        },
+        {
+          "od_s": 46,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 53,
+          "typ": "mowa",
+          "tekst": "Wyprostuj nogi."
+        }
+      ],
+      "cel": "Zmiana tempa bez przedwczesnego wejścia",
+      "zasada": "",
+      "intensywność_orientacyjna": "4–5",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "F06": {
+      "nazwa": "Hamowanie po dwóch krokach",
+      "czas_s": 55,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Hamowanie po dwóch krokach. Z pozycji szermierczej zrób dwa małe kroki w przód. Skróć drugi, wyhamuj i zostań w równowadze. Wróć na miejsce."
+        },
+        {
+          "od_s": 13,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 24,
+          "typ": "mowa",
+          "tekst": "Teraz po zatrzymaniu dołóż jeden krok w tył. Najpierw złap równowagę."
+        },
+        {
+          "od_s": 31,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 42,
+          "typ": "mowa",
+          "tekst": "Powtórz z krokiem w tył po zatrzymaniu."
+        },
+        {
+          "od_s": 47,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 53,
+          "typ": "mowa",
+          "tekst": "Wróć na miejsce."
+        }
+      ],
+      "cel": "Wytracanie prędkości i kontrola odwrotu",
+      "zasada": "",
+      "intensywność_orientacyjna": "4–5",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "F04": {
+      "nazwa": "Wypady z pozycji szermierczej",
+      "czas_s": 50,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Wypady z pozycji szermierczej. Wyprowadź rękę i zrób krótki wypad. Wyhamuj na przedniej nodze. Wróć do pozycji. Pierwszy spokojnie."
+        },
+        {
+          "od_s": 12,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 22,
+          "typ": "mowa",
+          "tekst": "Po powrocie wyprostuj nogi."
+        },
+        {
+          "od_s": 30,
+          "typ": "mowa",
+          "tekst": "Drugi wypad zrób trochę szybciej. Zachowaj ten sam zasięg."
+        },
+        {
+          "od_s": 36,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 46,
+          "typ": "mowa",
+          "tekst": "Wróć do pozycji."
+        }
+      ],
+      "cel": "Odbicie tylnej nogi, przejęcie ciężaru i powrót",
+      "zasada": "",
+      "intensywność_orientacyjna": "4–5",
+      "obciążenie_wypadami": 2,
+      "typ": "ćwiczenie"
+    },
+    "F07": {
+      "nazwa": "Kontrola dystansu",
+      "czas_s": 55,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Kontrola dystansu. Przyjmij pozycję szermierczą. Wyobraź sobie, że rywalka podchodzi. Odejdź małym krokiem."
+        },
+        {
+          "od_s": 10,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 16,
+          "typ": "mowa",
+          "tekst": "Teraz się cofa. Odzyskaj dystans krokiem w przód."
+        },
+        {
+          "od_s": 21,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 29,
+          "typ": "mowa",
+          "tekst": "Odwracamy kolejność. Rywalka się cofa. Zrób krok w przód."
+        },
+        {
+          "od_s": 35,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 41,
+          "typ": "mowa",
+          "tekst": "Teraz podchodzi. Krok w tył."
+        },
+        {
+          "od_s": 46,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 52,
+          "typ": "mowa",
+          "tekst": "Wróć do pozycji."
+        }
+      ],
+      "cel": "Wyobrażenie zmiany odległości",
+      "zasada": "",
+      "intensywność_orientacyjna": "3–4",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "F05": {
+      "nazwa": "Wypady po kroku w przód",
+      "czas_s": 55,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Wypady po kroku w przód. Z pozycji szermierczej mały krok w przód, potem krótki wypad z pracą ręki. Wróć do pozycji i odejdź krok."
+        },
+        {
+          "od_s": 14,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 25,
+          "typ": "mowa",
+          "tekst": "Wyprostuj nogi. Druga próba za chwilę."
+        },
+        {
+          "od_s": 34,
+          "typ": "mowa",
+          "tekst": "Znowu krok, wypad, powrót i krok w tył."
+        },
+        {
+          "od_s": 40,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 51,
+          "typ": "mowa",
+          "tekst": "Wróć do pozycji."
+        }
+      ],
+      "cel": "Połączenie wejścia i zakończenia akcji",
+      "zasada": "",
+      "intensywność_orientacyjna": "5–6",
+      "obciążenie_wypadami": 2,
+      "typ": "ćwiczenie"
+    },
+    "F08": {
+      "nazwa": "Przyspieszenia w pozycji szermierczej",
+      "czas_s": 45,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Przyspieszenia w pozycji szermierczej. Zrób dwa szybkie kroki w przód. Skróć drugi, wyhamuj i wróć spokojnie dwoma krokami w tył."
+        },
+        {
+          "od_s": 13,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 22,
+          "typ": "mowa",
+          "tekst": "Wyprostuj nogi."
+        },
+        {
+          "od_s": 28,
+          "typ": "mowa",
+          "tekst": "Druga próba. Teraz nieco szybciej."
+        },
+        {
+          "od_s": 34,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 42,
+          "typ": "mowa",
+          "tekst": "Zakończ powrót."
+        }
+      ],
+      "cel": "Pobudzenie szybkości odbicia",
+      "zasada": "",
+      "intensywność_orientacyjna": "5–6",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "PRE": {
+      "nazwa": "Przygotowanie szpady",
+      "czas_s": 35,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Weź szpadę. Masz pół minuty na przygotowanie."
+        }
+      ],
+      "cel": "",
+      "zasada": "",
+      "intensywność_orientacyjna": "",
+      "obciążenie_wypadami": 0,
+      "typ": "organizacja",
+      "cisza_po_wypowiedzi_s": 30,
+      "czas_wypowiedzi_plan_s": 5
+    },
+    "W10": {
+      "nazwa": "Wyprost ręki ze szpadą",
+      "czas_s": 45,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Wyprost ręki ze szpadą. Trzymaj szpadę lekko, ale pewnie. Dopasuj siłę chwytu do akcji. Zachowaj swobodę nadgarstka."
+        },
+        {
+          "od_s": 10,
+          "typ": "mowa",
+          "tekst": "Z pozycji wyprostuj rękę przed siebie bez unoszenia barku. Wróć do gardy. Cztery razy."
+        },
+        {
+          "od_s": 19,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 30,
+          "typ": "mowa",
+          "tekst": "Prowadź sztych po tej samej linii."
+        },
+        {
+          "od_s": 41,
+          "typ": "mowa",
+          "tekst": "Po czwartym wyproście wróć do gardy."
+        }
+      ],
+      "cel": "Swoboda wyprostu i sprawdzenie chwytu",
+      "zasada": "Chwyt lekki, ale pewny. Kciuk i palec wskazujący wspierają precyzję, pozostałe palce stabilizują. Nacisk zmienia się wraz z akcją.",
+      "intensywność_orientacyjna": "2–3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "W11": {
+      "nazwa": "Prowadzenie sztychu palcami",
+      "czas_s": 45,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Prowadzenie sztychu palcami. Wybierz dwie bliskie wysokości przed sobą. Skieruj sztych nieco wyżej, potem niżej. Wróć na środek."
+        },
+        {
+          "od_s": 11,
+          "typ": "mowa",
+          "tekst": "Powtórz cały ruch trzy razy."
+        },
+        {
+          "od_s": 16,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 28,
+          "typ": "mowa",
+          "tekst": "Nadgarstek spokojny. Pracuj palcami."
+        },
+        {
+          "od_s": 41,
+          "typ": "mowa",
+          "tekst": "Wróć do gardy."
+        }
+      ],
+      "cel": "Mała zmiana linii i kontrola sztychu",
+      "zasada": "",
+      "intensywność_orientacyjna": "2–3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "W12": {
+      "nazwa": "Krok z wyprostem ręki",
+      "czas_s": 55,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Krok z wyprostem ręki. Z pozycji szermierczej połącz krótki krok w przód z wyprostem ręki. Wróć do gardy i odejdź krok."
+        },
+        {
+          "od_s": 13,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 25,
+          "typ": "mowa",
+          "tekst": "Druga próba. Krok z wyprostem i powrót."
+        },
+        {
+          "od_s": 30,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 42,
+          "typ": "mowa",
+          "tekst": "Trzecia próba. Zachowaj rytm."
+        },
+        {
+          "od_s": 46,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 52,
+          "typ": "mowa",
+          "tekst": "Wróć do gardy."
+        }
+      ],
+      "cel": "Połączenie ręki i kroku",
+      "zasada": "",
+      "intensywność_orientacyjna": "4",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "W13": {
+      "nazwa": "Zasłona i odpowiedź",
+      "czas_s": 55,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Zasłona i odpowiedź. Wyobraź sobie natarcie na linię ustaloną z trenerem. Wykonaj znaną zasłonę i odpowiedz wyprostem ręki. Wróć do gardy."
+        },
+        {
+          "od_s": 13,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 25,
+          "typ": "mowa",
+          "tekst": "Powtórz tę samą zasłonę i odpowiedź."
+        },
+        {
+          "od_s": 30,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 42,
+          "typ": "mowa",
+          "tekst": "Ostatnia próba. Zachowaj mały ruch."
+        },
+        {
+          "od_s": 46,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 52,
+          "typ": "mowa",
+          "tekst": "Wróć do gardy."
+        }
+      ],
+      "cel": "Przypomnienie małego toru zasłony i odpowiedzi",
+      "zasada": "",
+      "intensywność_orientacyjna": "3–4",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "N02": {
+      "nazwa": "Krok próbny i kontrola dystansu",
+      "czas_s": 70,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Krok próbny i kontrola dystansu. Z pozycji wykonaj krótki krok. Wyobraź sobie, że rywalka się cofa. Odzyskaj dystans małym krokiem bez ataku. Wróć na miejsce."
+        },
+        {
+          "od_s": 15,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 27,
+          "typ": "mowa",
+          "tekst": "Teraz po twoim kroku rywalka podchodzi. Odejdź i ustaw rękę w jej kierunku. Wróć na miejsce."
+        },
+        {
+          "od_s": 37,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 49,
+          "typ": "mowa",
+          "tekst": "Wybierz jedną z tych sytuacji. Powtórz krok próbny i odpowiedz na to, co sobie wyobrażasz."
+        },
+        {
+          "od_s": 59,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 67,
+          "typ": "mowa",
+          "tekst": "Wróć do pozycji."
+        }
+      ],
+      "cel": "Dopasowanie dystansu po kroku próbnym.",
+      "zasada": "",
+      "intensywność_orientacyjna": "4–5",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "N01": {
+      "nazwa": "Wypady ze szpadą",
+      "czas_s": 60,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Wypady ze szpadą. Wyobraź sobie odsłoniętą linię. Poprowadź sztych w jej kierunku i wykonaj krótki, zdecydowany wypad. Wyhamuj i wróć do gardy."
+        },
+        {
+          "od_s": 14,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 24,
+          "typ": "mowa",
+          "tekst": "Przygotuj drugą próbę. Tym razem w rytmie walki, na swoją zwykłą odległość."
+        },
+        {
+          "od_s": 39,
+          "typ": "mowa",
+          "tekst": "Teraz drugi wypad."
+        },
+        {
+          "od_s": 43,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 55,
+          "typ": "mowa",
+          "tekst": "Wróć do gardy."
+        }
+      ],
+      "cel": "Wypad z prowadzeniem sztychu i powrót do gardy.",
+      "zasada": "",
+      "intensywność_orientacyjna": "5–6",
+      "obciążenie_wypadami": 2,
+      "typ": "ćwiczenie"
+    },
+    "WYB_B": {
+      "nazwa": "Zakończenie indywidualne lub sparing",
+      "czas_s": 30,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Koniec pracy ze szpadą. Jeśli nie masz sparingu, odłóż szpadę i słuchaj dalej."
+        },
+        {
+          "od_s": 9,
+          "typ": "mowa",
+          "tekst": "Jeśli masz sparing, sprawdź, jak rywalka odpowie na twój pierwszy krok. Dwie wymiany bez liczenia trafień."
+        },
+        {
+          "od_s": 21,
+          "typ": "mowa",
+          "tekst": "Jeśli idziesz na sparing, tu kończymy część indywidualną."
+        }
+      ],
+      "cel": "",
+      "zasada": "",
+      "intensywność_orientacyjna": "",
+      "obciążenie_wypadami": 0,
+      "typ": "organizacja"
+    },
+    "K01": {
+      "nazwa": "Pierwszy krok i reakcja rywalki",
+      "czas_s": 60,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Pierwszy krok i reakcja rywalki. Bez szpady stań w pozycji szermierczej. Zrób mały krok. Wyobraź sobie, że rywalka skraca dystans. Odejdź i utrzymaj linię ręki."
+        },
+        {
+          "od_s": 16,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 27,
+          "typ": "mowa",
+          "tekst": "Wróć na miejsce."
+        },
+        {
+          "od_s": 34,
+          "typ": "mowa",
+          "tekst": "Druga próba. Znowu zacznij małym krokiem. Tym razem rywalka się cofa. Odzyskaj dystans krokiem bez wypadu."
+        },
+        {
+          "od_s": 45,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 55,
+          "typ": "mowa",
+          "tekst": "Wróć do pozycji."
+        }
+      ],
+      "cel": "",
+      "zasada": "",
+      "intensywność_orientacyjna": "",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "END": {
+      "nazwa": "Koniec rozgrzewki",
+      "czas_s": 20,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Koniec rozgrzewki. Złap swobodny oddech."
+        },
+        {
+          "od_s": 9,
+          "typ": "mowa",
+          "tekst": "Przypomnij sobie jedną rzecz, którą chcesz sprawdzić w pierwszej wymianie."
+        }
+      ],
+      "cel": "",
+      "zasada": "",
+      "intensywność_orientacyjna": "",
+      "obciążenie_wypadami": 0,
+      "typ": "organizacja"
+    },
+    "FIN": {
+      "nazwa": "Koniec dogrzania",
+      "czas_s": 10,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Koniec dogrzania. Wróć myślami do swojego zadania na walkę."
+        }
+      ],
+      "cel": "",
+      "zasada": "",
+      "intensywność_orientacyjna": "",
+      "obciążenie_wypadami": 0,
+      "typ": "organizacja"
+    },
+    "N03": {
+      "nazwa": "Wyprost ręki z miejsca i z krokiem",
+      "czas_s": 65,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Wyprost ręki z miejsca i z krokiem. Przyjmij pozycję szermierczą. Trzy razy wyprostuj rękę, którą zwykle trzymasz szpadę. Za każdym razem wróć do gardy."
+        },
+        {
+          "od_s": 15,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 30,
+          "typ": "mowa",
+          "tekst": "Teraz połącz wyprost ręki z małym krokiem w przód. Wróć do gardy i odejdź krok. Powtórz dwa razy."
+        },
+        {
+          "od_s": 42,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 60,
+          "typ": "mowa",
+          "tekst": "Wróć do pozycji."
+        }
+      ],
+      "cel": "Koordynacja bez dostępu do strefy broni",
+      "zasada": "",
+      "intensywność_orientacyjna": "3–4",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "N04": {
+      "nazwa": "Odejście i odzyskanie dystansu",
+      "czas_s": 45,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Odejście i odzyskanie dystansu. Z pozycji szermierczej zrób mały krok wstecz. Gdy odzyskasz równowagę, wróć o pół kroku do przodu. Ustaw się jak na początku."
+        },
+        {
+          "od_s": 16,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 28,
+          "typ": "mowa",
+          "tekst": "Jeszcze raz. Mały krok wstecz i pół kroku w przód."
+        },
+        {
+          "od_s": 35,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 42,
+          "typ": "mowa",
+          "tekst": "Wróć do pozycji."
+        }
+      ],
+      "cel": "Wyjście spod presji i odbudowanie pozycji",
+      "zasada": "",
+      "intensywność_orientacyjna": "3–4",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "G05": {
+      "nazwa": "Marsz w miejscu",
+      "czas_s": 75,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Marsz w miejscu. Stawiaj stopy pod biodrami. Gdy unosisz prawe kolano, lewa ręka idzie w przód. Potem na odwrót."
+        },
+        {
+          "od_s": 12,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 35,
+          "typ": "mowa",
+          "tekst": "Teraz nieco przyspiesz. Zachowaj swobodną pracę ramion."
+        },
+        {
+          "od_s": 68,
+          "typ": "mowa",
+          "tekst": "Zwolnij i zatrzymaj się."
+        }
+      ],
+      "cel": "Podtrzymanie ruchu na małej powierzchni",
+      "zasada": "",
+      "intensywność_orientacyjna": "2–3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "G01": {
+      "nazwa": "Marsz i trucht",
+      "czas_s": 95,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Marsz i trucht. Zacznij swobodnym marszem. Ręce pracują na zmianę z nogami."
+        },
+        {
+          "od_s": 7,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 34,
+          "typ": "mowa",
+          "tekst": "Za chwilę przejdź do lekkiego truchtu."
+        },
+        {
+          "od_s": 39,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 87,
+          "typ": "mowa",
+          "tekst": "Zwolnij do marszu i zatrzymaj się."
+        }
+      ],
+      "cel": "Podniesienie temperatury i kontrola oddechu",
+      "zasada": "",
+      "intensywność_orientacyjna": "2–3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "G02": {
+      "nazwa": "Marsz z unoszeniem kolan",
+      "czas_s": 45,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Marsz z unoszeniem kolan. Maszeruj w miejscu. Unoś na zmianę prawe i lewe kolano trochę wyżej. Przeciwna ręka idzie w przód. Po sześć razy na nogę."
+        },
+        {
+          "od_s": 16,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 35,
+          "typ": "mowa",
+          "tekst": "Wróć do zwykłego marszu."
+        },
+        {
+          "od_s": 42,
+          "typ": "mowa",
+          "tekst": "Zatrzymaj się."
+        }
+      ],
+      "cel": "Rytm miednicy i przeciwstronna praca ramion",
+      "zasada": "",
+      "intensywność_orientacyjna": "2–3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "G03": {
+      "nazwa": "Krok odstawno-dostawny w bok",
+      "czas_s": 55,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Krok odstawno-dostawny w bok. Stań w lekkim rozkroku. Ugnij nieco kolana. Prawa stopa prowadzi, lewa za nią. Zostaw odstęp między stopami."
+        },
+        {
+          "od_s": 12,
+          "typ": "mowa",
+          "tekst": "Zacznij w prawo. Po piętnastu sekundach zmienimy stronę."
+        },
+        {
+          "od_s": 19,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 30,
+          "typ": "mowa",
+          "tekst": "Na sygnał w lewo."
+        },
+        {
+          "od_s": 34,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 49,
+          "typ": "mowa",
+          "tekst": "Zakończ i stań swobodnie."
+        }
+      ],
+      "cel": "Zmiana podporu w płaszczyźnie czołowej",
+      "zasada": "",
+      "intensywność_orientacyjna": "3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "G04": {
+      "nazwa": "Trucht w miejscu",
+      "czas_s": 45,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Trucht w miejscu. Przez trzydzieści sekund odrywaj stopy nisko. Ląduj cicho pod biodrami."
+        },
+        {
+          "od_s": 10,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 40,
+          "typ": "mowa",
+          "tekst": "Zwolnij i zatrzymaj się."
+        }
+      ],
+      "cel": "Krótki bodziec sprężysty dla stóp",
+      "zasada": "",
+      "intensywność_orientacyjna": "3–4",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "M03": {
+      "nazwa": "Wymachy nogi w przód i w tył",
+      "czas_s": 55,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Wymachy nogi w przód i w tył. Stań lewym bokiem do ściany. Oprzyj lewą dłoń. Cztery małe wymachy prawą nogą. Biodra nieruchomo."
+        },
+        {
+          "od_s": 14,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 27,
+          "typ": "mowa",
+          "tekst": "Postaw stopę. Odwróć się prawym bokiem do ściany. Oprzyj prawą dłoń. Teraz cztery wymachy lewą nogą."
+        },
+        {
+          "od_s": 37,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 51,
+          "typ": "mowa",
+          "tekst": "Postaw obie stopy."
+        }
+      ],
+      "cel": "Dynamiczna kontrola zakresu biodra w przód i w tył",
+      "zasada": "",
+      "intensywność_orientacyjna": "2–3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "M07": {
+      "nazwa": "Unoszenie pięt i palców",
+      "czas_s": 45,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Unoszenie pięt i palców. Stań na obu stopach. Lekko ugnij kolana. Unieś pięty i opuść. Potem unieś palce obu stóp i opuść. Pięć takich par."
+        },
+        {
+          "od_s": 15,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 29,
+          "typ": "mowa",
+          "tekst": "Tułów prosto. Nie odchylaj się do tyłu."
+        },
+        {
+          "od_s": 41,
+          "typ": "mowa",
+          "tekst": "Stań na całych stopach."
+        }
+      ],
+      "cel": "Przejście od obciążenia pięty do przodostopia",
+      "zasada": "",
+      "intensywność_orientacyjna": "2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "A03": {
+      "nazwa": "Stanie na jednej nodze",
+      "czas_s": 65,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Stanie na jednej nodze. Stań obok ściany. Możesz dotknąć jej dłonią. Patrz przed siebie."
+        },
+        {
+          "od_s": 9,
+          "typ": "mowa",
+          "tekst": "Lekko ugnij lewą nogę. Po sygnale unieś prawą stopę tuż nad podłogę na piętnaście sekund."
+        },
+        {
+          "od_s": 19,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 34,
+          "typ": "mowa",
+          "tekst": "Odstaw prawą stopę. Teraz lekko ugnij prawą nogę. Po sygnale unieś lewą stopę na piętnaście sekund."
+        },
+        {
+          "od_s": 44,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 59,
+          "typ": "mowa",
+          "tekst": "Odstaw lewą stopę. Stań na obu nogach."
+        }
+      ],
+      "cel": "Sprawdzenie równowagi w pojedynczym podporze",
+      "zasada": "Ściana jest z boku. Stoisz na podłodze. Gdy tracisz równowagę, odstaw stopę od razu. Nie czekaj na komendę.",
+      "intensywność_orientacyjna": "2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie",
+      "odcinki_s": [
+        [
+          19,
+          34
+        ],
+        [
+          44,
+          59
+        ]
+      ]
+    },
+    "F09": {
+      "nazwa": "Zmiana tempa w odwrocie",
+      "czas_s": 55,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Zmiana tempa w odwrocie. Z pozycji szermierczej dwa spokojne kroki w przód, dwa szybsze w tył. Odzyskaj dystans jednym małym krokiem w przód. Wróć na start."
+        },
+        {
+          "od_s": 16,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 32,
+          "typ": "mowa",
+          "tekst": "Druga próba. Spokojnie w przód, szybciej w tył. Mały krok w przód i powrót."
+        },
+        {
+          "od_s": 41,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 52,
+          "typ": "mowa",
+          "tekst": "Wróć na start."
+        }
+      ],
+      "cel": "Powrót do świadomego tempa po przyspieszeniu",
+      "zasada": "",
+      "intensywność_orientacyjna": "4–5",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "P01": {
+      "nazwa": "Spokojny oddech",
+      "czas_s": 20,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Spokojny oddech. Poczuj obie stopy na podłodze. Zrób swobodny wdech. Przy wydechu opuść barki."
+        },
+        {
+          "od_s": 12,
+          "typ": "mowa",
+          "tekst": "Oddychaj dalej w swoim tempie."
+        }
+      ],
+      "cel": "Swobodny oddech i rozluźnienie barków.",
+      "zasada": "Początek w indywidualnym rytmie.",
+      "intensywność_orientacyjna": "1",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "P02": {
+      "nazwa": "Początek bez presji",
+      "czas_s": 25,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Początek bez presji. Posłuchaj."
+        },
+        {
+          "od_s": 5,
+          "typ": "mowa",
+          "tekst": "Nie muszę nikomu niczego udowadniać. Każda walka zaczyna się od zera. Niezależnie od tego, z kim walczę, skupiam się na swoim zadaniu.",
+          "myśl": "presja"
+        },
+        {
+          "od_s": 19,
+          "typ": "mowa",
+          "tekst": "Zrób spokojny wydech."
+        }
+      ],
+      "cel": "Skierowanie uwagi na własne zadanie.",
+      "zasada": "Bez oceniania rywalki i przewidywania wyniku.",
+      "intensywność_orientacyjna": "1",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "P03": {
+      "nazwa": "Pierwsza akcja",
+      "czas_s": 40,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Pierwsza akcja. Wyobraź sobie, że stoisz na planszy. Słyszysz komendę do rozpoczęcia walki."
+        },
+        {
+          "od_s": 10,
+          "typ": "mowa",
+          "tekst": "Walczę akcja po akcji. Obserwuję rywalkę, kontroluję dystans i sama wybieram moment działania.",
+          "myśl": "walka"
+        },
+        {
+          "od_s": 24,
+          "typ": "mowa",
+          "tekst": "Wyobraź sobie swój pierwszy krok. Jak reaguje rywalka?"
+        },
+        {
+          "od_s": 33,
+          "typ": "mowa",
+          "tekst": "Zobacz, jak wybierasz odpowiedź."
+        }
+      ],
+      "cel": "Obserwacja reakcji rywalki i świadomy wybór momentu.",
+      "zasada": "Próba w myślach, bez nakazu ataku.",
+      "intensywność_orientacyjna": "1–2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "P04": {
+      "nazwa": "Powrót po stracie",
+      "czas_s": 20,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Powrót po stracie. Zrób wydech."
+        },
+        {
+          "od_s": 3,
+          "typ": "mowa",
+          "tekst": "Co się stało? Co zrobisz?"
+        },
+        {
+          "od_s": 6,
+          "typ": "mowa",
+          "tekst": "Jeśli nie wiesz, sprawdź dystans."
+        },
+        {
+          "od_s": 9,
+          "typ": "mowa",
+          "tekst": "Gdy prowadzisz, nie spiesz się."
+        },
+        {
+          "od_s": 12,
+          "typ": "mowa",
+          "tekst": "Teraz ty. Tracisz trafienie."
+        }
+      ],
+      "cel": "Szybkie rozpoznanie sytuacji i powrót do planu.",
+      "zasada": "Próba poza walką. W trakcie walki bez audio i odmierzania czasu. Wydech w drodze na linię, jedna obserwacja i jedna decyzja. Jeśli brakuje czasu, pomiń analizę i skup się na dystansie. Pierwszeństwo mają komendy sędziego.",
+      "intensywność_orientacyjna": "1–2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie",
+      "odpowiedź_w_myślach": {
+        "od_s": 15,
+        "do_s": 20,
+        "wliczona_w_czas": true,
+        "tekst_dla_montażu": "Próba w myślach, bez słów lektora. Na planszy bez liczenia sekund."
+      }
+    },
+    "P05": {
+      "nazwa": "Gotowość do walki",
+      "czas_s": 35,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Gotowość do walki. Wróć do swojego zadania."
+        },
+        {
+          "od_s": 5,
+          "typ": "mowa",
+          "tekst": "Walczę akcja po akcji. Obserwuję rywalkę, kontroluję dystans i sama wybieram moment działania.",
+          "myśl": "walka"
+        },
+        {
+          "od_s": 19,
+          "typ": "mowa",
+          "tekst": "Wyobraź sobie swój pierwszy krok i reakcję rywalki."
+        },
+        {
+          "od_s": 29,
+          "typ": "mowa",
+          "tekst": "Spójrz na planszę."
+        }
+      ],
+      "cel": "Powrót do myśli o przebiegu walki.",
+      "zasada": "Powtórz tylko myśl główną. Pozostałe wskazówki nie są ponownie odczytywane.",
+      "intensywność_orientacyjna": "1",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "K3": {
+      "nazwa": "Krążenia barków",
+      "czas_s": 40,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Krążenia barków. Stań prosto. Dłonie przy udach. Koła zataczają tylko barki."
+        },
+        {
+          "od_s": 7,
+          "typ": "mowa",
+          "tekst": "Unieś barki, przesuń w przód, opuść i cofnij. Trzy koła."
+        },
+        {
+          "od_s": 14,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 23,
+          "typ": "mowa",
+          "tekst": "Teraz trzy w tył. W górę, w tył, w dół i do przodu."
+        },
+        {
+          "od_s": 30,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 38,
+          "typ": "mowa",
+          "tekst": "Opuść barki."
+        }
+      ],
+      "cel": "Uruchomienie obręczy barkowej.",
+      "zasada": "Dłonie blisko ud, małe koła samymi barkami.",
+      "intensywność_orientacyjna": "2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "P3": {
+      "nazwa": "Półprzysiady",
+      "czas_s": 35,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Półprzysiady. Stopy na szerokość bioder. Cofnij biodra. Kolana prowadź w kierunku palców. Pięty na podłodze."
+        },
+        {
+          "od_s": 9,
+          "typ": "mowa",
+          "tekst": "Zejdź płytko przez dwie sekundy, potem wstań. Trzy razy."
+        },
+        {
+          "od_s": 15,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 31,
+          "typ": "mowa",
+          "tekst": "Stań swobodnie."
+        }
+      ],
+      "cel": "Kontrola osi kończyn i obustronnego obciążenia",
+      "zasada": "Pięty i przód stóp pozostają na podłodze. Przerwij, gdy pojawi się ból.",
+      "intensywność_orientacyjna": "3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "T2": {
+      "nazwa": "Trucht",
+      "czas_s": 95,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Trucht. Biegnij przed siebie krótkimi krokami. Pracuj swobodnie rękami. Zacznij bardzo lekko."
+        },
+        {
+          "od_s": 10,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 40,
+          "typ": "mowa",
+          "tekst": "Teraz możesz trochę przyspieszyć. Utrzymaj tempo, w którym możesz swobodnie rozmawiać."
+        },
+        {
+          "od_s": 87,
+          "typ": "mowa",
+          "tekst": "Zwolnij i zatrzymaj się."
+        }
+      ],
+      "cel": "Podniesienie temperatury w biegu bez pracy na zmęczenie",
+      "zasada": "",
+      "intensywność_orientacyjna": "2–3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "T10": {
+      "nazwa": "Trucht",
+      "czas_s": 125,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Trucht. Biegnij przed siebie krótkimi krokami. Pracuj swobodnie rękami. Zacznij bardzo lekko."
+        },
+        {
+          "od_s": 10,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 40,
+          "typ": "mowa",
+          "tekst": "Teraz możesz trochę przyspieszyć. Utrzymaj tempo, w którym możesz swobodnie rozmawiać."
+        },
+        {
+          "od_s": 117,
+          "typ": "mowa",
+          "tekst": "Zwolnij i zatrzymaj się."
+        }
+      ],
+      "cel": "Podniesienie temperatury w biegu bez pracy na zmęczenie",
+      "zasada": "",
+      "intensywność_orientacyjna": "2–3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "T15": {
+      "nazwa": "Trucht",
+      "czas_s": 185,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Trucht. Biegnij przed siebie krótkimi krokami. Pracuj swobodnie rękami. Zacznij bardzo lekko."
+        },
+        {
+          "od_s": 10,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 40,
+          "typ": "mowa",
+          "tekst": "Teraz możesz trochę przyspieszyć. Utrzymaj tempo, w którym możesz swobodnie rozmawiać."
+        },
+        {
+          "od_s": 177,
+          "typ": "mowa",
+          "tekst": "Zwolnij i zatrzymaj się."
+        }
+      ],
+      "cel": "Podniesienie temperatury w biegu bez pracy na zmęczenie",
+      "zasada": "",
+      "intensywność_orientacyjna": "2–3",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "SHORT": {
+      "nazwa": "Zakroki",
+      "czas_s": 55,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Zakroki. Stań prosto, stopy na szerokość bioder. Posłuchaj, jak wygląda jeden ruch."
+        },
+        {
+          "od_s": 8,
+          "typ": "mowa",
+          "tekst": "Cofnij prawą stopę i oprzyj ją na palcach. Lewa zostaje cała na podłodze. Ugnij lekko oba kolana, żeby biodra zeszły trochę w dół."
+        },
+        {
+          "od_s": 22,
+          "typ": "mowa",
+          "tekst": "Wyprostuj nogi. Przesuń prawą stopę z powrotem obok lewej. Zachowaj odstęp. Zaczynamy od prawej."
+        },
+        {
+          "od_s": 33,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 39,
+          "typ": "mowa",
+          "tekst": "Teraz lewa w tył. Ugnij kolana, wstań i wróć."
+        },
+        {
+          "od_s": 45,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 52,
+          "typ": "mowa",
+          "tekst": "Stań równo."
+        }
+      ],
+      "cel": "Kontrola podporu wykrocznego i powrotu",
+      "zasada": "Stopa z przodu nie przesuwa się. Po ugięciu nóg stopa, którą cofnęłaś, wraca do pozycji wyjściowej.",
+      "intensywność_orientacyjna": "3–4",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "TWO": {
+      "nazwa": "Kroki szermiercze w przód i w tył",
+      "czas_s": 35,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Kroki szermiercze w przód i w tył. Z pozycji dwa małe kroki w przód, dwa w tył. Powtórz całość dwa razy."
+        },
+        {
+          "od_s": 12,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 29,
+          "typ": "mowa",
+          "tekst": "Po drugim powrocie stań swobodnie."
+        }
+      ],
+      "cel": "Odtworzenie rozstawu i rytmu przemieszczania",
+      "zasada": "",
+      "intensywność_orientacyjna": "3–4",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "STOP": {
+      "nazwa": "Hamowanie po dwóch krokach",
+      "czas_s": 40,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Hamowanie po dwóch krokach. Zrób dwa małe kroki szermiercze w przód. Skróć drugi, wyhamuj. Wróć na miejsce."
+        },
+        {
+          "od_s": 11,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 20,
+          "typ": "mowa",
+          "tekst": "Teraz po wyhamowaniu dodaj krok w tył."
+        },
+        {
+          "od_s": 26,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 36,
+          "typ": "mowa",
+          "tekst": "Wróć na miejsce."
+        }
+      ],
+      "cel": "Wytracanie prędkości i kontrola odwrotu",
+      "zasada": "",
+      "intensywność_orientacyjna": "4–5",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "PRO": {
+      "nazwa": "Zmiana tempa kroków",
+      "czas_s": 35,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Zmiana tempa kroków. Z pozycji wolny krok w przód, potem szybszy. Wróć dwoma spokojnymi krokami w tył."
+        },
+        {
+          "od_s": 11,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 20,
+          "typ": "mowa",
+          "tekst": "Powtórz. Wolny krok, szybszy i powrót."
+        },
+        {
+          "od_s": 25,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 33,
+          "typ": "mowa",
+          "tekst": "Wyprostuj nogi."
+        }
+      ],
+      "cel": "Zmiana tempa bez przedwczesnego wejścia",
+      "zasada": "",
+      "intensywność_orientacyjna": "4–5",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "L0": {
+      "nazwa": "Mental po stracie trafienia",
+      "czas_s": 18,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Mental po stracie trafienia. Przećwiczymy trzy sytuacje."
+        },
+        {
+          "od_s": 5,
+          "typ": "mowa",
+          "tekst": "W drodze na linię zrób wydech. Zauważ, co się stało. Zdecyduj, co teraz zrobisz."
+        },
+        {
+          "od_s": 13,
+          "typ": "mowa",
+          "tekst": "W każdej próbie odpowiedz sobie po swojemu."
+        }
+      ],
+      "cel": "Nauka jednej rutyny przed użyciem w sparingu.",
+      "zasada": "Trzy próby poza walką. W trakcie walki bez audio i odmierzania czasu.",
+      "intensywność_orientacyjna": "1–2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "L1": {
+      "nazwa": "Pierwsze trafienie dla rywalki",
+      "czas_s": 26,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Pierwsze trafienie dla rywalki. Ruszyłaś za wcześnie i chcesz natychmiast wyrównać."
+        },
+        {
+          "od_s": 7,
+          "typ": "mowa",
+          "tekst": "Wracasz na linię. Zrób wydech. Co teraz zrobisz?"
+        },
+        {
+          "od_s": 17,
+          "typ": "mowa",
+          "tekst": "Na przykład. Ruszyłam za wcześnie. Po pierwszym kroku sprawdzę, jak zareaguje."
+        }
+      ],
+      "cel": "Zatrzymanie odruchu natychmiastowego wyrównania.",
+      "zasada": "Pełne prowadzenie. Najpierw własna odpowiedź, później przykład.",
+      "intensywność_orientacyjna": "1–2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie",
+      "odpowiedź_w_myślach": {
+        "od_s": 12,
+        "do_s": 17,
+        "wliczona_w_czas": true,
+        "tekst_dla_montażu": "Próba w myślach, bez słów lektora. Na planszy bez liczenia sekund."
+      }
+    },
+    "L2": {
+      "nazwa": "Nadal prowadzisz",
+      "czas_s": 23,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Nadal prowadzisz. Było cztery do jednego. Po trafieniu rywalki jest cztery do dwóch."
+        },
+        {
+          "od_s": 8,
+          "typ": "mowa",
+          "tekst": "Wracasz na linię. Teraz ty."
+        },
+        {
+          "od_s": 16,
+          "typ": "mowa",
+          "tekst": "Prowadzę, nie muszę się spieszyć. Pilnuję dystansu i wybieram moment."
+        }
+      ],
+      "cel": "Spokojne wykorzystanie przewagi bez rezygnacji z inicjatywy.",
+      "zasada": "Mniej podpowiedzi. Nie narzucaj wycofania ani pasywności.",
+      "intensywność_orientacyjna": "1–2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie",
+      "odpowiedź_w_myślach": {
+        "od_s": 11,
+        "do_s": 16,
+        "wliczona_w_czas": true,
+        "tekst_dla_montażu": "Próba w myślach, bez słów lektora. Na planszy bez liczenia sekund."
+      }
+    },
+    "L3": {
+      "nazwa": "Nie wiesz, co się stało",
+      "czas_s": 21,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Nie wiesz, co się stało. Rywalka trafiła, a ty nie widziałaś, jak weszła w dystans."
+        },
+        {
+          "od_s": 8,
+          "typ": "mowa",
+          "tekst": "Wracasz na linię."
+        },
+        {
+          "od_s": 15,
+          "typ": "mowa",
+          "tekst": "Możesz wrócić do dystansu. Sprawdzę, czy po moim kroku rywalka się zbliża."
+        }
+      ],
+      "cel": "Powrót uwagi do dystansu przy niepewności.",
+      "zasada": "Samodzielna próba po krótkim opisie.",
+      "intensywność_orientacyjna": "1–2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie",
+      "odpowiedź_w_myślach": {
+        "od_s": 10,
+        "do_s": 15,
+        "wliczona_w_czas": true,
+        "tekst_dla_montażu": "Próba w myślach, bez słów lektora. Na planszy bez liczenia sekund."
+      }
+    },
+    "L4": {
+      "nazwa": "Na planszy",
+      "czas_s": 12,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Na planszy zrób to raz, w drodze na linię. Nie licz sekund."
+        },
+        {
+          "od_s": 7,
+          "typ": "mowa",
+          "tekst": "Gdy sędzia daje komendę, skup się na walce."
+        }
+      ],
+      "cel": "Przeniesienie rutyny do sparingu.",
+      "zasada": "Zakończenie lekcji, bez kolejnej próby.",
+      "intensywność_orientacyjna": "1–2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "P06": {
+      "nazwa": "Gra z przewagą",
+      "czas_s": 40,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Gra z przewagą. Wyobraź sobie, że prowadzisz jednym trafieniem. Sprawdź, ile czasu zostało."
+        },
+        {
+          "od_s": 10,
+          "typ": "mowa",
+          "tekst": "Kiedy prowadzę, nie muszę przyspieszać ani kończyć walki na siłę. Nadal kontroluję dystans, obserwuję rywalkę i wykorzystuję odpowiedni moment.",
+          "myśl": "prowadzenie"
+        },
+        {
+          "od_s": 25,
+          "typ": "mowa",
+          "tekst": "Rywalka przyspiesza. Co dzieje się z dystansem?"
+        },
+        {
+          "od_s": 33,
+          "typ": "mowa",
+          "tekst": "Wyobraź sobie, jak wybierasz moment działania."
+        }
+      ],
+      "cel": "Świadomy wybór tempa podczas prowadzenia w grupie i w pucharach.",
+      "zasada": "Wyobrażenie, bez odczytu wyniku i bez zmiany sparingów.",
+      "intensywność_orientacyjna": "1–2",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    },
+    "K03": {
+      "nazwa": "Wznowienie i powrót do pozycji",
+      "czas_s": 40,
+      "zdarzenia": [
+        {
+          "od_s": 0,
+          "typ": "mowa",
+          "tekst": "Wznowienie i powrót do pozycji. Stań w pozycji szermierczej. Po sygnale zrób mały krok w przód. Wyhamuj bez ataku."
+        },
+        {
+          "od_s": 13,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 21,
+          "typ": "mowa",
+          "tekst": "Wróć jednym spokojnym krokiem."
+        },
+        {
+          "od_s": 26,
+          "typ": "sygnał"
+        },
+        {
+          "od_s": 35,
+          "typ": "mowa",
+          "tekst": "Wyprostuj nogi."
+        }
+      ],
+      "cel": "Krok bez natychmiastowego ataku i powrót po wyhamowaniu.",
+      "zasada": "Dalsza część drugiego zadania bez sparingu. To już praca nóg. Sygnał w ćwiczeniu zastępuje wyobrażoną komendę.",
+      "intensywność_orientacyjna": "",
+      "obciążenie_wypadami": 0,
+      "typ": "ćwiczenie"
+    }
+  },
+  "indeks": {
+    "IN": {
+      "grupa": "Organizacja",
+      "rodzaj": "organizacja",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Zapowiedź pełnej rozgrzewki.",
+      "dawka_na_ekran": "00:10",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 10,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "IS": {
+      "grupa": "Organizacja",
+      "rodzaj": "organizacja",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Zapowiedź skróconej rozgrzewki.",
+      "dawka_na_ekran": "00:10",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 10,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "INR": {
+      "grupa": "Organizacja",
+      "rodzaj": "organizacja",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Zapowiedź dogrzania.",
+      "dawka_na_ekran": "00:10",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 10,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "G07": {
+      "grupa": "Rozgrzanie",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Podniesienie temperatury w biegu bez pracy na zmęczenie",
+      "dawka_na_ekran": "180 s truchtu od sygnału do zwolnienia",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [
+        "T2",
+        "T10",
+        "T15"
+      ],
+      "czas_bazowy_s": 200,
+      "planowane_starty_sygnału_s": [
+        10
+      ],
+      "chronione_odcinki_ruchu_s": [
+        [
+          10,
+          190
+        ]
+      ]
+    },
+    "G08": {
+      "grupa": "Rozgrzanie",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Przygotowanie przywodzicieli i bocznego przenoszenia obciążenia",
+      "dawka_na_ekran": "15 s w prawo i 15 s w lewo, bez przerwy",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 55,
+      "planowane_starty_sygnału_s": [
+        20,
+        35
+      ],
+      "chronione_odcinki_ruchu_s": [
+        [
+          20,
+          35
+        ],
+        [
+          35,
+          50
+        ]
+      ]
+    },
+    "G09": {
+      "grupa": "Rozgrzanie",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Koordynacja naprzemienna i ruch biodra podczas truchtu",
+      "dawka_na_ekran": "30 s bez przerwy",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 50,
+      "planowane_starty_sygnału_s": [
+        15
+      ],
+      "chronione_odcinki_ruchu_s": [
+        [
+          15,
+          45
+        ]
+      ]
+    },
+    "M01": {
+      "grupa": "Mobilizacja",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Sprawdzenie zgięcia grzbietowego przy stabilnej pięcie",
+      "dawka_na_ekran": "3 przesunięcia na stronę",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 50,
+      "planowane_starty_sygnału_s": [
+        20,
+        40
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "M02": {
+      "grupa": "Mobilizacja",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Kontrolowany ruch biodra przy podporze jednonóż",
+      "dawka_na_ekran": "2 otwarcia na stronę",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 45,
+      "planowane_starty_sygnału_s": [
+        13,
+        32
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "M04": {
+      "grupa": "Mobilizacja",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Swobodna rotacja odcinka piersiowego",
+      "dawka_na_ekran": "1 skręt na stronę, potem 2 na każdą stronę",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 45,
+      "planowane_starty_sygnału_s": [
+        13,
+        21,
+        31
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "M05": {
+      "grupa": "Mobilizacja",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Swoboda barku przed prowadzeniem szpady",
+      "dawka_na_ekran": "3 koła w przód, 3 w tył i 3 sięgnięcia",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 65,
+      "planowane_starty_sygnału_s": [
+        17,
+        34,
+        53
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "M06": {
+      "grupa": "Mobilizacja",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Czucie dłoni i swoboda nadgarstków",
+      "dawka_na_ekran": "4 zgięcia i wyprosty, 4 rozsunięcia i złączenia",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 45,
+      "planowane_starty_sygnału_s": [
+        16,
+        35
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "A01": {
+      "grupa": "Aktywacja",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Kontrola osi kończyn i obustronnego obciążenia",
+      "dawka_na_ekran": "5 półprzysiadów",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [
+        "P3"
+      ],
+      "czas_bazowy_s": 50,
+      "planowane_starty_sygnału_s": [
+        17
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "A02": {
+      "grupa": "Aktywacja",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Przygotowanie łydki do odbicia",
+      "dawka_na_ekran": "5 wspięć",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 35,
+      "planowane_starty_sygnału_s": [
+        11
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "A04": {
+      "grupa": "Aktywacja",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Kontrola podporu wykrocznego i powrotu",
+      "dawka_na_ekran": "3 zakroki na stronę",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [
+        "SHORT"
+      ],
+      "czas_bazowy_s": 90,
+      "planowane_starty_sygnału_s": [
+        33,
+        45,
+        54,
+        63,
+        72,
+        81
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "A05": {
+      "grupa": "Aktywacja",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Przeniesienie obciążenia między nogami",
+      "dawka_na_ekran": "2 przeniesienia na stronę",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 40,
+      "planowane_starty_sygnału_s": [
+        15,
+        22,
+        30
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "PAU": {
+      "grupa": "Organizacja",
+      "rodzaj": "organizacja",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Przejście do kolejnej części pracy nóg.",
+      "dawka_na_ekran": "00:30",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 30,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "F01": {
+      "grupa": "Praca nóg",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Powrót do własnego ustawienia i gotowość odbicia",
+      "dawka_na_ekran": "Przenoś ciężar od sygnału do komendy wyprostu",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 35,
+      "planowane_starty_sygnału_s": [
+        12
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "F02": {
+      "grupa": "Praca nóg",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Odtworzenie rozstawu i rytmu przemieszczania",
+      "dawka_na_ekran": "2 serie po 2 sekwencje",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [
+        "TWO"
+      ],
+      "czas_bazowy_s": 55,
+      "planowane_starty_sygnału_s": [
+        12,
+        35
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "F03": {
+      "grupa": "Praca nóg",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Zmiana tempa bez przedwczesnego wejścia",
+      "dawka_na_ekran": "3 próby zmiany tempa",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [
+        "PRO"
+      ],
+      "czas_bazowy_s": 55,
+      "planowane_starty_sygnału_s": [
+        13,
+        30,
+        46
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "F06": {
+      "grupa": "Praca nóg",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Wytracanie prędkości i kontrola odwrotu",
+      "dawka_na_ekran": "3 próby, 2 ostatnie z krokiem w tył",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [
+        "STOP"
+      ],
+      "czas_bazowy_s": 55,
+      "planowane_starty_sygnału_s": [
+        13,
+        31,
+        47
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "F04": {
+      "grupa": "Dynamika",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Odbicie tylnej nogi, przejęcie ciężaru i powrót",
+      "dawka_na_ekran": "2 wypady, drugi nieco szybciej",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 50,
+      "planowane_starty_sygnału_s": [
+        12,
+        36
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "F07": {
+      "grupa": "Praca nóg",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Wyobrażenie zmiany odległości",
+      "dawka_na_ekran": "Dwie kolejności zmiany dystansu",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 55,
+      "planowane_starty_sygnału_s": [
+        10,
+        21,
+        35,
+        46
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "F05": {
+      "grupa": "Dynamika",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Połączenie wejścia i zakończenia akcji",
+      "dawka_na_ekran": "2 wypady po kroku",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 55,
+      "planowane_starty_sygnału_s": [
+        14,
+        40
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "F08": {
+      "grupa": "Dynamika",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Pobudzenie szybkości odbicia",
+      "dawka_na_ekran": "1 seria, 2 przyspieszenia",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 1,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 45,
+      "planowane_starty_sygnału_s": [
+        13,
+        34
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "PRE": {
+      "grupa": "Organizacja",
+      "rodzaj": "organizacja",
+      "warunek": "szpada",
+      "cel_na_ekran": "Czas na przygotowanie szpady.",
+      "dawka_na_ekran": "00:35",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 35,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "W10": {
+      "grupa": "Praca ręki i dystans",
+      "rodzaj": "ruch",
+      "warunek": "szpada",
+      "cel_na_ekran": "Swoboda wyprostu i sprawdzenie chwytu",
+      "dawka_na_ekran": "4 wyprosty z miejsca",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 45,
+      "planowane_starty_sygnału_s": [
+        19
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "W11": {
+      "grupa": "Praca ręki i dystans",
+      "rodzaj": "ruch",
+      "warunek": "szpada",
+      "cel_na_ekran": "Mała zmiana linii i kontrola sztychu",
+      "dawka_na_ekran": "3 powtórzenia ruchu sztychem",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 45,
+      "planowane_starty_sygnału_s": [
+        16
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "W12": {
+      "grupa": "Praca ręki i dystans",
+      "rodzaj": "ruch",
+      "warunek": "szpada",
+      "cel_na_ekran": "Połączenie ręki i kroku",
+      "dawka_na_ekran": "3 próby z krokiem",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 55,
+      "planowane_starty_sygnału_s": [
+        13,
+        30,
+        46
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "W13": {
+      "grupa": "Praca ręki i dystans",
+      "rodzaj": "ruch",
+      "warunek": "szpada",
+      "cel_na_ekran": "Przypomnienie małego toru zasłony i odpowiedzi",
+      "dawka_na_ekran": "3 próby na znaną linię",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 55,
+      "planowane_starty_sygnału_s": [
+        13,
+        30,
+        46
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "N02": {
+      "grupa": "Praca ręki i dystans",
+      "rodzaj": "ruch",
+      "warunek": "zależnie od planu",
+      "cel_na_ekran": "Dopasowanie dystansu po kroku próbnym.",
+      "dawka_na_ekran": "2 sytuacje i 1 powtórzenie wybranej",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 70,
+      "planowane_starty_sygnału_s": [
+        15,
+        37,
+        59
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "N01": {
+      "grupa": "Praca ręki i dystans",
+      "rodzaj": "ruch",
+      "warunek": "szpada",
+      "cel_na_ekran": "Wypad z prowadzeniem sztychu i powrót do gardy.",
+      "dawka_na_ekran": "2 wypady ze szpadą",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 60,
+      "planowane_starty_sygnału_s": [
+        14,
+        43
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "WYB_B": {
+      "grupa": "Organizacja",
+      "rodzaj": "organizacja",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Przejście do zaplanowanego zakończenia.",
+      "dawka_na_ekran": "00:30",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 30,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "K01": {
+      "grupa": "Zakończenie solo",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Rozpoznanie dwóch możliwych reakcji po pierwszym kroku.",
+      "dawka_na_ekran": "2 sytuacje bez broni, bez wypadu",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 60,
+      "planowane_starty_sygnału_s": [
+        16,
+        45
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "END": {
+      "grupa": "Organizacja",
+      "rodzaj": "organizacja",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Swobodny oddech i przypomnienie zadania na walkę.",
+      "dawka_na_ekran": "00:20",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 20,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "FIN": {
+      "grupa": "Organizacja",
+      "rodzaj": "organizacja",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Powrót uwagi do zadania po dogrzaniu.",
+      "dawka_na_ekran": "00:10",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 10,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "N03": {
+      "grupa": "Praca ręki i dystans",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Koordynacja bez dostępu do strefy broni",
+      "dawka_na_ekran": "3 wyprosty z miejsca i 2 z krokiem",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 65,
+      "planowane_starty_sygnału_s": [
+        15,
+        42
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "N04": {
+      "grupa": "Praca nóg",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Wyjście spod presji i odbudowanie pozycji",
+      "dawka_na_ekran": "2 próby",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 45,
+      "planowane_starty_sygnału_s": [
+        16,
+        35
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "G05": {
+      "grupa": "Rozgrzanie",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Podtrzymanie ruchu na małej powierzchni",
+      "dawka_na_ekran": "Od sygnału do zwolnienia",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 75,
+      "planowane_starty_sygnału_s": [
+        12
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "G01": {
+      "grupa": "Rozgrzanie",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Podniesienie temperatury i kontrola oddechu",
+      "dawka_na_ekran": "Marsz i trucht według sygnałów",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 95,
+      "planowane_starty_sygnału_s": [
+        7,
+        39
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "G02": {
+      "grupa": "Rozgrzanie",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Rytm miednicy i przeciwstronna praca ramion",
+      "dawka_na_ekran": "6 razy na każdą nogę",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 45,
+      "planowane_starty_sygnału_s": [
+        16
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "G03": {
+      "grupa": "Rozgrzanie",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Zmiana podporu w płaszczyźnie czołowej",
+      "dawka_na_ekran": "15 s w prawo i 15 s w lewo",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 55,
+      "planowane_starty_sygnału_s": [
+        19,
+        34
+      ],
+      "chronione_odcinki_ruchu_s": [
+        [
+          19,
+          34
+        ],
+        [
+          34,
+          49
+        ]
+      ]
+    },
+    "G04": {
+      "grupa": "Rozgrzanie",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Krótki bodziec sprężysty dla stóp",
+      "dawka_na_ekran": "30 s truchtu w miejscu",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 45,
+      "planowane_starty_sygnału_s": [
+        10
+      ],
+      "chronione_odcinki_ruchu_s": [
+        [
+          10,
+          40
+        ]
+      ]
+    },
+    "M03": {
+      "grupa": "Mobilizacja",
+      "rodzaj": "ruch",
+      "warunek": "ściana do podparcia",
+      "cel_na_ekran": "Dynamiczna kontrola zakresu biodra w przód i w tył",
+      "dawka_na_ekran": "4 wymachy na stronę",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 55,
+      "planowane_starty_sygnału_s": [
+        14,
+        37
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "M07": {
+      "grupa": "Mobilizacja",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Przejście od obciążenia pięty do przodostopia",
+      "dawka_na_ekran": "5 par ruchów",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 45,
+      "planowane_starty_sygnału_s": [
+        15
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "A03": {
+      "grupa": "Aktywacja",
+      "rodzaj": "ruch",
+      "warunek": "ściana do podparcia",
+      "cel_na_ekran": "Sprawdzenie równowagi w pojedynczym podporze",
+      "dawka_na_ekran": "15 s na każdą nogę",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 65,
+      "planowane_starty_sygnału_s": [
+        19,
+        44
+      ],
+      "chronione_odcinki_ruchu_s": [
+        [
+          19,
+          34
+        ],
+        [
+          44,
+          59
+        ]
+      ]
+    },
+    "F09": {
+      "grupa": "Praca nóg",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Powrót do świadomego tempa po przyspieszeniu",
+      "dawka_na_ekran": "2 próby zmiany tempa",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 55,
+      "planowane_starty_sygnału_s": [
+        16,
+        41
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "P01": {
+      "grupa": "Mental przed walką",
+      "rodzaj": "mental",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Swobodny oddech i rozluźnienie barków.",
+      "dawka_na_ekran": "00:20",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 20,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "P02": {
+      "grupa": "Mental przed walką",
+      "rodzaj": "mental",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Skierowanie uwagi na własne zadanie.",
+      "dawka_na_ekran": "00:25",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 25,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "P03": {
+      "grupa": "Mental przed walką",
+      "rodzaj": "mental",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Obserwacja reakcji rywalki i świadomy wybór momentu.",
+      "dawka_na_ekran": "00:40",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 40,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "P04": {
+      "grupa": "Mental przed walką",
+      "rodzaj": "mental",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Szybkie rozpoznanie sytuacji i powrót do planu.",
+      "dawka_na_ekran": "00:20",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 20,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "P05": {
+      "grupa": "Mental przed walką",
+      "rodzaj": "mental",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Powrót do myśli o przebiegu walki.",
+      "dawka_na_ekran": "00:35",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 35,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "K3": {
+      "grupa": "Mobilizacja",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Uruchomienie obręczy barkowej.",
+      "dawka_na_ekran": "3 koła w przód i 3 w tył",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 40,
+      "planowane_starty_sygnału_s": [
+        14,
+        30
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "P3": {
+      "grupa": "Aktywacja",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Kontrola osi kończyn i obustronnego obciążenia",
+      "dawka_na_ekran": "3 półprzysiady",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [
+        "A01"
+      ],
+      "czas_bazowy_s": 35,
+      "planowane_starty_sygnału_s": [
+        15
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "T2": {
+      "grupa": "Rozgrzanie",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Podniesienie temperatury w biegu bez pracy na zmęczenie",
+      "dawka_na_ekran": "77 s od sygnału do zwolnienia",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [
+        "T10",
+        "T15",
+        "G07"
+      ],
+      "czas_bazowy_s": 95,
+      "planowane_starty_sygnału_s": [
+        10
+      ],
+      "chronione_odcinki_ruchu_s": [
+        [
+          10,
+          87
+        ]
+      ]
+    },
+    "T10": {
+      "grupa": "Rozgrzanie",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Podniesienie temperatury w biegu bez pracy na zmęczenie",
+      "dawka_na_ekran": "107 s od sygnału do zwolnienia",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [
+        "T2",
+        "T15",
+        "G07"
+      ],
+      "czas_bazowy_s": 125,
+      "planowane_starty_sygnału_s": [
+        10
+      ],
+      "chronione_odcinki_ruchu_s": [
+        [
+          10,
+          117
+        ]
+      ]
+    },
+    "T15": {
+      "grupa": "Rozgrzanie",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Podniesienie temperatury w biegu bez pracy na zmęczenie",
+      "dawka_na_ekran": "167 s od sygnału do zwolnienia",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [
+        "T2",
+        "T10",
+        "G07"
+      ],
+      "czas_bazowy_s": 185,
+      "planowane_starty_sygnału_s": [
+        10
+      ],
+      "chronione_odcinki_ruchu_s": [
+        [
+          10,
+          177
+        ]
+      ]
+    },
+    "SHORT": {
+      "grupa": "Aktywacja",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Kontrola podporu wykrocznego i powrotu",
+      "dawka_na_ekran": "1 zakrok na stronę",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [
+        "A04"
+      ],
+      "czas_bazowy_s": 55,
+      "planowane_starty_sygnału_s": [
+        33,
+        45
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "TWO": {
+      "grupa": "Praca nóg",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Odtworzenie rozstawu i rytmu przemieszczania",
+      "dawka_na_ekran": "2 sekwencje",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [
+        "F02"
+      ],
+      "czas_bazowy_s": 35,
+      "planowane_starty_sygnału_s": [
+        12
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "STOP": {
+      "grupa": "Praca nóg",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Wytracanie prędkości i kontrola odwrotu",
+      "dawka_na_ekran": "2 próby, druga z krokiem w tył",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [
+        "F06"
+      ],
+      "czas_bazowy_s": 40,
+      "planowane_starty_sygnału_s": [
+        11,
+        26
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "PRO": {
+      "grupa": "Praca nóg",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Zmiana tempa bez przedwczesnego wejścia",
+      "dawka_na_ekran": "2 próby",
+      "w_kreatorze": "po sprawdzeniu warunków",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [
+        "F03"
+      ],
+      "czas_bazowy_s": 35,
+      "planowane_starty_sygnału_s": [
+        11,
+        25
+      ],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "L0": {
+      "grupa": "Mental po stracie trafienia",
+      "rodzaj": "mental",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Nauka jednej rutyny przed użyciem w sparingu.",
+      "dawka_na_ekran": "00:18",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 18,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "L1": {
+      "grupa": "Mental po stracie trafienia",
+      "rodzaj": "mental",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Zatrzymanie odruchu natychmiastowego wyrównania.",
+      "dawka_na_ekran": "00:26",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 26,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "L2": {
+      "grupa": "Mental po stracie trafienia",
+      "rodzaj": "mental",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Spokojne wykorzystanie przewagi bez rezygnacji z inicjatywy.",
+      "dawka_na_ekran": "00:23",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 23,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "L3": {
+      "grupa": "Mental po stracie trafienia",
+      "rodzaj": "mental",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Powrót uwagi do dystansu przy niepewności.",
+      "dawka_na_ekran": "00:21",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 21,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "L4": {
+      "grupa": "Mental po stracie trafienia",
+      "rodzaj": "mental",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Przeniesienie rutyny do sparingu.",
+      "dawka_na_ekran": "00:12",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 12,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "P06": {
+      "grupa": "Mental przed walką",
+      "rodzaj": "mental",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Świadomy wybór tempa podczas prowadzenia w grupie i w pucharach.",
+      "dawka_na_ekran": "00:40",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 40,
+      "planowane_starty_sygnału_s": [],
+      "chronione_odcinki_ruchu_s": []
+    },
+    "K03": {
+      "grupa": "Zakończenie solo",
+      "rodzaj": "ruch",
+      "warunek": "bez sprzętu",
+      "cel_na_ekran": "Krok bez natychmiastowego ataku i powrót po wyhamowaniu.",
+      "dawka_na_ekran": "Krok i hamowanie, potem powrót na sygnał",
+      "w_kreatorze": "tylko w kontekście",
+      "serie_przyspieszeń": 0,
+      "alternatywy_czasu": [],
+      "czas_bazowy_s": 40,
+      "planowane_starty_sygnału_s": [
+        13,
+        26
+      ],
+      "chronione_odcinki_ruchu_s": []
+    }
+  },
+  "dodatkowe_solo": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "M03",
+    "M07",
+    "A03",
+    "F09",
+    "N04"
+  ],
+  "sparing": {
+    "B10": {
+      "nazwa": "Dwie wymiany bez liczenia trafień",
+      "czas_z_zejściem_s": 120,
+      "dawka": "1 fragment maks. 60 s lub 2 wymiany, ≥60 s na wyjście",
+      "audio_w_walce": false,
+      "maks_walka_s": 60,
+      "wymiana_zdania_w_WYB_B": "Jeśli masz sparing, sprawdź, jak rywalka odpowie na twój pierwszy krok. Dwie wymiany bez liczenia trafień.",
+      "status_tekstu": "v1.4",
+      "min_zejście_s": 60
+    },
+    "B01": {
+      "nazwa": "Sparing do 5 trafień",
+      "czas_z_zejściem_s": 240,
+      "dawka": "1 fragment od 0:0 do 5, maks. 180 s ściennych, ≥60 s wyjścia",
+      "audio_w_walce": false,
+      "maks_walka_s": 180,
+      "wymiana_zdania_w_WYB_B": "Jeśli masz sparing, sprawdź, jak rywalka odpowie na twój pierwszy krok. Walczcie do pięciu trafień.",
+      "status_tekstu": "odczyt wariantu wyniku do odsłuchu",
+      "min_zejście_s": 60
+    },
+    "B02": {
+      "nazwa": "Sparing od 0:1 do 5",
+      "czas_z_zejściem_s": 120,
+      "dawka": "1 od 0:1 do 5, maks. 75 s, ≥45 s na wyjście",
+      "audio_w_walce": false,
+      "maks_walka_s": 75,
+      "wymiana_zdania_w_WYB_B": "Jeśli masz sparing, sprawdź, jak rywalka odpowie na twój pierwszy krok. Zaczynasz od zera do jednego. Walczycie do pięciu.",
+      "status_tekstu": "odczyt wariantu wyniku do odsłuchu",
+      "min_zejście_s": 45
+    },
+    "B03": {
+      "nazwa": "Sparing od 0:2 do 5",
+      "czas_z_zejściem_s": 150,
+      "dawka": "1 od 0:2 do 5, maks. 90 s, ≥60 s na wyjście",
+      "audio_w_walce": false,
+      "maks_walka_s": 90,
+      "wymiana_zdania_w_WYB_B": "Jeśli masz sparing, sprawdź, jak rywalka odpowie na twój pierwszy krok. Zaczynasz od zera do dwóch. Walczycie do pięciu.",
+      "status_tekstu": "odczyt wariantu wyniku do odsłuchu",
+      "min_zejście_s": 60
+    },
+    "B04": {
+      "nazwa": "Sparing od 0:3 do 5",
+      "czas_z_zejściem_s": 150,
+      "dawka": "1 od 0:3 do 5, maks. 90 s, ≥60 s na wyjście",
+      "audio_w_walce": false,
+      "maks_walka_s": 90,
+      "wymiana_zdania_w_WYB_B": "Jeśli masz sparing, sprawdź, jak rywalka odpowie na twój pierwszy krok. Zaczynasz od zera do trzech. Walczycie do pięciu.",
+      "status_tekstu": "odczyt wariantu wyniku do odsłuchu",
+      "min_zejście_s": 60
+    },
+    "B05": {
+      "nazwa": "Sparing od 3:3 do 5",
+      "czas_z_zejściem_s": 120,
+      "dawka": "1 od 3:3 do 5, maks. 75 s, ≥45 s na wyjście",
+      "audio_w_walce": false,
+      "maks_walka_s": 75,
+      "wymiana_zdania_w_WYB_B": "Jeśli masz sparing, sprawdź, jak rywalka odpowie na twój pierwszy krok. Zaczynacie od trzech do trzech. Walczycie do pięciu.",
+      "status_tekstu": "odczyt wariantu wyniku do odsłuchu",
+      "min_zejście_s": 45
+    },
+    "B06": {
+      "nazwa": "Sparing od 4:4",
+      "czas_z_zejściem_s": 90,
+      "dawka": "1 wymiana od 4:4, maks. 45 s, ≥45 s na wyjście",
+      "audio_w_walce": false,
+      "maks_walka_s": 45,
+      "wymiana_zdania_w_WYB_B": "Jeśli masz sparing, sprawdź, jak rywalka odpowie na twój pierwszy krok. Jest cztery do czterech. Rozegrajcie jedną wymianę.",
+      "status_tekstu": "odczyt wariantu wyniku do odsłuchu",
+      "min_zejście_s": 45
+    },
+    "B07": {
+      "nazwa": "Sparing od 4:2 do 5",
+      "czas_z_zejściem_s": 120,
+      "dawka": "1 od 4:2 do 5, maks. 75 s, ≥45 s na wyjście",
+      "audio_w_walce": false,
+      "maks_walka_s": 75,
+      "wymiana_zdania_w_WYB_B": "Jeśli masz sparing, sprawdź, jak rywalka odpowie na twój pierwszy krok. Prowadzisz cztery do dwóch. Walczycie do pięciu.",
+      "status_tekstu": "odczyt wariantu wyniku do odsłuchu",
+      "min_zejście_s": 45
+    },
+    "B08": {
+      "nazwa": "Sparing od 13:13 do 15",
+      "czas_z_zejściem_s": 120,
+      "dawka": "1 od 13:13 do 15, maks. 75 s, ≥45 s na wyjście",
+      "audio_w_walce": false,
+      "maks_walka_s": 75,
+      "wymiana_zdania_w_WYB_B": "Jeśli masz sparing, sprawdź, jak rywalka odpowie na twój pierwszy krok. Zaczynacie od trzynastu do trzynastu. Walczycie do piętnastu.",
+      "status_tekstu": "odczyt wariantu wyniku do odsłuchu",
+      "min_zejście_s": 45
+    },
+    "B09": {
+      "nazwa": "Sparing od 14:14",
+      "czas_z_zejściem_s": 90,
+      "dawka": "1 wymiana od 14:14, maks. 45 s, ≥45 s na wyjście",
+      "audio_w_walce": false,
+      "maks_walka_s": 45,
+      "wymiana_zdania_w_WYB_B": "Jeśli masz sparing, sprawdź, jak rywalka odpowie na twój pierwszy krok. Jest czternaście do czternastu. Rozegrajcie jedną wymianę.",
+      "status_tekstu": "odczyt wariantu wyniku do odsłuchu",
+      "min_zejście_s": 45
+    }
+  },
+  "mental": {
+    "stałe": {
+      "presja": {
+        "nazwa": "Uwolnienie od presji",
+        "tekst": "Nie muszę nikomu niczego udowadniać. Każda walka zaczyna się od zera. Niezależnie od tego, z kim walczę, skupiam się na swoim zadaniu.",
+        "początki_s": [
+          25
+        ],
+        "wymagana": false,
+        "kiedy_stosować": "Gdy martwisz się oceną innych albo przed walką zakładasz, że z tą rywalką znów przegrasz.",
+        "co_ci_to_daje": "Przypominasz sobie, że możesz zacząć od swojego zadania, niezależnie od nazwiska rywalki."
+      },
+      "walka": {
+        "nazwa": "Kontrola przebiegu walki",
+        "tekst": "Walczę akcja po akcji. Obserwuję rywalkę, kontroluję dystans i sama wybieram moment działania.",
+        "początki_s": [
+          55,
+          150
+        ],
+        "wymagana": true,
+        "kiedy_stosować": "Przed pierwszą akcją i wtedy, gdy chcesz wrócić do swojego sposobu walki.",
+        "co_ci_to_daje": "Masz punkt odniesienia. Po swoim kroku zauważasz reakcję rywalki i wybierasz odpowiedź."
+      },
+      "prowadzenie": {
+        "nazwa": "Kontrola prowadzenia",
+        "tekst": "Kiedy prowadzę, nie muszę przyspieszać ani kończyć walki na siłę. Nadal kontroluję dystans, obserwuję rywalkę i wykorzystuję odpowiedni moment.",
+        "początki_s": [
+          115
+        ],
+        "wymagana": false,
+        "kiedy_stosować": "Gdy prowadzisz w grupie lub w pucharach i chcesz jak najszybciej zdobyć kolejne trafienie.",
+        "co_ci_to_daje": "Możesz sprawdzić czas i dystans, dalej działać aktywnie i skorzystać z okazji bez wymuszania ataku."
+      }
+    },
+    "biblioteka": {
+      "start_first_touch": {
+        "nazwa": "Dobra decyzja na początek",
+        "sytuacja": "Początek walki",
+        "etykieta": "Pierwsze trafienie",
+        "zdanie": "Skupiam się na dobrej decyzji, nie na zdobyciu pierwszego trafienia. Po moim kroku sprawdzam, jak reaguje rywalka.",
+        "kiedy_stosować": "Gdy przed pierwszą akcją myślisz głównie o tym, kto pierwszy trafi.",
+        "co_ci_to_daje": "Masz konkretne zadanie na pierwszy krok. Zobacz, czy rywalka podchodzi, zostaje w miejscu czy się cofa.",
+        "kolejność": 1
+      },
+      "pressure_expect": {
+        "nazwa": "Własne zadanie zamiast oczekiwań",
+        "sytuacja": "Czuję presję",
+        "etykieta": "Oczekiwania",
+        "zdanie": "Nie muszę nikomu niczego udowadniać. Walczę akcja po akcji.",
+        "kiedy_stosować": "Gdy zastanawiasz się, co inni powiedzą, jeśli przegrasz walkę, którą ich zdaniem powinnaś wygrać.",
+        "co_ci_to_daje": "Możesz wrócić do jednej akcji, na którą masz wpływ. Nie musisz rozstrzygać całej walki na początku.",
+        "kolejność": 2
+      },
+      "trail_plan": {
+        "nazwa": "Wybór momentu przy stracie",
+        "sytuacja": "Przegrywam",
+        "etykieta": "Moment wejścia",
+        "zdanie": "To, że przegrywam, nie znaczy, że muszę od razu ruszyć. Sprawdzam dystans i wybieram moment.",
+        "kiedy_stosować": "Gdy po pierwszym straconym trafieniu masz ochotę od razu ruszyć po wyrównanie.",
+        "co_ci_to_daje": "Przed wejściem sprawdzasz, czy jesteś w odpowiedniej odległości. Gdy widzisz okazję, możesz działać od razu.",
+        "kolejność": 3
+      },
+      "pressure_breath": {
+        "nazwa": "Gdy czuję pośpiech",
+        "sytuacja": "Czuję presję",
+        "etykieta": "Pośpiech",
+        "zdanie": "Gdy czuję pośpiech, wracam do oddechu i dystansu.",
+        "kiedy_stosować": "Gdy napinasz barki, skracasz oddech lub przyspieszasz kroki bez wyraźnego powodu.",
+        "co_ci_to_daje": "Spokojny wydech przypomina Ci, żeby ponownie ocenić odległość dzielącą Cię od rywalki.",
+        "kolejność": 4
+      },
+      "start_distance": {
+        "nazwa": "Pierwszy krok i dystans",
+        "sytuacja": "Początek walki",
+        "etykieta": "Pierwszy krok",
+        "zdanie": "Pierwszym krokiem sprawdzam dystans i obserwuję reakcję rywalki.",
+        "kiedy_stosować": "Gdy chcesz prostego zadania na otwarcie walki, a myślenie o pierwszym trafieniu Cię rozprasza.",
+        "co_ci_to_daje": "Po ruchu rywalki sprawdzisz, czy dystans się skraca, czy rośnie. To podpowiedź do następnej decyzji.",
+        "kolejność": 5
+      },
+      "lost_next": {
+        "nazwa": "Spokój po stracie trafienia",
+        "sytuacja": "Po stracie trafienia",
+        "etykieta": "Spokój",
+        "zdanie": "Robię spokojny wydech. Pilnuję dystansu, obserwuję rywalkę i wybieram moment.",
+        "kiedy_stosować": "Gdy w drodze na linię nadal myślisz o ostatniej akcji rywalki.",
+        "co_ci_to_daje": "Wydech pomaga zamknąć poprzednią wymianę. Przy wznowieniu wiesz, na co popatrzeć.",
+        "kolejność": 6
+      },
+      "lost_read": {
+        "nazwa": "Pierwszy ruch po wznowieniu",
+        "sytuacja": "Po stracie trafienia",
+        "etykieta": "Reakcja rywalki",
+        "zdanie": "Po wznowieniu patrzę, czy rywalka się zbliża. Dopiero wtedy decyduję, co zrobię.",
+        "kiedy_stosować": "Gdy rywalka po zdobyciu trafienia od razu rusza do przodu, a Ty zauważasz to zbyt późno.",
+        "co_ci_to_daje": "Wiesz, czego wypatrywać po komendzie. Możesz dobrać odpowiedź do tego, co rywalka faktycznie robi.",
+        "kolejność": 7
+      },
+      "start_rhythm": {
+        "nazwa": "Mój rytm od pierwszej akcji",
+        "sytuacja": "Początek walki",
+        "etykieta": "Mój rytm",
+        "zdanie": "Od pierwszej akcji buduję własne tempo i wybieram moment.",
+        "kiedy_stosować": "Gdy na początku walki długo czekasz, aż rywalka przejmie inicjatywę.",
+        "co_ci_to_daje": "Możesz zacząć od własnej pracy nóg i sprawdzić reakcję rywalki bez zobowiązania do ataku.",
+        "kolejność": 8
+      },
+      "trail_one": {
+        "nazwa": "Jedna akcja przy stracie kilku trafień",
+        "sytuacja": "Przegrywam",
+        "etykieta": "Jedna akcja",
+        "zdanie": "Skupiam się na jednej akcji. Nie muszę odrobić całej straty jednym ruchem.",
+        "kiedy_stosować": "Gdy widzisz, że rywalka odskoczyła na kilka trafień, i chcesz odrobić wszystko naraz.",
+        "co_ci_to_daje": "Łatwiej wybrać jedno zadanie na najbliższą wymianę. Tempo nadal możesz dostosować do czasu i wyniku.",
+        "kolejność": 9
+      },
+      "opp_own_rhythm": {
+        "nazwa": "Własne tempo pod naciskiem",
+        "sytuacja": "Rywalka naciska",
+        "etykieta": "Moje tempo",
+        "zdanie": "Nie daję sobie narzucić tempa. Kontroluję dystans i wybieram moment.",
+        "kiedy_stosować": "Gdy rywalka przyspiesza, a Ty automatycznie zaczynasz poruszać się w jej rytmie.",
+        "co_ci_to_daje": "Zauważasz, czy jej przyspieszenie zmienia dystans. Możesz świadomie utrzymać albo zmienić swoje tempo.",
+        "kolejność": 10
+      },
+      "opp_read": {
+        "nazwa": "Ruch ręki i zmiana dystansu",
+        "sytuacja": "Rywalka naciska",
+        "etykieta": "Ruch ręki",
+        "zdanie": "Gdy rywalka rusza ręką, sprawdzam, czy zmienia też dystans. To pomaga mi wybrać odpowiedź.",
+        "kiedy_stosować": "Gdy reagujesz na każdy ruch ręki rywalki, także wtedy, gdy pozostaje daleko.",
+        "co_ci_to_daje": "Łączysz ruch jej ręki z odległością. To daje Ci dodatkową informację przy wyborze odpowiedzi.",
+        "kolejność": 11
+      },
+      "pressure_own": {
+        "nazwa": "Ranking zostaje poza planszą",
+        "sytuacja": "Czuję presję",
+        "etykieta": "Ranking rywalki",
+        "zdanie": "Nie muszę myśleć o rankingu rywalki. Pilnuję własnego zadania.",
+        "kiedy_stosować": "Gdy patrzysz na nazwisko rywalki lub przypominasz sobie wcześniejsze porażki i z góry zakładasz wynik.",
+        "co_ci_to_daje": "Wracasz do zadania ustalonego z trenerem. Pierwszą decyzję możesz oprzeć na tym, co widzisz dzisiaj.",
+        "kolejność": 12
+      },
+      "trail_reset": {
+        "nazwa": "Powrót do planu",
+        "sytuacja": "Przegrywam",
+        "etykieta": "Powrót do planu",
+        "zdanie": "Wracam do planu i oceniam dystans przed kolejną decyzją.",
+        "kiedy_stosować": "Gdy po nieudanej akcji od razu chcesz porzucić plan ustalony z trenerem.",
+        "co_ci_to_daje": "Możesz sprawdzić, czy problemem był dystans. To pomaga zdecydować, co zachować, a co skorygować.",
+        "kolejność": 13
+      },
+      "lead_patience": {
+        "nazwa": "Cierpliwość przy prowadzeniu",
+        "sytuacja": "Prowadzę",
+        "etykieta": "Cierpliwość",
+        "zdanie": "Prowadzę. Nie muszę na siłę kończyć walki.",
+        "kiedy_stosować": "Gdy nadal prowadzisz, ale po stracie trafienia czujesz, że musisz od razu zakończyć walkę.",
+        "co_ci_to_daje": "Możesz ponownie wybrać moment działania, nawet jeśli do zwycięstwa brakuje Ci tylko jednego trafienia.",
+        "kolejność": 14
+      },
+      "lead_active": {
+        "nazwa": "Aktywna obrona przewagi",
+        "sytuacja": "Prowadzę",
+        "etykieta": "Czujność",
+        "zdanie": "Zachowuję czujność i kontroluję dystans. Wykorzystuję okazję, gdy się pojawi.",
+        "kiedy_stosować": "Gdy prowadzisz i zaczynasz tylko czekać, a rywalka coraz łatwiej skraca dystans.",
+        "co_ci_to_daje": "Pamiętasz o pracy nóg i dostrzeganiu okazji. Prowadzenie pozwala Ci nadal podejmować inicjatywę.",
+        "kolejność": 15
+      },
+      "lead_no_force": {
+        "nazwa": "Dobra okazja na ostatnie trafienie",
+        "sytuacja": "Prowadzę",
+        "etykieta": "Okazja",
+        "zdanie": "Nie wymuszam trafienia. Pilnuję dystansu i czekam na dobrą okazję.",
+        "kiedy_stosować": "Gdy ruszasz zbyt daleko, bo chcesz już skończyć. Jeśli i tak za długo czekasz, wybierz myśl o czujności.",
+        "co_ci_to_daje": "Przed atakiem sprawdzasz zasięg. Łatwiej odróżnić okazję do trafienia od samej chęci zakończenia walki.",
+        "kolejność": 16
+      },
+      "endgame_attention": {
+        "nazwa": "Najbliższa decyzja w końcówce",
+        "sytuacja": "Końcówka walki",
+        "etykieta": "Najbliższa decyzja",
+        "zdanie": "Skupiam się na najbliższej decyzji. Sprawdzam, co mogę zrobić z tej odległości.",
+        "kiedy_stosować": "Gdy przy wyrównanym wyniku bardziej skupiasz się na tablicy niż na rywalce.",
+        "co_ci_to_daje": "Zaczynasz od oceny dystansu. Możesz zdecydować, czy z tej odległości wykonać akcję, czy najpierw ją przygotować.",
+        "kolejność": 17
+      },
+      "endgame_quality": {
+        "nazwa": "Czas i wynik w końcówce",
+        "sytuacja": "Końcówka walki",
+        "etykieta": "Czas",
+        "zdanie": "Wiem, ile zostało czasu. Dobieram tempo do wyniku i wybieram moment wejścia.",
+        "kiedy_stosować": "Gdy do końca zostało mało czasu lub zmienił się wynik i trzeba na nowo ocenić tempo walki.",
+        "co_ci_to_daje": "Uwzględniasz, czy prowadzisz, remisujesz czy przegrywasz. Wiesz, kiedy warto przyspieszyć, a kiedy masz czas na przygotowanie.",
+        "kolejność": 18
+      }
+    },
+    "kolejność_domyślna": [
+      "presja",
+      "walka",
+      "prowadzenie"
+    ],
+    "główna": "walka",
+    "obowiązkowa": [
+      "walka"
+    ],
+    "opcjonalne_bloki": {
+      "presja": "P02",
+      "prowadzenie": "P06"
+    },
+    "bloki_przenoszone": {
+      "presja": "P02",
+      "walka": "P03",
+      "prowadzenie": "P06"
+    },
+    "szkielet": [
+      "P01",
+      "slot_1",
+      "slot_2",
+      "P04",
+      "slot_3",
+      "P05"
+    ],
+    "powtórka": "walka",
+    "losuj": false,
+    "mów_opisy": false,
+    "mów_nazwy_kart": false,
+    "maksimum": 3,
+    "minimum": 1,
+    "etykiety": {
+      "kiedy_stosować": "Kiedy stosować?",
+      "co_ci_to_daje": "Co Ci to daje?"
+    }
+  },
+  "lekcja": {
+    "program": "reset",
+    "próby": [
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "prób_w_lekcji": 3,
+    "pojedyncze_przypomnienie": "P04",
+    "wykonanie_w_walce": "Jedno zastosowanie w czasie powrotu na linię, bez zegara i urządzeń. Komendy sędziego mają pierwszeństwo.",
+    "kryterium": "Sprawdź w sparingu, czy Ala potrafi wrócić bez podpowiedzi i bez opóźnienia do jednej świadomej decyzji. Nie oceniaj według wyniku pojedynczej wymiany."
+  },
+  "komunikaty_systemowe": {
+    "pauza": "Pauza.",
+    "wznowienie": "Wracamy do ćwiczenia.",
+    "brak_czasu": "Zestaw trwa dłużej, niż masz czasu.",
+    "niegotowe": "Nagranie jest jeszcze w przygotowaniu."
+  },
+  "finał": {
+    "zdanie": {
+      "rozgrzewka": "Rozgrzewka zakończona.",
+      "dogrzewanie": "Dogrzewanie zakończone.",
+      "mental": "Trening mentalny zakończony."
+    },
+    "odliczanie": "Trzy, dwa, jeden.",
+    "początki_słów_ms": [
+      0,
+      1000,
+      2000
+    ],
+    "proponowana_przerwa_ms": 600,
+    "proponowane_wygaszenie_ms": 1200,
+    "zegar_zero": "koniec treści bazowej po przeliczeniu",
+    "kolejność": [
+      "pełne odliczanie",
+      "pauza",
+      "pełne zdanie rodzaju",
+      "płynne wygaszenie do ciszy",
+      "koniec odtwarzania"
+    ],
+    "poza_czasem_bazowym": true,
+    "własne": "wg rodzaju zapisanego planu",
+    "dopisz_raz": true,
+    "sparing": "Odrębne przekazanie do sparingu. Zamiast finału solo użyj ostatniej kwestii WYB_B. Całe audio wygasa przed kontaktem. Nic po sparingu.",
+    "anulowanie": "Przerwano sesję.",
+    "status_parametrów": "Pauza i wygaszenie to propozycje do odsłuchu. Długość zdań jest mierzona."
+  },
+  "audio": {
+    "silnik": "Matcha-TTS Edge v2",
+    "kwantyzacja": "INT8",
+    "głos": "male_voxcpm_2",
+    "backend": "WASM",
+    "ode": 2,
+    "tryb": "Edge streaming, fragmenty scalone przed odtworzeniem",
+    "metoda": "B",
+    "wymowa": "zachowaj korektę trz z R06F.5",
+    "klucz_wypowiedzi": [
+      "tekst po podstawieniu",
+      "wersja głosu i wag",
+      "głos",
+      "WASM",
+      "INT8",
+      "ODE",
+      "wersja silnika i wokodera",
+      "wersja wymowy",
+      "wersja formatu PCM",
+      "wariant obróbki"
+    ],
+    "klucz_miksu": [
+      "kolejność wystąpień",
+      "wersja osi i finału",
+      "czasy i sygnały",
+      "identyfikatory nagrań",
+      "wariant zakończenia",
+      "muzyka i jej wersja",
+      "włączenie muzyki",
+      "poziomy i obwiednia",
+      "format wyjściowy"
+    ]
+  },
+  "kreator": {
+    "jednostka_s": 5,
+    "cele_orientacyjne_fizyczne_s": [
+      1800,
+      1200,
+      900,
+      600,
+      300
+    ],
+    "szablon_zachowuje_bazę": true,
+    "warianty_dyskretne": [
+      [
+        "T2",
+        "T10",
+        "T15",
+        "G07"
+      ],
+      [
+        "P3",
+        "A01"
+      ],
+      [
+        "SHORT",
+        "A04"
+      ],
+      [
+        "TWO",
+        "F02"
+      ],
+      [
+        "PRO",
+        "F03"
+      ],
+      [
+        "STOP",
+        "F06"
+      ]
+    ],
+    "nie_skracaj": [
+      "okna głosu i sygnałów",
+      "odcinki ruchu",
+      "zmiana stron",
+      "obowiązkowe przerwy",
+      "PRE",
+      "odpowiedzi mentalne",
+      "zakończenie",
+      "blokady"
+    ],
+    "zależności_wszystkie_po_jednym_z": {
+      "F04": [
+        [
+          "F06",
+          "STOP"
+        ]
+      ],
+      "F05": [
+        [
+          "F04"
+        ]
+      ],
+      "F08": [
+        [
+          "F02",
+          "TWO"
+        ],
+        [
+          "F06",
+          "STOP"
+        ]
+      ],
+      "W10": [
+        [
+          "PRE"
+        ]
+      ],
+      "W11": [
+        [
+          "W10"
+        ]
+      ],
+      "W12": [
+        [
+          "W10"
+        ]
+      ],
+      "W13": [
+        [
+          "W10"
+        ]
+      ],
+      "N01": [
+        [
+          "F04"
+        ],
+        [
+          "W10"
+        ],
+        [
+          "N02"
+        ]
+      ]
+    },
+    "max_serii_F08": 1,
+    "kontekst_N02": {
+      "full_weapon": "ze szpadą",
+      "short_weapon": "ze szpadą",
+      "re15": "bez broni"
+    },
+    "kontekst_G07": "pozostaw bezpośrednio przed G08 z uwagi na zapowiedź",
+    "końcówka_solo": [
+      "K01",
+      "P04",
+      "K03",
+      "END"
+    ],
+    "zakaz_tarczy": true,
+    "partnerka": "tylko ostatni sparing",
+    "statusy": [
+      "gotowy",
+      "do_sprawdzenia",
+      "konflikt_czasu",
+      "brak_warunków",
+      "niestandardowy",
+      "błąd_danych"
+    ]
+  },
+  "wycofane": [
+    "G06",
+    "R02",
+    "W01",
+    "W02",
+    "W03",
+    "W04",
+    "W05",
+    "W06",
+    "W07",
+    "W08",
+    "W09"
+  ],
+  "poza_audio": [
+    "R01",
+    "R03",
+    "R04",
+    "R05",
+    "R06"
+  ],
+  "migracja": {
+    "K02": [
+      "P04",
+      "K03"
+    ],
+    "potwierdzenie": true
+  }
+}

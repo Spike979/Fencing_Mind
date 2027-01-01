@@ -1,0 +1,23 @@
+﻿próba;platforma;zakres;wersja aplikacji;urządzenie / OS / przeglądarka;data;BT / blokada;muzyka;pierwsze przygotowanie s;kolejne s;czas podstawy po pomiarze;czas całkowity;ostatnie słowa;zanik podkładu;pamięć jeśli dostępna;wynik;czas usterki;obserwacje i dowód
+H01;iPhone;Pełna • cały przebieg;;;;;;;;;;;;;DO WYKONANIA;;
+H01;Android;Pełna • cały przebieg;;;;;;;;;;;;;DO WYKONANIA;;
+H02;iPhone;Skrócona • całość na jednym telefonie, na drugim co najmniej zmiana i koniec;;;;;;;;;;;;;DO WYKONANIA;;
+H02;Android;Skrócona • całość na jednym telefonie, na drugim co najmniej zmiana i koniec;;;;;;;;;;;;;DO WYKONANIA;;
+H03;iPhone;Dogrzanie 5;;;;;;;;;;;;;DO WYKONANIA;;
+H03;Android;Dogrzanie 5;;;;;;;;;;;;;DO WYKONANIA;;
+H03;iPhone;Dogrzanie 10;;;;;;;;;;;;;DO WYKONANIA;;
+H03;Android;Dogrzanie 10;;;;;;;;;;;;;DO WYKONANIA;;
+H03;iPhone;Dogrzanie 15;;;;;;;;;;;;;DO WYKONANIA;;
+H03;Android;Dogrzanie 15;;;;;;;;;;;;;DO WYKONANIA;;
+H03;iPhone;Własny plan;;;;;;;;;;;;;DO WYKONANIA;;
+H03;Android;Własny plan;;;;;;;;;;;;;DO WYKONANIA;;
+H04;iPhone;Mental przed walką;;;;;;;;;;;;;DO WYKONANIA;;
+H04;Android;Mental przed walką;;;;;;;;;;;;;DO WYKONANIA;;
+H04;iPhone;Mental po stracie trafienia;;;;;;;;;;;;;DO WYKONANIA;;
+H04;Android;Mental po stracie trafienia;;;;;;;;;;;;;DO WYKONANIA;;
+H04;iPhone;Mental po zmianie głównej;;;;;;;;;;;;;DO WYKONANIA;;
+H04;Android;Mental po zmianie głównej;;;;;;;;;;;;;DO WYKONANIA;;
+H05;Trening z trenerem;Komendy bez ekranu;;;;;;;;;;;;;DO WYKONANIA;;
+H05;Trening z trenerem;Wariant przekazania i rezygnacja ze sparingu;;;;;;;;;;;;;DO WYKONANIA;;
+H06;iPhone;Przerwanie i utrata Bluetooth;;;;;;;;;;;;;DO WYKONANIA;;
+H06;Android;Przerwanie i utrata Bluetooth;;;;;;;;;;;;;DO WYKONANIA;;

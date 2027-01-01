@@ -1,0 +1,578 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asystent rozgrzewki • przenośna sekcja kopii profilu 1.0",
+  "$defs": {
+    "tresc": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "nazwa": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "opis": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "kategoria": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "wymagania": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "wypady": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "serie_szybkie": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "poziom": {
+          "enum": [
+            "lekka",
+            "umiarkowana",
+            "szybka",
+            "nieustalona"
+          ]
+        },
+        "powtórzenia": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "zdarzenia": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "od_ms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "typ": {
+                    "const": "mowa"
+                  },
+                  "tekst": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "od_ms",
+                  "typ",
+                  "tekst"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "od_ms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "typ": {
+                    "const": "sygnał"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "od_ms",
+                  "typ"
+                ]
+              }
+            ]
+          }
+        },
+        "czas_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pochodzenie": {
+          "enum": [
+            "własne",
+            "kopia"
+          ]
+        },
+        "bazowy_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kontrola": {
+          "enum": [
+            "do sprawdzenia",
+            "sprawdzono na treningu"
+          ]
+        },
+        "okna": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "object",
+            "properties": {
+              "od_ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "do_ms": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "rola": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "od_ms",
+              "do_ms",
+              "rola"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nazwa",
+        "opis",
+        "kategoria",
+        "wymagania",
+        "wypady",
+        "serie_szybkie",
+        "poziom",
+        "powtórzenia",
+        "zdarzenia",
+        "czas_s",
+        "pochodzenie",
+        "bazowy_id",
+        "kontrola",
+        "okna"
+      ]
+    },
+    "krok": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "źródło": {
+          "enum": [
+            "fabryczne",
+            "własne"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "czas_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "blokada": {
+          "type": "boolean"
+        },
+        "przerwa_po_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "serie": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "wersja": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "migawka": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tresc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "uid",
+        "źródło",
+        "id",
+        "czas_s",
+        "blokada",
+        "przerwa_po_s",
+        "serie",
+        "wersja",
+        "migawka"
+      ]
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "nazwa": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "rodzaj": {
+          "enum": [
+            "rozgrzewka",
+            "dogrzewanie",
+            "mental"
+          ]
+        },
+        "szablon": {
+          "enum": [
+            "full_weapon",
+            "short_weapon",
+            "re5",
+            "re10",
+            "re15",
+            "mind",
+            "reset"
+          ]
+        },
+        "rewizja": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "budżet_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kroki": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/krok"
+          }
+        },
+        "sparing": {
+          "anyOf": [
+            {
+              "enum": [
+                "B10",
+                "B01",
+                "B02",
+                "B03",
+                "B04",
+                "B05",
+                "B06",
+                "B07",
+                "B08",
+                "B09"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notatka": {
+          "type": "string"
+        },
+        "własne_zmiany": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nazwa",
+        "rodzaj",
+        "szablon",
+        "rewizja",
+        "budżet_s",
+        "kroki",
+        "sparing",
+        "notatka",
+        "własne_zmiany"
+      ]
+    },
+    "mysl": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "nazwa": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "zdanie": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "kategoria": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "kiedy_stosować": {
+          "type": "string"
+        },
+        "co_ci_to_daje": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nazwa",
+        "zdanie",
+        "kategoria",
+        "kiedy_stosować",
+        "co_ci_to_daje"
+      ]
+    },
+    "plik": {
+      "type": "object",
+      "properties": {
+        "ścieżka": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "rozmiar": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "klucz": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ścieżka",
+        "sha256",
+        "rozmiar",
+        "klucz"
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "fm.warmup/1"
+    },
+    "baza": {
+      "const": "R07B-1.0"
+    },
+    "ustawienia": {
+      "type": "object",
+      "properties": {
+        "muzyka": {
+          "type": "boolean"
+        },
+        "podkład": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "głośność_lektora": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "głośność_muzyki": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "preferowany": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ulubione": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "role": {
+          "type": "object",
+          "properties": {
+            "presja": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "walka": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "prowadzenie": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "presja",
+            "walka",
+            "prowadzenie"
+          ]
+        },
+        "aktywne": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "presja",
+              "walka",
+              "prowadzenie"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 3,
+          "contains": {
+            "const": "walka"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "muzyka",
+        "podkład",
+        "głośność_lektora",
+        "głośność_muzyki",
+        "preferowany",
+        "ulubione",
+        "role",
+        "aktywne"
+      ]
+    },
+    "kategorie": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "myśli": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/mysl"
+      }
+    },
+    "ćwiczenia": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/tresc"
+      }
+    },
+    "plany": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/plan"
+      }
+    },
+    "pliki": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/plik"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "baza",
+    "ustawienia",
+    "kategorie",
+    "myśli",
+    "ćwiczenia",
+    "plany",
+    "pliki"
+  ]
+}

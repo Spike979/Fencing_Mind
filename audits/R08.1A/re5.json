@@ -1,0 +1,301 @@
+{
+  "id": "re5",
+  "missing": [],
+  "total": 22,
+  "fresh": 0,
+  "bytes": 3465780,
+  "hits": 0,
+  "ms": 470.40000000596046,
+  "speechMs": 34.599999994039536,
+  "assemblyMs": 435.80000001192093,
+  "heap": {
+    "initial": 60183936,
+    "peak": 60183936,
+    "final": 21908131
+  },
+  "mixBytes": 13161220,
+  "durations": [
+    298.439365
+  ],
+  "resources": [
+    "voice.js"
+  ],
+  "tracks": [
+    {
+      "cues": [
+        {
+          "at": 0,
+          "text": "Dogrzanie. Po sygnale zaczynasz ruch. Powiem ci, kiedy zmienić stronę.",
+          "length": 82432
+        },
+        {
+          "at": 137557,
+          "text": "Trucht w miejscu. Odrywaj stopy nisko, ląduj miękko pod biodrami. Stopniowo przyspieszaj. Pięćdziesiąt sekund.",
+          "length": 134202
+        },
+        {
+          "at": 304834,
+          "length": 2646
+        },
+        {
+          "at": 1186834,
+          "length": 27904,
+          "text": "Jeszcze dziesięć sekund."
+        },
+        {
+          "at": 1341184,
+          "length": 66150,
+          "text": "Trzy… Dwa… Jeden.",
+          "count": true
+        },
+        {
+          "at": 1407334,
+          "text": "Zwolnij i zatrzymaj się.",
+          "length": 32512
+        },
+        {
+          "at": 1489459,
+          "text": "Krok odstawno-dostawny w bok. Stań bokiem, lekko ugnij kolana. Odstawiaj stopę prowadzącą, dostawiaj drugą bez krzyżowania. Piętnaście sekund w prawo, potem w lewo.",
+          "length": 212852
+        },
+        {
+          "at": 1754059,
+          "length": 2646
+        },
+        {
+          "at": 2018659,
+          "text": "Na sygnał: w lewo.",
+          "length": 26624
+        },
+        {
+          "at": 2084809,
+          "length": 2646
+        },
+        {
+          "at": 2415559,
+          "text": "Zakończ ruch.",
+          "length": 17408
+        },
+        {
+          "at": 2482580,
+          "text": "Mobilizacja stawu skokowego. Wysuń prawą stopę. Przesuwaj prawe kolano w kierunku palców i cofaj. Prawa pięta na podłodze. Sześć razy, potem zmiana nogi.",
+          "length": 203892
+        },
+        {
+          "at": 2747180,
+          "length": 2646
+        },
+        {
+          "at": 2989730,
+          "text": "Na sygnał: zmień. Lewa stopa z przodu, lewa pięta na podłodze.",
+          "length": 83456
+        },
+        {
+          "at": 3144080,
+          "length": 2646
+        },
+        {
+          "at": 3540980,
+          "text": "Stań równo.",
+          "length": 17408
+        },
+        {
+          "at": 3608001,
+          "text": "Kroki szermiercze w przód i w tył. Z gardy dwa kroki w przód i dwa w tył. Powtarzaj w równym tempie. Trzydzieści sekund.",
+          "length": 147770
+        },
+        {
+          "at": 3821921,
+          "length": 2646
+        },
+        {
+          "at": 4262921,
+          "length": 27904,
+          "text": "Jeszcze dziesięć sekund."
+        },
+        {
+          "at": 4417271,
+          "length": 66150,
+          "text": "Trzy… Dwa… Jeden.",
+          "count": true
+        },
+        {
+          "at": 4483421,
+          "text": "Dokończ sekwencję i wyprostuj nogi.",
+          "length": 44032
+        },
+        {
+          "at": 4577066,
+          "text": "Hamowanie po dwóch krokach. Z gardy zrób dwa małe kroki w przód. Skróć drugi, wyhamuj i wróć. Dwie próby. W ostatniej dołóż krok w tył.",
+          "length": 166458
+        },
+        {
+          "at": 4809674,
+          "length": 2646
+        },
+        {
+          "at": 5030174,
+          "text": "Na sygnał: ostatnia próba, po zatrzymaniu krok w tył.",
+          "length": 68608
+        },
+        {
+          "at": 5162474,
+          "length": 2646
+        },
+        {
+          "at": 5338874,
+          "text": "Wróć do gardy.",
+          "length": 19456
+        },
+        {
+          "at": 5407943,
+          "text": "Przyspieszenia w pozycji szermierczej. Dwa szybkie kroki w przód, skróć drugi i wyhamuj. Wróć dwoma spokojnymi krokami w tył. Dwie próby na osobne sygnały.",
+          "length": 192570
+        },
+        {
+          "at": 5666663,
+          "length": 2646
+        },
+        {
+          "at": 5843063,
+          "text": "Rozluźnij nogi.",
+          "length": 21248
+        },
+        {
+          "at": 5931263,
+          "text": "Na sygnał: druga próba, nieco szybciej.",
+          "length": 50688
+        },
+        {
+          "at": 6019463,
+          "length": 2646
+        },
+        {
+          "at": 6195863,
+          "text": "Zakończ powrót.",
+          "length": 20480
+        },
+        {
+          "at": 6293518,
+          "text": "Koniec dogrzania. Wróć myślami do swojego zadania na walkę.",
+          "length": 69376
+        },
+        {
+          "at": 6447868,
+          "length": 66150,
+          "text": "Trzy… Dwa… Jeden.",
+          "count": true
+        },
+        {
+          "at": 6527248,
+          "length": 26880,
+          "text": "Dogrzewanie zakończone."
+        }
+      ],
+      "windows": [
+        {
+          "start": 304834,
+          "end": 1407334,
+          "kind": "move"
+        },
+        {
+          "start": 1754059,
+          "end": 2084809,
+          "kind": "move"
+        },
+        {
+          "start": 2084809,
+          "end": 2415559,
+          "kind": "move"
+        },
+        {
+          "start": 2747180,
+          "end": 3144080,
+          "kind": "move"
+        },
+        {
+          "start": 3144080,
+          "end": 3540980,
+          "kind": "move"
+        },
+        {
+          "start": 3821921,
+          "end": 4483421,
+          "kind": "move"
+        },
+        {
+          "start": 4809674,
+          "end": 5162474,
+          "kind": "move"
+        },
+        {
+          "start": 5162474,
+          "end": 5338874,
+          "kind": "move"
+        },
+        {
+          "start": 5666663,
+          "end": 5843063,
+          "kind": "move"
+        },
+        {
+          "start": 5843063,
+          "end": 6019463,
+          "kind": "rest"
+        },
+        {
+          "start": 6019463,
+          "end": 6195863,
+          "kind": "move"
+        }
+      ],
+      "chapters": [
+        {
+          "id": "INR",
+          "start": 0,
+          "end": 137557
+        },
+        {
+          "id": "G04",
+          "start": 137557,
+          "end": 1489459
+        },
+        {
+          "id": "G08",
+          "start": 1489459,
+          "end": 2482580
+        },
+        {
+          "id": "M01",
+          "start": 2482580,
+          "end": 3608001
+        },
+        {
+          "id": "TWO",
+          "start": 3608001,
+          "end": 4577066
+        },
+        {
+          "id": "STOP",
+          "start": 4577066,
+          "end": 5407943
+        },
+        {
+          "id": "F08",
+          "start": 5407943,
+          "end": 6293518
+        },
+        {
+          "id": "FIN",
+          "start": 6293518,
+          "end": 6514018
+        }
+      ],
+      "zero": 6514018,
+      "end": 6580588,
+      "fade": 26460,
+      "hold": 6447868,
+      "closing": "Dogrzewanie zakończone."
+    }
+  ]
+}

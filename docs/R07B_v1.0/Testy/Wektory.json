@@ -1,0 +1,363 @@
+{
+  "opis": "Dane kontrolne, nie pomiar nagrań. Pola z końcówką _ms są w milisekundach. Warianty mentalne i alokacja używają sekund oznaczonych _s.",
+  "finał": [
+    {
+      "rodzaj": "rozgrzewka",
+      "baza_ms": 1780000,
+      "odliczanie_ms": 2800,
+      "pauza_ms": 600,
+      "zdanie_ms": 1850,
+      "muzyka": true,
+      "wygaszenie_ms": 1200,
+      "oczekiwany_koniec_ms": 1786450
+    },
+    {
+      "rodzaj": "rozgrzewka",
+      "baza_ms": 1780000,
+      "odliczanie_ms": 2800,
+      "pauza_ms": 600,
+      "zdanie_ms": 1850,
+      "muzyka": false,
+      "wygaszenie_ms": 0,
+      "oczekiwany_koniec_ms": 1785250
+    },
+    {
+      "rodzaj": "dogrzewanie",
+      "baza_ms": 300000,
+      "odliczanie_ms": 2800,
+      "pauza_ms": 600,
+      "zdanie_ms": 1850,
+      "muzyka": true,
+      "wygaszenie_ms": 1200,
+      "oczekiwany_koniec_ms": 306450
+    },
+    {
+      "rodzaj": "dogrzewanie",
+      "baza_ms": 300000,
+      "odliczanie_ms": 2800,
+      "pauza_ms": 600,
+      "zdanie_ms": 1850,
+      "muzyka": false,
+      "wygaszenie_ms": 0,
+      "oczekiwany_koniec_ms": 305250
+    },
+    {
+      "rodzaj": "mental",
+      "baza_ms": 100000,
+      "odliczanie_ms": 2800,
+      "pauza_ms": 600,
+      "zdanie_ms": 1850,
+      "muzyka": true,
+      "wygaszenie_ms": 1200,
+      "oczekiwany_koniec_ms": 106450
+    },
+    {
+      "rodzaj": "mental",
+      "baza_ms": 100000,
+      "odliczanie_ms": 2800,
+      "pauza_ms": 600,
+      "zdanie_ms": 1850,
+      "muzyka": false,
+      "wygaszenie_ms": 0,
+      "oczekiwany_koniec_ms": 105250
+    }
+  ],
+  "montaż": [
+    {
+      "blok": "PRE",
+      "mowa_ms": 3650,
+      "koniec_ms": 33650
+    },
+    {
+      "blok": "PRE",
+      "mowa_ms": 5000,
+      "koniec_ms": 35000
+    },
+    {
+      "blok": "PRE",
+      "mowa_ms": 6900,
+      "koniec_ms": 36900
+    },
+    {
+      "blok": "P04",
+      "koniec_mowy_ms": 16700,
+      "do_ms": 21700
+    }
+  ],
+  "alokacja": [
+    {
+      "cel_s": 65,
+      "min_s": [
+        20,
+        20,
+        30
+      ],
+      "max_s": [
+        35,
+        35,
+        30
+      ],
+      "prefer_s": [
+        25,
+        25,
+        30
+      ],
+      "oczekiwane": "brakuje 5 s"
+    },
+    {
+      "cel_s": 70,
+      "min_s": [
+        20,
+        20,
+        30
+      ],
+      "max_s": [
+        35,
+        35,
+        30
+      ],
+      "prefer_s": [
+        25,
+        25,
+        30
+      ],
+      "oczekiwane": [
+        20,
+        20,
+        30
+      ]
+    },
+    {
+      "cel_s": 75,
+      "min_s": [
+        20,
+        20,
+        30
+      ],
+      "max_s": [
+        35,
+        35,
+        30
+      ],
+      "prefer_s": [
+        25,
+        25,
+        30
+      ],
+      "oczekiwane": [
+        25,
+        20,
+        30
+      ]
+    },
+    {
+      "cel_s": 85,
+      "min_s": [
+        20,
+        20,
+        30
+      ],
+      "max_s": [
+        35,
+        35,
+        30
+      ],
+      "prefer_s": [
+        25,
+        25,
+        30
+      ],
+      "oczekiwane": [
+        30,
+        25,
+        30
+      ]
+    },
+    {
+      "cel_s": 100,
+      "min_s": [
+        20,
+        20,
+        30
+      ],
+      "max_s": [
+        35,
+        35,
+        30
+      ],
+      "prefer_s": [
+        25,
+        25,
+        30
+      ],
+      "oczekiwane": [
+        35,
+        35,
+        30
+      ]
+    },
+    {
+      "cel_s": 110,
+      "min_s": [
+        20,
+        20,
+        30
+      ],
+      "max_s": [
+        35,
+        35,
+        30
+      ],
+      "prefer_s": [
+        25,
+        25,
+        30
+      ],
+      "oczekiwane": "rezerwa 10 s"
+    }
+  ],
+  "warianty_mentalne": [
+    {
+      "role": [
+        "walka"
+      ],
+      "czas_bazowy_s": 115,
+      "wypowiedzi": [
+        "walka",
+        "walka"
+      ]
+    },
+    {
+      "role": [
+        "presja",
+        "walka"
+      ],
+      "czas_bazowy_s": 140,
+      "wypowiedzi": [
+        "presja",
+        "walka",
+        "walka"
+      ]
+    },
+    {
+      "role": [
+        "walka",
+        "presja"
+      ],
+      "czas_bazowy_s": 140,
+      "wypowiedzi": [
+        "walka",
+        "presja",
+        "walka"
+      ]
+    },
+    {
+      "role": [
+        "walka",
+        "prowadzenie"
+      ],
+      "czas_bazowy_s": 155,
+      "wypowiedzi": [
+        "walka",
+        "prowadzenie",
+        "walka"
+      ]
+    },
+    {
+      "role": [
+        "prowadzenie",
+        "walka"
+      ],
+      "czas_bazowy_s": 155,
+      "wypowiedzi": [
+        "prowadzenie",
+        "walka",
+        "walka"
+      ]
+    },
+    {
+      "role": [
+        "presja",
+        "walka",
+        "prowadzenie"
+      ],
+      "czas_bazowy_s": 180,
+      "wypowiedzi": [
+        "presja",
+        "walka",
+        "prowadzenie",
+        "walka"
+      ]
+    },
+    {
+      "role": [
+        "presja",
+        "prowadzenie",
+        "walka"
+      ],
+      "czas_bazowy_s": 180,
+      "wypowiedzi": [
+        "presja",
+        "prowadzenie",
+        "walka",
+        "walka"
+      ]
+    },
+    {
+      "role": [
+        "walka",
+        "presja",
+        "prowadzenie"
+      ],
+      "czas_bazowy_s": 180,
+      "wypowiedzi": [
+        "walka",
+        "presja",
+        "prowadzenie",
+        "walka"
+      ]
+    },
+    {
+      "role": [
+        "walka",
+        "prowadzenie",
+        "presja"
+      ],
+      "czas_bazowy_s": 180,
+      "wypowiedzi": [
+        "walka",
+        "prowadzenie",
+        "presja",
+        "walka"
+      ]
+    },
+    {
+      "role": [
+        "prowadzenie",
+        "presja",
+        "walka"
+      ],
+      "czas_bazowy_s": 180,
+      "wypowiedzi": [
+        "prowadzenie",
+        "presja",
+        "walka",
+        "walka"
+      ]
+    },
+    {
+      "role": [
+        "prowadzenie",
+        "walka",
+        "presja"
+      ],
+      "czas_bazowy_s": 180,
+      "wypowiedzi": [
+        "prowadzenie",
+        "walka",
+        "presja",
+        "walka"
+      ]
+    }
+  ]
+}

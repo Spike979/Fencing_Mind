@@ -1,0 +1,1187 @@
+{
+  "id": "full_weapon",
+  "total": 78,
+  "fresh": 0,
+  "bytes": 15515780,
+  "hits": 0,
+  "ms": 2309.5999999940395,
+  "speechMs": 158.5,
+  "assemblyMs": 2151.0999999940395,
+  "heap": {
+    "initial": 10302539,
+    "peak": 71064751,
+    "final": 71080666
+  },
+  "mixBytes": 75772092,
+  "durations": [
+    1718.187029
+  ],
+  "resources": [],
+  "tracks": [
+    {
+      "cues": [
+        {
+          "at": 0,
+          "text": "Pełna rozgrzewka. Zaczynamy bez szpady. Najpierw słuchasz, a po sygnale ruszasz.",
+          "length": 94976
+        },
+        {
+          "at": 220500,
+          "text": "Trucht. Biegnij przed siebie krótkimi krokami. Zacznij lekko i stopniowo przyspieszaj. Cztery minuty.",
+          "length": 130362
+        },
+        {
+          "at": 374850,
+          "length": 2646
+        },
+        {
+          "at": 5446350,
+          "length": 27904,
+          "text": "Jeszcze dziesięć sekund."
+        },
+        {
+          "at": 5600700,
+          "length": 66150,
+          "text": "Trzy… Dwa… Jeden.",
+          "count": true
+        },
+        {
+          "at": 5666850,
+          "text": "Zwolnij do marszu.",
+          "length": 22784
+        },
+        {
+          "at": 5733000,
+          "text": "Krok odstawno-dostawny w bok. Stań bokiem, lekko ugnij kolana. Odstawiaj stopę prowadzącą, dostawiaj drugą bez krzyżowania. Piętnaście sekund w prawo, potem w lewo.",
+          "length": 212852
+        },
+        {
+          "at": 5997600,
+          "length": 2646
+        },
+        {
+          "at": 6262200,
+          "text": "Na sygnał: w lewo.",
+          "length": 26624
+        },
+        {
+          "at": 6328350,
+          "length": 2646
+        },
+        {
+          "at": 6659100,
+          "text": "Zakończ ruch.",
+          "length": 17408
+        },
+        {
+          "at": 6703200,
+          "text": "Trucht z unoszeniem kolan. Unoś kolana na zmianę nieco wyżej niż w zwykłym truchcie. Przeciwna ręka idzie w przód. Trzydzieści sekund.",
+          "length": 164922
+        },
+        {
+          "at": 6945750,
+          "length": 2646
+        },
+        {
+          "at": 7386750,
+          "length": 27904,
+          "text": "Jeszcze dziesięć sekund."
+        },
+        {
+          "at": 7541100,
+          "length": 66150,
+          "text": "Trzy… Dwa… Jeden.",
+          "count": true
+        },
+        {
+          "at": 7607250,
+          "text": "Zwolnij i zatrzymaj się.",
+          "length": 32512
+        },
+        {
+          "at": 7673400,
+          "text": "Mobilizacja stawu skokowego. Wysuń prawą stopę. Przesuwaj prawe kolano w kierunku palców i cofaj. Prawa pięta na podłodze. Sześć razy, potem zmiana nogi.",
+          "length": 203892
+        },
+        {
+          "at": 7938000,
+          "length": 2646
+        },
+        {
+          "at": 8180550,
+          "text": "Na sygnał: zmień. Lewa stopa z przodu, lewa pięta na podłodze.",
+          "length": 83456
+        },
+        {
+          "at": 8334900,
+          "length": 2646
+        },
+        {
+          "at": 8731800,
+          "text": "Stań równo.",
+          "length": 17408
+        },
+        {
+          "at": 8775900,
+          "text": "Otwieranie bioder. Stań prosto. Unieś prawe kolano, poprowadź je łukiem w prawo, wróć i opuść stopę. Sześć razy, potem druga noga.",
+          "length": 158720
+        },
+        {
+          "at": 9018450,
+          "length": 2646
+        },
+        {
+          "at": 9305100,
+          "text": "Na sygnał: zmień. Lewe kolano otwieraj w lewo.",
+          "length": 57088
+        },
+        {
+          "at": 9415350,
+          "length": 2646
+        },
+        {
+          "at": 9812250,
+          "text": "Postaw obie stopy.",
+          "length": 24832
+        },
+        {
+          "at": 9878400,
+          "text": "Wymachy nóg w przód i w tył. Stań na lewej nodze. W razie potrzeby oprzyj dłoń o ścianę. Prawą nogą wykonaj osiem płynnych wymachów, bez skręcania bioder. Potem zmiana nogi.",
+          "length": 211002
+        },
+        {
+          "at": 10231200,
+          "length": 2646
+        },
+        {
+          "at": 10628100,
+          "text": "Zmień nogę i ewentualnie stronę podparcia.",
+          "length": 52992
+        },
+        {
+          "at": 10716300,
+          "text": "Na sygnał: osiem wymachów lewą nogą.",
+          "length": 46848
+        },
+        {
+          "at": 10804500,
+          "length": 2646
+        },
+        {
+          "at": 11201400,
+          "text": "Postaw obie stopy.",
+          "length": 24832
+        },
+        {
+          "at": 11267550,
+          "text": "Skręty tułowia. Stań w lekkim rozkroku. Dłonie przy żebrach. Obracaj klatkę piersiową na zmianę w prawo i lewo, wracając do środka. Po osiem na stronę.",
+          "length": 191034
+        },
+        {
+          "at": 11554200,
+          "length": 2646
+        },
+        {
+          "at": 12259800,
+          "text": "Wróć do środka.",
+          "length": 21760
+        },
+        {
+          "at": 12325950,
+          "text": "Krążenia barków i sięganie w przód. Dłonie przy udach. Unieś barki, przesuń w przód, opuść i cofnij. Osiem kół. Potem osiem w tył i osiem sięgnięć.",
+          "length": 190580
+        },
+        {
+          "at": 12634650,
+          "length": 2646
+        },
+        {
+          "at": 12899250,
+          "text": "Na sygnał: teraz krążenia w tył.",
+          "length": 42240
+        },
+        {
+          "at": 12987450,
+          "length": 2646
+        },
+        {
+          "at": 13163850,
+          "text": "Na sygnał: wyciągnij ręce na wysokość barków. Sięgaj dłońmi w przód i cofaj.",
+          "length": 98048
+        },
+        {
+          "at": 13340250,
+          "length": 2646
+        },
+        {
+          "at": 13781250,
+          "text": "Opuść ręce.",
+          "length": 19200
+        },
+        {
+          "at": 13825350,
+          "text": "Nadgarstki i palce. Łokcie przy bokach, dłonie wnętrzem w dół. Zginaj i prostuj nadgarstki osiem razy. Potem osiem razy rozsuń i miękko złącz palce.",
+          "length": 185146
+        },
+        {
+          "at": 14112000,
+          "length": 2646
+        },
+        {
+          "at": 14332500,
+          "text": "Na sygnał: rozsuń i złącz palce. Nie zaciskaj pięści.",
+          "length": 71424
+        },
+        {
+          "at": 14464800,
+          "length": 2646
+        },
+        {
+          "at": 14817600,
+          "text": "Opuść ręce.",
+          "length": 19200
+        },
+        {
+          "at": 14861700,
+          "text": "Półprzysiady. Stopy na szerokość bioder. Cofnij biodra, ugnij kolana płytko i płynnie wstań. Całe stopy na podłodze. Dziesięć razy.",
+          "length": 164410
+        },
+        {
+          "at": 15104250,
+          "length": 2646
+        },
+        {
+          "at": 15765750,
+          "text": "Stań swobodnie.",
+          "length": 21504
+        },
+        {
+          "at": 15809850,
+          "text": "Wspięcia na palce. Stopy na szerokość bioder. Unieś obie pięty i spokojnie opuść. Dziesięć razy bez kołysania.",
+          "length": 141882
+        },
+        {
+          "at": 16030350,
+          "length": 2646
+        },
+        {
+          "at": 16559550,
+          "text": "Stań na całych stopach.",
+          "length": 28672
+        },
+        {
+          "at": 16625700,
+          "text": "Zakroki. Cofnij prawą stopę na palce, ugnij lekko obie nogi. Przednia stopa zostaje cała na podłodze. Wyprostuj nogi i dostaw tylną stopę. Zmieniaj nogę po każdym ruchu. Po sześć na stronę.",
+          "length": 236148
+        },
+        {
+          "at": 16978500,
+          "length": 2646
+        },
+        {
+          "at": 18036900,
+          "text": "Stań swobodnie.",
+          "length": 21504
+        },
+        {
+          "at": 18081000,
+          "text": "Przenoszenie ciężaru w bok. Stań szerzej niż biodra. Cofnij lekko biodra. Uginaj na zmianę prawe i lewe kolano, wracając przez środek. Obie stopy na podłodze. Po osiem na stronę.",
+          "length": 224628
+        },
+        {
+          "at": 18411750,
+          "length": 2646
+        },
+        {
+          "at": 19117350,
+          "text": "Wróć do środka.",
+          "length": 21760
+        },
+        {
+          "at": 19183500,
+          "text": "Przerwa. Przejdź się spokojnie i rozluźnij nogi.",
+          "length": 57088
+        },
+        {
+          "at": 19845000,
+          "text": "Praca w pozycji szermierczej. Przyjmij gardę. Płynnie przenoś ciężar lekko w przód i w tył, bez odrywania stóp. Dwadzieścia pięć sekund.",
+          "length": 163898
+        },
+        {
+          "at": 20065500,
+          "length": 2646
+        },
+        {
+          "at": 20616750,
+          "text": "Wyprostuj nogi.",
+          "length": 20736
+        },
+        {
+          "at": 20660850,
+          "text": "Kroki szermiercze w przód i w tył. Z gardy rób dwa kroki w przód i dwa w tył. Powtarzaj płynnie w równym tempie. Czterdzieści sekund.",
+          "length": 161338
+        },
+        {
+          "at": 20925450,
+          "length": 2646
+        },
+        {
+          "at": 21586950,
+          "length": 27904,
+          "text": "Jeszcze dziesięć sekund."
+        },
+        {
+          "at": 21741300,
+          "length": 66150,
+          "text": "Trzy… Dwa… Jeden.",
+          "count": true
+        },
+        {
+          "at": 21807450,
+          "text": "Dokończ sekwencję i wyprostuj nogi.",
+          "length": 44032
+        },
+        {
+          "at": 21895650,
+          "text": "Zmiana tempa kroków. Z gardy jeden wolny krok w przód, drugi szybszy, potem dwa spokojne kroki w tył. Powtarzaj w rytmie. Trzydzieści sekund.",
+          "length": 178688
+        },
+        {
+          "at": 22138200,
+          "length": 2646
+        },
+        {
+          "at": 22579200,
+          "length": 27904,
+          "text": "Jeszcze dziesięć sekund."
+        },
+        {
+          "at": 22733550,
+          "length": 66150,
+          "text": "Trzy… Dwa… Jeden.",
+          "count": true
+        },
+        {
+          "at": 22799700,
+          "text": "Zakończ powrót.",
+          "length": 20480
+        },
+        {
+          "at": 22843800,
+          "text": "Hamowanie po dwóch krokach. Z gardy zrób dwa małe kroki w przód. Skróć drugi, wyhamuj w równowadze i wróć. Dwie próby. Potem dwie z dodatkowym krokiem w tył.",
+          "length": 194164
+        },
+        {
+          "at": 23174550,
+          "length": 2646
+        },
+        {
+          "at": 23417100,
+          "text": "Na sygnał: po zatrzymaniu dołóż krok w tył.",
+          "length": 51200
+        },
+        {
+          "at": 23527350,
+          "length": 2646
+        },
+        {
+          "at": 23880150,
+          "text": "Wróć do gardy.",
+          "length": 19456
+        },
+        {
+          "at": 23946300,
+          "text": "Kontrola dystansu. Z gardy wyobraź sobie, że rywalka podchodzi. Odejdź i odzyskaj dystans krokiem w przód. Następnie odwróć kolejność, krok w przód i odwrót. Powtarzaj płynnie. Trzydzieści sekund.",
+          "length": 241524
+        },
+        {
+          "at": 24255000,
+          "length": 2646
+        },
+        {
+          "at": 24696000,
+          "length": 27904,
+          "text": "Jeszcze dziesięć sekund."
+        },
+        {
+          "at": 24850350,
+          "length": 66150,
+          "text": "Trzy… Dwa… Jeden.",
+          "count": true
+        },
+        {
+          "at": 24916500,
+          "text": "Wróć do gardy.",
+          "length": 19456
+        },
+        {
+          "at": 24982650,
+          "text": "Wypady z pozycji szermierczej. Wyprowadź rękę, zrób wypad i wyhamuj na przedniej nodze. Wróć do gardy. Pierwszy spokojnie, drugi nieco szybciej.",
+          "length": 174394
+        },
+        {
+          "at": 25225200,
+          "length": 2646
+        },
+        {
+          "at": 25401600,
+          "text": "Rozluźnij nogi i przygotuj drugą próbę.",
+          "length": 46848
+        },
+        {
+          "at": 25489800,
+          "text": "Na sygnał: drugi wypad, nieco szybciej.",
+          "length": 49152
+        },
+        {
+          "at": 25578000,
+          "length": 2646
+        },
+        {
+          "at": 25754400,
+          "text": "Wróć do gardy.",
+          "length": 19456
+        },
+        {
+          "at": 25820550,
+          "text": "Przerwa. Przejdź się spokojnie i rozluźnij nogi.",
+          "length": 57088
+        },
+        {
+          "at": 26482050,
+          "text": "Wypady po kroku w przód. Krótki krok, wypad z wyprowadzeniem ręki, powrót do gardy i krok w tył. Zrób dwie próby na osobne sygnały.",
+          "length": 165632
+        },
+        {
+          "at": 26768700,
+          "length": 2646
+        },
+        {
+          "at": 26967150,
+          "text": "Rozluźnij nogi.",
+          "length": 21248
+        },
+        {
+          "at": 27077400,
+          "text": "Na sygnał: druga próba.",
+          "length": 31232
+        },
+        {
+          "at": 27143550,
+          "length": 2646
+        },
+        {
+          "at": 27342000,
+          "text": "Wróć do gardy.",
+          "length": 19456
+        },
+        {
+          "at": 27408150,
+          "text": "Przyspieszenia w pozycji szermierczej. Dwa szybkie kroki w przód, skróć drugi i wyhamuj. Wróć dwoma spokojnymi krokami w tył. Dwie próby na osobne sygnały.",
+          "length": 192570
+        },
+        {
+          "at": 27694800,
+          "length": 2646
+        },
+        {
+          "at": 27871200,
+          "text": "Rozluźnij nogi.",
+          "length": 21248
+        },
+        {
+          "at": 27959400,
+          "text": "Na sygnał: druga próba, nieco szybciej.",
+          "length": 50688
+        },
+        {
+          "at": 28047600,
+          "length": 2646
+        },
+        {
+          "at": 28224000,
+          "text": "Zakończ powrót.",
+          "length": 20480
+        },
+        {
+          "at": 28268100,
+          "text": "Weź szpadę. Masz pół minuty na przygotowanie.",
+          "length": 53504
+        },
+        {
+          "at": 28983104,
+          "text": "Wyprost ręki ze szpadą. Trzymaj szpadę lekko, ale pewnie. Dopasuj siłę chwytu do akcji. Nie usztywniaj nadgarstka. Prostuj rękę bez unoszenia barku i wracaj do gardy. Osiem razy.",
+          "length": 220788
+        },
+        {
+          "at": 29313854,
+          "length": 2646
+        },
+        {
+          "at": 29843054,
+          "text": "Wróć do gardy.",
+          "length": 19456
+        },
+        {
+          "at": 29909204,
+          "text": "Prowadzenie sztychu palcami. Wybierz dwie bliskie wysokości w powietrzu. Skieruj sztych lekko wyżej, niżej i wróć na środek. Sześć razy, pracując palcami.",
+          "length": 188218
+        },
+        {
+          "at": 30173804,
+          "length": 2646
+        },
+        {
+          "at": 30703004,
+          "text": "Wróć do gardy.",
+          "length": 19456
+        },
+        {
+          "at": 30769154,
+          "text": "Krok z wyprostem ręki. Z gardy połącz mały krok w przód z wyprostem ręki ze szpadą. Wróć do gardy i odejdź krok. Powtórz sześć razy.",
+          "length": 163898
+        },
+        {
+          "at": 31055804,
+          "length": 2646
+        },
+        {
+          "at": 31717304,
+          "text": "Wróć do gardy.",
+          "length": 19456
+        },
+        {
+          "at": 31783454,
+          "text": "Zasłona i odpowiedź. Wyobraź sobie natarcie na znaną linię. Wykonaj zasłonę ustaloną z trenerem, odpowiedz wyprostem ręki i wróć do gardy. Sześć razy, małym ruchem.",
+          "length": 201274
+        },
+        {
+          "at": 32070104,
+          "length": 2646
+        },
+        {
+          "at": 32731604,
+          "text": "Wróć do gardy.",
+          "length": 19456
+        },
+        {
+          "at": 32797754,
+          "text": "Krok próbny i kontrola dystansu. Z gardy zrób mały krok. Wyobraź sobie, że rywalka się cofa. Odzyskaj dystans małym krokiem bez ataku. Wróć. Trzy razy. Potem trzy z odejściem.",
+          "length": 225140
+        },
+        {
+          "at": 33128504,
+          "length": 2646
+        },
+        {
+          "at": 33326954,
+          "text": "Na sygnał: teraz rywalka podchodzi. Po kroku próbnym odejdź i ustaw rękę na jej linię.",
+          "length": 103936
+        },
+        {
+          "at": 33525404,
+          "length": 2646
+        },
+        {
+          "at": 33922304,
+          "text": "Wróć na miejsce.",
+          "length": 21504
+        },
+        {
+          "at": 33988454,
+          "text": "Wypady ze szpadą. Wyobraź sobie odsłoniętą linię. Poprowadź sztych w jej kierunku, wykonaj zdecydowany wypad, wyhamuj i wróć do gardy. Dwie próby na osobne sygnały.",
+          "length": 199482
+        },
+        {
+          "at": 34275104,
+          "length": 2646
+        },
+        {
+          "at": 34451504,
+          "text": "Rozluźnij nogi, przygotuj drugą próbę.",
+          "length": 46080
+        },
+        {
+          "at": 34561754,
+          "text": "Na sygnał: drugi wypad w rytmie walki.",
+          "length": 51200
+        },
+        {
+          "at": 34672004,
+          "length": 2646
+        },
+        {
+          "at": 34848404,
+          "text": "Wróć do gardy.",
+          "length": 19456
+        },
+        {
+          "at": 34914554,
+          "text": "Koniec pracy ze szpadą. Jeśli nie masz sparingu, odłóż szpadę i słuchaj dalej.",
+          "length": 92672
+        },
+        {
+          "at": 35113004,
+          "text": "Jeśli masz sparing, sprawdź, jak rywalka odpowie na twój pierwszy krok. Dwie wymiany bez liczenia trafień.",
+          "length": 128512
+        },
+        {
+          "at": 35377604,
+          "text": "Jeśli idziesz na sparing, tu kończymy część indywidualną.",
+          "length": 64768
+        },
+        {
+          "at": 35576054,
+          "text": "Pierwszy krok i reakcja rywalki. Bez szpady zrób mały krok. Wyobraź sobie, że rywalka skraca dystans. Odejdź i utrzymaj linię ręki. Następnie zareagujesz na jej odwrót.",
+          "length": 210292
+        },
+        {
+          "at": 35884754,
+          "length": 2646
+        },
+        {
+          "at": 35972954,
+          "text": "Na sygnał: teraz się cofa. Odzyskaj dystans krokiem, bez wypadu.",
+          "length": 78336
+        },
+        {
+          "at": 36105254,
+          "length": 2646
+        },
+        {
+          "at": 36325754,
+          "text": "Wróć do gardy.",
+          "length": 19456
+        },
+        {
+          "at": 36391904,
+          "text": "Powrót po stracie. Zrób wydech.",
+          "length": 39680
+        },
+        {
+          "at": 36458054,
+          "text": "Co się stało? Co zrobisz?",
+          "length": 32512
+        },
+        {
+          "at": 36524204,
+          "text": "Jeśli nie wiesz, sprawdź dystans.",
+          "length": 42240
+        },
+        {
+          "at": 36590354,
+          "text": "Gdy prowadzisz, nie spiesz się.",
+          "length": 32768
+        },
+        {
+          "at": 36656504,
+          "text": "Teraz ty. Tracisz trafienie.",
+          "length": 37888
+        },
+        {
+          "at": 36804642,
+          "text": "Wznowienie i powrót do pozycji. Z gardy zrób mały krok w przód, wyhamuj bez ataku. Na kolejny sygnał wróć jednym spokojnym krokiem.",
+          "length": 163130
+        },
+        {
+          "at": 37069242,
+          "length": 2646
+        },
+        {
+          "at": 37135392,
+          "text": "Na sygnał: wróć.",
+          "length": 24832
+        },
+        {
+          "at": 37201542,
+          "length": 2646
+        },
+        {
+          "at": 37333842,
+          "text": "Wyprostuj nogi.",
+          "length": 20736
+        },
+        {
+          "at": 37377942,
+          "text": "Koniec rozgrzewki. Złap swobodny oddech.",
+          "length": 50944
+        },
+        {
+          "at": 37576392,
+          "text": "Przypomnij sobie jedną rzecz, którą chcesz sprawdzić w pierwszej wymianie.",
+          "length": 81408
+        },
+        {
+          "at": 37752792,
+          "length": 66150,
+          "text": "Trzy… Dwa… Jeden.",
+          "count": true
+        },
+        {
+          "at": 37832172,
+          "length": 27392,
+          "text": "Rozgrzewka zakończona."
+        }
+      ],
+      "windows": [
+        {
+          "start": 374850,
+          "end": 5666850,
+          "kind": "move"
+        },
+        {
+          "start": 5997600,
+          "end": 6328350,
+          "kind": "move"
+        },
+        {
+          "start": 6328350,
+          "end": 6659100,
+          "kind": "move"
+        },
+        {
+          "start": 6945750,
+          "end": 7607250,
+          "kind": "move"
+        },
+        {
+          "start": 7938000,
+          "end": 8334900,
+          "kind": "move"
+        },
+        {
+          "start": 8334900,
+          "end": 8731800,
+          "kind": "move"
+        },
+        {
+          "start": 9018450,
+          "end": 9415350,
+          "kind": "move"
+        },
+        {
+          "start": 9415350,
+          "end": 9812250,
+          "kind": "move"
+        },
+        {
+          "start": 10231200,
+          "end": 10628100,
+          "kind": "move"
+        },
+        {
+          "start": 10628100,
+          "end": 10716300,
+          "kind": "change"
+        },
+        {
+          "start": 10716300,
+          "end": 10804500,
+          "kind": "change"
+        },
+        {
+          "start": 10804500,
+          "end": 11201400,
+          "kind": "move"
+        },
+        {
+          "start": 11554200,
+          "end": 12259800,
+          "kind": "move"
+        },
+        {
+          "start": 12634650,
+          "end": 12987450,
+          "kind": "move"
+        },
+        {
+          "start": 12987450,
+          "end": 13340250,
+          "kind": "move"
+        },
+        {
+          "start": 13340250,
+          "end": 13781250,
+          "kind": "move"
+        },
+        {
+          "start": 14112000,
+          "end": 14464800,
+          "kind": "move"
+        },
+        {
+          "start": 14464800,
+          "end": 14817600,
+          "kind": "move"
+        },
+        {
+          "start": 15104250,
+          "end": 15765750,
+          "kind": "move"
+        },
+        {
+          "start": 16030350,
+          "end": 16559550,
+          "kind": "move"
+        },
+        {
+          "start": 16978500,
+          "end": 18036900,
+          "kind": "move"
+        },
+        {
+          "start": 18411750,
+          "end": 19117350,
+          "kind": "move"
+        },
+        {
+          "kind": "rest",
+          "start": 19183500,
+          "end": 19845000
+        },
+        {
+          "start": 20065500,
+          "end": 20616750,
+          "kind": "move"
+        },
+        {
+          "start": 20925450,
+          "end": 21807450,
+          "kind": "move"
+        },
+        {
+          "start": 22138200,
+          "end": 22799700,
+          "kind": "move"
+        },
+        {
+          "start": 23174550,
+          "end": 23527350,
+          "kind": "move"
+        },
+        {
+          "start": 23527350,
+          "end": 23880150,
+          "kind": "move"
+        },
+        {
+          "start": 24255000,
+          "end": 24916500,
+          "kind": "move"
+        },
+        {
+          "start": 25225200,
+          "end": 25401600,
+          "kind": "move"
+        },
+        {
+          "start": 25401600,
+          "end": 25578000,
+          "kind": "rest"
+        },
+        {
+          "start": 25578000,
+          "end": 25754400,
+          "kind": "move"
+        },
+        {
+          "kind": "rest",
+          "start": 25820550,
+          "end": 26482050
+        },
+        {
+          "start": 26768700,
+          "end": 26967150,
+          "kind": "move"
+        },
+        {
+          "start": 26967150,
+          "end": 27143550,
+          "kind": "rest"
+        },
+        {
+          "start": 27143550,
+          "end": 27342000,
+          "kind": "move"
+        },
+        {
+          "start": 27694800,
+          "end": 27871200,
+          "kind": "move"
+        },
+        {
+          "start": 27871200,
+          "end": 28047600,
+          "kind": "rest"
+        },
+        {
+          "start": 28047600,
+          "end": 28224000,
+          "kind": "move"
+        },
+        {
+          "start": 28321604,
+          "end": 28983104,
+          "kind": "equipment"
+        },
+        {
+          "start": 29313854,
+          "end": 29843054,
+          "kind": "move"
+        },
+        {
+          "start": 30173804,
+          "end": 30703004,
+          "kind": "move"
+        },
+        {
+          "start": 31055804,
+          "end": 31717304,
+          "kind": "move"
+        },
+        {
+          "start": 32070104,
+          "end": 32731604,
+          "kind": "move"
+        },
+        {
+          "start": 33128504,
+          "end": 33525404,
+          "kind": "move"
+        },
+        {
+          "start": 33525404,
+          "end": 33922304,
+          "kind": "move"
+        },
+        {
+          "start": 34275104,
+          "end": 34451504,
+          "kind": "move"
+        },
+        {
+          "start": 34451504,
+          "end": 34672004,
+          "kind": "rest"
+        },
+        {
+          "start": 34672004,
+          "end": 34848404,
+          "kind": "move"
+        },
+        {
+          "start": 35884754,
+          "end": 36105254,
+          "kind": "move"
+        },
+        {
+          "start": 36105254,
+          "end": 36325754,
+          "kind": "move"
+        },
+        {
+          "kind": "answer",
+          "start": 36694392,
+          "end": 36804642
+        },
+        {
+          "start": 37069242,
+          "end": 37201542,
+          "kind": "move"
+        },
+        {
+          "start": 37201542,
+          "end": 37333842,
+          "kind": "move"
+        }
+      ],
+      "chapters": [
+        {
+          "id": "IN",
+          "start": 0,
+          "end": 220500
+        },
+        {
+          "id": "G07",
+          "start": 220500,
+          "end": 5733000
+        },
+        {
+          "id": "G08",
+          "start": 5733000,
+          "end": 6703200
+        },
+        {
+          "id": "G09",
+          "start": 6703200,
+          "end": 7673400
+        },
+        {
+          "id": "M01",
+          "start": 7673400,
+          "end": 8775900
+        },
+        {
+          "id": "M02",
+          "start": 8775900,
+          "end": 9878400
+        },
+        {
+          "id": "M03",
+          "start": 9878400,
+          "end": 11267550
+        },
+        {
+          "id": "M04",
+          "start": 11267550,
+          "end": 12325950
+        },
+        {
+          "id": "M05",
+          "start": 12325950,
+          "end": 13825350
+        },
+        {
+          "id": "M06",
+          "start": 13825350,
+          "end": 14861700
+        },
+        {
+          "id": "A01",
+          "start": 14861700,
+          "end": 15809850
+        },
+        {
+          "id": "A02",
+          "start": 15809850,
+          "end": 16625700
+        },
+        {
+          "id": "A04",
+          "start": 16625700,
+          "end": 18081000
+        },
+        {
+          "id": "A05",
+          "start": 18081000,
+          "end": 19183500
+        },
+        {
+          "id": "PAU",
+          "start": 19183500,
+          "end": 19845000
+        },
+        {
+          "id": "F01",
+          "start": 19845000,
+          "end": 20660850
+        },
+        {
+          "id": "F02",
+          "start": 20660850,
+          "end": 21895650
+        },
+        {
+          "id": "F03",
+          "start": 21895650,
+          "end": 22843800
+        },
+        {
+          "id": "F06",
+          "start": 22843800,
+          "end": 23946300
+        },
+        {
+          "id": "F07",
+          "start": 23946300,
+          "end": 24982650
+        },
+        {
+          "id": "F04",
+          "start": 24982650,
+          "end": 25820550
+        },
+        {
+          "id": "PAU",
+          "start": 25820550,
+          "end": 26482050
+        },
+        {
+          "id": "F05",
+          "start": 26482050,
+          "end": 27408150
+        },
+        {
+          "id": "F08",
+          "start": 27408150,
+          "end": 28268100
+        },
+        {
+          "id": "PRE",
+          "start": 28268100,
+          "end": 28983104
+        },
+        {
+          "id": "W10",
+          "start": 28983104,
+          "end": 29909204
+        },
+        {
+          "id": "W11",
+          "start": 29909204,
+          "end": 30769154
+        },
+        {
+          "id": "W12",
+          "start": 30769154,
+          "end": 31783454
+        },
+        {
+          "id": "W13",
+          "start": 31783454,
+          "end": 32797754
+        },
+        {
+          "id": "N02",
+          "start": 32797754,
+          "end": 33988454
+        },
+        {
+          "id": "N01",
+          "start": 33988454,
+          "end": 34914554
+        },
+        {
+          "id": "WYB_B",
+          "start": 34914554,
+          "end": 35576054
+        },
+        {
+          "id": "K01",
+          "start": 35576054,
+          "end": 36391904
+        },
+        {
+          "id": "P04",
+          "start": 36391904,
+          "end": 36804642
+        },
+        {
+          "id": "K03",
+          "start": 36804642,
+          "end": 37377942
+        },
+        {
+          "id": "END",
+          "start": 37377942,
+          "end": 37818942
+        }
+      ],
+      "zero": 37818942,
+      "end": 37886024,
+      "fade": 26460,
+      "hold": 37752792,
+      "closing": "Rozgrzewka zakończona."
+    }
+  ]
+}

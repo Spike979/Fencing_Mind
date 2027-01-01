@@ -1,0 +1,317 @@
+{
+  "wersja": "R07.3B-1.0",
+  "sha256_bazy": "90f727d566f015119965e9e51d90857df7945a840c9850ef3d54a472047c50a6",
+  "cele": {
+    "full_weapon": {
+      "kolejność": [
+        "start",
+        "mob",
+        "act",
+        "step",
+        "stop",
+        "fast",
+        "blade"
+      ],
+      "pierwszy_wybór": {
+        "start": "G07",
+        "mob": "M01",
+        "act": "A01",
+        "step": "F02",
+        "stop": "F06",
+        "fast": "F08",
+        "blade": "W12"
+      },
+      "limit": 6,
+      "N02_z_bronią": true,
+      "dodatkowo_zalicza": {}
+    },
+    "short_weapon": {
+      "kolejność": [
+        "start",
+        "mob",
+        "act",
+        "step",
+        "stop",
+        "fast",
+        "blade"
+      ],
+      "pierwszy_wybór": {
+        "start": "T2",
+        "mob": "M01",
+        "act": "P3",
+        "step": "TWO",
+        "stop": "STOP",
+        "fast": "F08",
+        "blade": "W12"
+      },
+      "limit": 6,
+      "N02_z_bronią": true,
+      "dodatkowo_zalicza": {}
+    },
+    "re5": {
+      "kolejność": [
+        "start",
+        "mob",
+        "step",
+        "stop",
+        "fast"
+      ],
+      "pierwszy_wybór": {
+        "start": "G04",
+        "mob": "M01",
+        "step": "TWO",
+        "stop": "STOP",
+        "fast": "F08"
+      },
+      "limit": 0,
+      "N02_z_bronią": false,
+      "dodatkowo_zalicza": {}
+    },
+    "re10": {
+      "kolejność": [
+        "start",
+        "mob",
+        "act",
+        "step",
+        "stop",
+        "fast",
+        "arm"
+      ],
+      "pierwszy_wybór": {
+        "start": "T10",
+        "mob": "M01",
+        "act": "A02",
+        "step": "F02",
+        "stop": "F06",
+        "fast": "F08",
+        "arm": "N03"
+      },
+      "limit": 2,
+      "N02_z_bronią": false,
+      "dodatkowo_zalicza": {
+        "act": [
+          "A02"
+        ]
+      }
+    },
+    "re15": {
+      "kolejność": [
+        "start",
+        "mob",
+        "act",
+        "step",
+        "stop",
+        "fast",
+        "arm"
+      ],
+      "pierwszy_wybór": {
+        "start": "T15",
+        "mob": "M01",
+        "act": "A01",
+        "step": "F02",
+        "stop": "F06",
+        "fast": "F08",
+        "arm": "N03"
+      },
+      "limit": 2,
+      "N02_z_bronią": false,
+      "dodatkowo_zalicza": {
+        "act": [
+          "A02"
+        ]
+      }
+    }
+  },
+  "obszary": {
+    "start": {
+      "etykieta": "Rozgrzanie",
+      "zalicza_jeden_z": [
+        "G07",
+        "T2",
+        "T15",
+        "T10",
+        "G01",
+        "G04"
+      ],
+      "powód": "Zacznij od płynnego ruchu, zanim przyspieszysz."
+    },
+    "mob": {
+      "etykieta": "Ruchomość nóg",
+      "zalicza_jeden_z": [
+        "M01",
+        "M02",
+        "M03"
+      ],
+      "powód": "Przygotuj nogi do zejścia niżej w pozycji szermierczej."
+    },
+    "act": {
+      "etykieta": "Aktywacja nóg",
+      "zalicza_jeden_z": [
+        "A01",
+        "P3",
+        "A04",
+        "SHORT",
+        "A05"
+      ],
+      "powód": "Przećwicz ugięcie nóg i powrót przed pracą na planszy."
+    },
+    "step": {
+      "etykieta": "Kroki szermiercze",
+      "zalicza_jeden_z": [
+        "F02",
+        "TWO"
+      ],
+      "powód": "Złap rytm kroków w przód i w tył."
+    },
+    "stop": {
+      "etykieta": "Hamowanie",
+      "zalicza_jeden_z": [
+        "F06",
+        "STOP"
+      ],
+      "powód": "Po ruchu w przód zatrzymaj się z zachowaniem równowagi."
+    },
+    "fast": {
+      "etykieta": "Szybsza akcja",
+      "zalicza_jeden_z": [
+        "F08",
+        "F04",
+        "F05",
+        "N01"
+      ],
+      "powód": "Po krokach i hamowaniu przejdź do krótkiej szybszej akcji."
+    },
+    "arm": {
+      "etykieta": "Praca ręki z krokiem",
+      "zalicza_jeden_z": [
+        "N03",
+        "W12",
+        "N01"
+      ],
+      "powód": "Połącz wyprost ręki z pracą nóg."
+    },
+    "blade": {
+      "etykieta": "Ręka ze szpadą i krok",
+      "zalicza_jeden_z": [
+        "W12",
+        "N01"
+      ],
+      "powód": "Po wyprostach z miejsca połącz rękę z pracą nóg."
+    }
+  },
+  "cel_wycinek": [],
+  "alias": {
+    "G03": "G08"
+  },
+  "zamiany_czasowe": [
+    [
+      "T2",
+      "T10",
+      "T15",
+      "G07"
+    ],
+    [
+      "P3",
+      "A01"
+    ],
+    [
+      "SHORT",
+      "A04"
+    ],
+    [
+      "TWO",
+      "F02"
+    ],
+    [
+      "PRO",
+      "F03"
+    ],
+    [
+      "STOP",
+      "F06"
+    ]
+  ],
+  "poprzedniki_AND_z_grup_OR": {
+    "F04": [
+      [
+        "F06",
+        "STOP"
+      ]
+    ],
+    "F05": [
+      [
+        "F04"
+      ]
+    ],
+    "F08": [
+      [
+        "F02",
+        "TWO"
+      ],
+      [
+        "F06",
+        "STOP"
+      ]
+    ],
+    "W10": [
+      [
+        "PRE"
+      ]
+    ],
+    "W11": [
+      [
+        "W10"
+      ]
+    ],
+    "W12": [
+      [
+        "W10"
+      ]
+    ],
+    "W13": [
+      [
+        "W10"
+      ]
+    ],
+    "N01": [
+      [
+        "F04"
+      ],
+      [
+        "W10"
+      ],
+      [
+        "N02"
+      ]
+    ]
+  },
+  "szpada": [
+    "W10",
+    "W11",
+    "W12",
+    "W13",
+    "N01"
+  ],
+  "przed_N02_z_bronią": [
+    [
+      "W10"
+    ]
+  ],
+  "przed_W10": [
+    [
+      "PRE"
+    ]
+  ],
+  "serie_F08_max": 1,
+  "karty_max": 3,
+  "kolejność_faz": [
+    "Rozgrzanie",
+    "Mobilizacja",
+    "Aktywacja",
+    "Praca nóg",
+    "Dynamika",
+    "Praca ręki i dystans",
+    "Zakończenie solo"
+  ],
+  "uwaga": "Stosuj razem z wyjątkami i procedurą w raporcie. PRE jest czynnością organizacyjną. Alternatywy pokrycia nie są zamianami dawki."
+}

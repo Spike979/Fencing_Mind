@@ -1,0 +1,25 @@
+FENCING MIND • R07.1 • Dane i biblioteka
+Model zalecany: GPT-6 Sol. Rozumowanie: średnie.
+Wątek: nowy wątek „Fencing Mind • R07–R09” w lokalnym projekcie Fencing Mind, z właściwym katalogiem repozytorium.
+
+Cel
+Zintegruj dane, wejścia do modułu i biblioteki w zatwierdzonym stylu aplikacji.
+
+Materiały
+Odczytaj AGENTS.md i tylko aktualny stan prac związany z modułem. Odszukaj rozpakowany pakiet R07B_v1.0 pod docs lub w dołączonych materiałach. Wiążące są Dane/R07B.json i odpowiednie części Dokumentacja, w tym 01_Funkcje.md §§1–3, 5 i 02_Kreator_i_dane.md §1. Nie ładuj całości PDF, ZIP ani historii. Wybieraj potrzebne pola danych skryptem. Pliki źródłowe służą wyłącznie do porównań. Przy rzeczywistym konflikcie nie nadpisuj nowszej decyzji właściciela.
+
+Zakres
+1. Ustal faktyczny katalog repozytorium, stan Git oraz lokalne instrukcje. Odszukaj moduły, wzorzec graficzny strony głównej i Reakcji ruchowych, routing oraz istniejący mechanizm zapisu. Nie dotykaj cudzych zmian.
+2. Odczytaj Dane/R07B.json programowo. Jeśli jest Python 3, uruchom Testy/sprawdz.py. Bez Pythona sprawdź te same zależności narzędziami projektu, bez dodatkowych instalacji. Nie przepisuj katalogu z PDF. Wprowadź typowany odczyt i sprawdzenie danych, bez wprowadzania przykładowego profilu. Oryginały mają być niemodyfikowalne.
+3. Umieść wejścia do Asystenta w istniejących miejscach, bez nowej stałej zakładki. Pokaż siedem programów, szczegóły i dodatkowe ćwiczenia, cel, czas, pełny opis ruchu i filtry. Dodaj czytelne karty 18 myśli i trzech domyślnych z oboma opisami. Kody są wyłącznie techniczne. Brak tarczy i pracy lustrzanej.
+4. Na tym etapie wystarczy podgląd danych. Nie dodawaj martwych przycisków, drugiego silnika, generatora audio ani jeszcze edycji. Nie podpinaj fikcyjnych sesji.
+
+Ograniczenia
+Pracuj tylko nad R07.1. Zachowaj zatwierdzony wygląd, inne moduły, prywatne dane, ćwiczenia, teksty i technologię. Bez innych głosów, płatnych usług, publicznej dystrybucji, push i zmian zapory. Nie wykonuj ponownie audytu naukowego ani zaliczonych eksperymentów R06.
+
+Odbiór i wymagane testy
+Przyjmij, jeśli wszystkie nazwy, liczby i chronologia odpowiadają danym, a wejście, biblioteka i widok telefonu działają bez regresji.
+W Testy/Odbior.csv wybierz wiersze z etapem R07.1, od D01 do D07. Wykonaj dostępne testy, użyj izolowanych danych i zachowaj wyniki. Przestrzegaj wymaganych kontroli repozytorium. Ogranicz dodatkowe przebiegi do zmienionej funkcji. Nie uznawaj symulacji za pomiar telefonu.
+
+Raport
+Wykonaj dostępne prace teraz. Krótko podaj zmienione pliki, testy według ID, wynik i dowód, błędy lub blokady, niewykonane próby i stan gotowości. Uzupełnij dokumenty wymagane przez AGENTS.md oraz punkt wznowienia w HANDOFF.md, jeśli jest stosowany. Zakończ na tym etapie.

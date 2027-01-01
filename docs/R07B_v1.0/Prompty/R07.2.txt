@@ -1,0 +1,25 @@
+FENCING MIND • R07.2 • Kreator, plan mentalny i zapis
+Model zalecany: GPT-6 Sol. Rozumowanie: wysokie.
+Wątek: kontynuacja wątku R07.1 po przyjęciu danych.
+
+Cel
+Wprowadź edycję i przenośny zapis planów bez naruszania fabrycznej wersji.
+
+Materiały
+Odczytaj AGENTS.md i tylko aktualny stan prac związany z modułem. Odszukaj rozpakowany pakiet R07B_v1.0 pod docs lub w dołączonych materiałach. Wiążące są Dane/R07B.json i odpowiednie części Dokumentacja, w tym 02_Kreator_i_dane.md oraz 01_Funkcje.md §§4–5. Nie ładuj całości PDF, ZIP ani historii. Wybieraj potrzebne pola danych skryptem. Pliki źródłowe służą wyłącznie do porównań. Przy rzeczywistym konflikcie nie nadpisuj nowszej decyzji właściciela.
+
+Zakres
+1. Rozwiń bibliotekę R07.1 o kopie, własne ćwiczenia, powtórzenia, przerwy, warunki sprzętowe i zmianę kolejności bez wymogu przeciągania. Zastosuj stabilne identyfikatory wystąpień i blokadę po edycji. Zapisuj lokalnie wiele zestawów.
+2. Zaimplementuj dopasowanie czasu, kontrprzykłady i ochronę obciążeń według dokumentu 02. Zachowaj szablony 29:40 i 21:15, niezależne dogrzewanie i mental, opcję ostatniego sparingu albo dwa zadania solo. Użyj danych kontrolnych Testy/Wektory.json. Nie dodawaj sekund poprzez nowe szybkie ruchy.
+3. Dodaj „Mój plan”. Domyślnie trzy pełne zatwierdzone myśli. Umożliwiaj wybór, zmianę kolejności ról z kontekstem we własnej kopii, tworzenie własnych, ulubione, przywracanie. Powraca główna myśl o przebiegu walki. Lekcja po stracie jest niezależna. Nie losuj. Nie pytaj przed każdym startem.
+4. Zintegruj z istniejącą kopią profilu zgodnie z Dane/Kopia.schema.json, m.in. migawki, ustawienia, wersjonowanie i odrzucanie niepoprawnego importu. Testuj w profilu izolowanym z Testy/Kopia_przyklad.json. Pozostaw kontrakt do późniejszego odsłuchu i pomiaru, nie uruchamiaj jeszcze R08.
+
+Ograniczenia
+Pracuj tylko nad R07.2. Zachowaj zatwierdzony wygląd, inne moduły, prywatne dane, ćwiczenia, teksty i technologię. Bez innych głosów, płatnych usług, publicznej dystrybucji, push i zmian zapory. Nie wykonuj ponownie audytu naukowego ani zaliczonych eksperymentów R06.
+
+Odbiór i wymagane testy
+Przyjmij, jeśli kopia przetrwa restart i import, anulowanie nie zmieni wzorca, a niewykonalne budżety mają jawną odpowiedź.
+W Testy/Odbior.csv wybierz wiersze z etapem R07.2, od K01 do K12. Wykonaj dostępne testy, użyj izolowanych danych i zachowaj wyniki. Przestrzegaj wymaganych kontroli repozytorium. Ogranicz dodatkowe przebiegi do zmienionej funkcji. Nie uznawaj symulacji za pomiar telefonu.
+
+Raport
+Wykonaj dostępne prace teraz. Krótko podaj zmienione pliki, testy według ID, wynik i dowód, błędy lub blokady, niewykonane próby i stan gotowości. Uzupełnij dokumenty wymagane przez AGENTS.md oraz punkt wznowienia w HANDOFF.md, jeśli jest stosowany. Zakończ na tym etapie.

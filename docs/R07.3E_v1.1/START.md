@@ -1,0 +1,10 @@
+# Fencing Mind • R07.3E.2A • pakiet v1.1 • 30.12.2026
+
+Ta wersja zastępuje v1.0 jako specyfikacja do wdrożenia po decyzji właściciela. Nie zmieniono aplikacji. Zacznij od R07_3E_Progi_v1.1.html, następnie przeczytaj R07_3E_Audyt_v1.1.html. Oba pliki można otworzyć offline. Linki do badań wymagają internetu.
+
+- Metodyka i tabela reguł zawierają kontrakt oceny, a rejestr progów rozstrzyga wartości liczbowe. Plik Progi CSV odpowiada tabeli w HTML. Ruch K01 lub K03 i reguła o takim samym symbolu są różnymi obiektami.
+- Mapa, Sumy i dane.json zawierają odniesienia do 48 rekordów i 5 programów. W Sumy wszystkie liczby są w sekundach. Mapa podaje wartości na wykonanie, ¹ jest sumą w obrębie porównywalnego skryptu, D* dotyczy N02 ze szpadą. CSV mają separator średnik i kodowanie UTF-8 z BOM.
+- Testy obejmują 90 scenariuszy T i 45 prób R. E.3 wymaga odbioru w aplikacji. Nie sumuj 135 wierszy z asercjami symulatora.
+- W rozpakowanym katalogu uruchom python -B testy.py porownanie.json (Python 3.10+ bez instalacji bibliotek). Porównaj sparsowany JSON z wyniki.json. Nie używaj pliku źródłowego jako ścieżki wyjścia. Model w symulacja.py przyjmuje znormalizowane ID, odrębne kroki odpoczynku i przykładowe własne wpisy. W assertions każdy wiersz podaje nazwę próby, wynik uzyskany i oczekiwany. W base brak licznika rozpoznanego wzorca oznacza zero. Pole start oznacza możliwość wykonania po uzyskaniu wymaganych zgód, nie ich automatyczne udzielenie.
+- Model jest narzędziem testowym, a nie walidatorem rzeczywistego importu. Nie wykonuje UI, transakcji bazy, zgód użytkownika ani odtwarzania. Własne kopie w modelu zachowują semantykę źródła. Edycja dowolnych segmentów, pełny graf zależności po migracji, nieznane wersje, sterowanie w czasie sesji, formalna kontrola blokad i dopasowanie czasu wymagają osobnych testów E.3. Symulator używa ostrożnego podglądu przy dowolnym ostrzeżeniu automatu, pełna implementacja porównuje przed i po według A02.
+- Prompt wdrożeniowy jest w R07_3E_3_Prompt_v1.1.md. Nie używaj starego promptu. SHA256SUMS.txt obejmuje wszystkie pliki poza sobą. Brak plików aplikacji i danych użytkownika.

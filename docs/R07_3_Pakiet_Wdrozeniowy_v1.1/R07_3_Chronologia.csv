@@ -1,0 +1,114 @@
+﻿program;krok;ID;nazwa;od_s;do_s;czas_s;okno ruchu s;dawka;ze szpadą
+Pełna rozgrzewka – około 30 minut;1;IN;Pełna rozgrzewka;0;10;10;0;;False
+Pełna rozgrzewka – około 30 minut;2;G07;Trucht;10;260;250;240;240 s;False
+Pełna rozgrzewka – około 30 minut;3;G08;Krok odstawno-dostawny w bok;260;304;44;30;15 s w prawo + 15 s w lewo;False
+Pełna rozgrzewka – około 30 minut;4;G09;Trucht z unoszeniem kolan;304;348;44;30;30 s;False
+Pełna rozgrzewka – około 30 minut;5;M01;Mobilizacja stawu skokowego w wykroku;348;398;50;36;Po 6 na każdą nogę;False
+Pełna rozgrzewka – około 30 minut;6;M02;Otwieranie bioder;398;448;50;36;Po 6 na każdą nogę;False
+Pełna rozgrzewka – około 30 minut;7;M03;Wymachy nóg w przód i w tył;448;511;63;36;Po 8 na każdą nogę;False
+Pełna rozgrzewka – około 30 minut;8;M04;Skręty tułowia;511;559;48;32;Po 8 w każdą stronę;False
+Pełna rozgrzewka – około 30 minut;9;M05;Krążenia barków i sięganie w przód;559;627;68;52;8 w przód + 8 w tył + 8 sięgnięć;False
+Pełna rozgrzewka – około 30 minut;10;M06;Zginanie nadgarstków i rozkładanie palców;627;674;47;32;8 zgięć i wyprostów + 8 otwarć dłoni;False
+Pełna rozgrzewka – około 30 minut;11;A01;Półprzysiady;674;717;43;30;10 powtórzeń;False
+Pełna rozgrzewka – około 30 minut;12;A02;Wspięcia na palce;717;754;37;24;10 powtórzeń;False
+Pełna rozgrzewka – około 30 minut;13;A04;Zakroki;754;820;66;48;Po 6 na każdą nogę;False
+Pełna rozgrzewka – około 30 minut;14;A05;Przenoszenie ciężaru w bok;820;870;50;32;Po 8 na każdą stronę;False
+Pełna rozgrzewka – około 30 minut;15;PAU;Przerwa;870;900;30;0;;False
+Pełna rozgrzewka – około 30 minut;16;F01;Praca w pozycji szermierczej;900;937;37;25;25 s;False
+Pełna rozgrzewka – około 30 minut;17;F02;Kroki szermiercze w przód i w tył;937;993;56;40;40 s;False
+Pełna rozgrzewka – około 30 minut;18;F03;Zmiana tempa kroków;993;1036;43;30;30 s;False
+Pełna rozgrzewka – około 30 minut;19;F06;Hamowanie po dwóch krokach;1036;1086;50;32;4 próby (ostatnie 2 z odwrotem);False
+Pełna rozgrzewka – około 30 minut;20;F07;Kontrola dystansu;1086;1133;47;30;30 s;False
+Pełna rozgrzewka – około 30 minut;21;F04;Wypady z pozycji szermierczej;1133;1171;38;16;2 wypady;False
+Pełna rozgrzewka – około 30 minut;22;PAU;Przerwa;1171;1201;30;0;;False
+Pełna rozgrzewka – około 30 minut;23;F05;Wypady po kroku w przód;1201;1243;42;18;2 wypady;False
+Pełna rozgrzewka – około 30 minut;24;F08;Przyspieszenia w pozycji szermierczej;1243;1282;39;16;2 szybkie próby;False
+Pełna rozgrzewka – około 30 minut;25;PRE;Przygotowanie szpady;1282;1317;35;0;;False
+Pełna rozgrzewka – około 30 minut;26;W10;Wyprost ręki ze szpadą;1317;1359;42;24;8 wyprostów;True
+Pełna rozgrzewka – około 30 minut;27;W11;Prowadzenie sztychu palcami;1359;1398;39;24;6 cykli góra–dół;True
+Pełna rozgrzewka – około 30 minut;28;W12;Krok z wyprostem ręki;1398;1444;46;30;6 prób;True
+Pełna rozgrzewka – około 30 minut;29;W13;Zasłona i odpowiedź;1444;1490;46;30;6 prób;True
+Pełna rozgrzewka – około 30 minut;30;N02;Krok próbny i kontrola dystansu;1490;1544;54;36;6 prób (3 + 3);True
+Pełna rozgrzewka – około 30 minut;31;N01;Wypady ze szpadą;1544;1586;42;16;2 wypady;True
+Pełna rozgrzewka – około 30 minut;32;WYB_B;Zakończenie indywidualne lub sparing;1586;1616;30;0;;False
+Pełna rozgrzewka – około 30 minut;33;K01;Pierwszy krok i reakcja rywalki;1616;1653;37;20;2 sytuacje, bez wypadu;False
+Pełna rozgrzewka – około 30 minut;34;P04;Powrót po stracie;1653;1673;20;0;;False
+Pełna rozgrzewka – około 30 minut;35;K03;Wznowienie i powrót do pozycji;1673;1699;26;12;1 spokojna sekwencja;False
+Pełna rozgrzewka – około 30 minut;36;END;Koniec rozgrzewki;1699;1719;20;0;;False
+Skrócona rozgrzewka – około 20 minut;1;IS;Skrócona rozgrzewka;0;10;10;0;;False
+Skrócona rozgrzewka – około 20 minut;2;T2;Trucht;10;140;130;120;120 s;False
+Skrócona rozgrzewka – około 20 minut;3;G08;Krok odstawno-dostawny w bok;140;184;44;30;15 s w prawo + 15 s w lewo;False
+Skrócona rozgrzewka – około 20 minut;4;G09;Trucht z unoszeniem kolan;184;228;44;30;30 s;False
+Skrócona rozgrzewka – około 20 minut;5;M01;Mobilizacja stawu skokowego w wykroku;228;278;50;36;Po 6 na każdą nogę;False
+Skrócona rozgrzewka – około 20 minut;6;M02;Otwieranie bioder;278;328;50;36;Po 6 na każdą nogę;False
+Skrócona rozgrzewka – około 20 minut;7;K3;Krążenia barków;328;374;46;32;8 w przód + 8 w tył;False
+Skrócona rozgrzewka – około 20 minut;8;M06;Zginanie nadgarstków i rozkładanie palców;374;421;47;32;8 zgięć i wyprostów + 8 otwarć dłoni;False
+Skrócona rozgrzewka – około 20 minut;9;P3;Półprzysiady;421;457;36;24;8 powtórzeń;False
+Skrócona rozgrzewka – około 20 minut;10;A02;Wspięcia na palce;457;494;37;24;10 powtórzeń;False
+Skrócona rozgrzewka – około 20 minut;11;SHORT;Zakroki;494;544;50;32;Po 4 na każdą nogę;False
+Skrócona rozgrzewka – około 20 minut;12;F01;Praca w pozycji szermierczej;544;581;37;25;25 s;False
+Skrócona rozgrzewka – około 20 minut;13;TWO;Kroki szermiercze w przód i w tył;581;626;45;30;30 s;False
+Skrócona rozgrzewka – około 20 minut;14;PRO;Zmiana tempa kroków;626;659;33;20;20 s;False
+Skrócona rozgrzewka – około 20 minut;15;STOP;Hamowanie po dwóch krokach;659;699;40;24;3 próby (ostatnia z odwrotem);False
+Skrócona rozgrzewka – około 20 minut;16;F04;Wypady z pozycji szermierczej;699;737;38;16;2 wypady;False
+Skrócona rozgrzewka – około 20 minut;17;PAU;Przerwa;737;767;30;0;;False
+Skrócona rozgrzewka – około 20 minut;18;F05;Wypady po kroku w przód;767;809;42;18;2 wypady;False
+Skrócona rozgrzewka – około 20 minut;19;F08;Przyspieszenia w pozycji szermierczej;809;848;39;16;2 szybkie próby;False
+Skrócona rozgrzewka – około 20 minut;20;PRE;Przygotowanie szpady;848;883;35;0;;False
+Skrócona rozgrzewka – około 20 minut;21;W10;Wyprost ręki ze szpadą;883;925;42;24;8 wyprostów;True
+Skrócona rozgrzewka – około 20 minut;22;W12;Krok z wyprostem ręki;925;971;46;30;6 prób;True
+Skrócona rozgrzewka – około 20 minut;23;N02;Krok próbny i kontrola dystansu;971;1025;54;36;6 prób (3 + 3);True
+Skrócona rozgrzewka – około 20 minut;24;N01;Wypady ze szpadą;1025;1067;42;16;2 wypady;True
+Skrócona rozgrzewka – około 20 minut;25;WYB_B;Zakończenie indywidualne lub sparing;1067;1097;30;0;;False
+Skrócona rozgrzewka – około 20 minut;26;K01;Pierwszy krok i reakcja rywalki;1097;1134;37;20;2 sytuacje, bez wypadu;False
+Skrócona rozgrzewka – około 20 minut;27;P04;Powrót po stracie;1134;1154;20;0;;False
+Skrócona rozgrzewka – około 20 minut;28;K03;Wznowienie i powrót do pozycji;1154;1180;26;12;1 spokojna sekwencja;False
+Skrócona rozgrzewka – około 20 minut;29;END;Koniec rozgrzewki;1180;1200;20;0;;False
+Dogrzanie na 5 minut;1;INR;Dogrzanie;0;10;10;0;;False
+Dogrzanie na 5 minut;2;G04;Trucht w miejscu;10;70;60;50;50 s;False
+Dogrzanie na 5 minut;3;G08;Krok odstawno-dostawny w bok;70;114;44;30;15 s w prawo + 15 s w lewo;False
+Dogrzanie na 5 minut;4;M01;Mobilizacja stawu skokowego w wykroku;114;164;50;36;Po 6 na każdą nogę;False
+Dogrzanie na 5 minut;5;TWO;Kroki szermiercze w przód i w tył;164;209;45;30;30 s;False
+Dogrzanie na 5 minut;6;STOP;Hamowanie po dwóch krokach;209;249;40;24;3 próby (ostatnia z odwrotem);False
+Dogrzanie na 5 minut;7;F08;Przyspieszenia w pozycji szermierczej;249;288;39;16;2 szybkie próby;False
+Dogrzanie na 5 minut;8;FIN;Koniec dogrzania;288;298;10;0;;False
+Dogrzanie na 10 minut;1;INR;Dogrzanie;0;10;10;0;;False
+Dogrzanie na 10 minut;2;T10;Trucht;10;155;145;135;135 s;False
+Dogrzanie na 10 minut;3;M01;Mobilizacja stawu skokowego w wykroku;155;205;50;36;Po 6 na każdą nogę;False
+Dogrzanie na 10 minut;4;M05;Krążenia barków i sięganie w przód;205;273;68;52;8 w przód + 8 w tył + 8 sięgnięć;False
+Dogrzanie na 10 minut;5;A02;Wspięcia na palce;273;310;37;24;10 powtórzeń;False
+Dogrzanie na 10 minut;6;F01;Praca w pozycji szermierczej;310;347;37;25;25 s;False
+Dogrzanie na 10 minut;7;F02;Kroki szermiercze w przód i w tył;347;403;56;40;40 s;False
+Dogrzanie na 10 minut;8;F06;Hamowanie po dwóch krokach;403;453;50;32;4 próby (ostatnie 2 z odwrotem);False
+Dogrzanie na 10 minut;9;F04;Wypady z pozycji szermierczej;453;491;38;16;2 wypady;False
+Dogrzanie na 10 minut;10;F08;Przyspieszenia w pozycji szermierczej;491;530;39;16;2 szybkie próby;False
+Dogrzanie na 10 minut;11;N03;Wyprost ręki z miejsca i z krokiem bez szpady;530;589;59;42;6 z miejsca + 6 z krokiem;False
+Dogrzanie na 10 minut;12;FIN;Koniec dogrzania;589;599;10;0;;False
+Dogrzanie na 15 minut;1;INR;Dogrzanie;0;10;10;0;;False
+Dogrzanie na 15 minut;2;T15;Trucht;10;230;220;210;210 s;False
+Dogrzanie na 15 minut;3;M01;Mobilizacja stawu skokowego w wykroku;230;280;50;36;Po 6 na każdą nogę;False
+Dogrzanie na 15 minut;4;M02;Otwieranie bioder;280;330;50;36;Po 6 na każdą nogę;False
+Dogrzanie na 15 minut;5;M05;Krążenia barków i sięganie w przód;330;398;68;52;8 w przód + 8 w tył + 8 sięgnięć;False
+Dogrzanie na 15 minut;6;M06;Zginanie nadgarstków i rozkładanie palców;398;445;47;32;8 zgięć i wyprostów + 8 otwarć dłoni;False
+Dogrzanie na 15 minut;7;A01;Półprzysiady;445;488;43;30;10 powtórzeń;False
+Dogrzanie na 15 minut;8;A02;Wspięcia na palce;488;525;37;24;10 powtórzeń;False
+Dogrzanie na 15 minut;9;F01;Praca w pozycji szermierczej;525;562;37;25;25 s;False
+Dogrzanie na 15 minut;10;F02;Kroki szermiercze w przód i w tył;562;618;56;40;40 s;False
+Dogrzanie na 15 minut;11;F06;Hamowanie po dwóch krokach;618;668;50;32;4 próby (ostatnie 2 z odwrotem);False
+Dogrzanie na 15 minut;12;F04;Wypady z pozycji szermierczej;668;706;38;16;2 wypady;False
+Dogrzanie na 15 minut;13;PAU;Przerwa;706;736;30;0;;False
+Dogrzanie na 15 minut;14;F08;Przyspieszenia w pozycji szermierczej;736;775;39;16;2 szybkie próby;False
+Dogrzanie na 15 minut;15;N03;Wyprost ręki z miejsca i z krokiem bez szpady;775;834;59;42;6 z miejsca + 6 z krokiem;False
+Dogrzanie na 15 minut;16;N02;Krok próbny i kontrola dystansu;834;888;54;36;6 prób (3 + 3);False
+Dogrzanie na 15 minut;17;FIN;Koniec dogrzania;888;898;10;0;;False
+Mental przed walką;1;P01;Spokojny oddech;0;20;20;0;;False
+Mental przed walką;2;P02;Początek bez presji;20;45;25;0;;False
+Mental przed walką;3;P03;Pierwsza akcja;45;85;40;0;;False
+Mental przed walką;4;P04;Powrót po stracie;85;105;20;0;;False
+Mental przed walką;5;P06;Gra z przewagą;105;145;40;0;;False
+Mental przed walką;6;P05;Gotowość do walki;145;180;35;0;;False
+Mental po stracie trafienia;1;L0;Mental po stracie trafienia;0;18;18;0;;False
+Mental po stracie trafienia;2;L1;Pierwsze trafienie dla rywalki;18;44;26;0;;False
+Mental po stracie trafienia;3;L2;Nadal prowadzisz;44;67;23;0;;False
+Mental po stracie trafienia;4;L3;Nie wiesz, co się stało;67;88;21;0;;False
+Mental po stracie trafienia;5;L4;Na planszy;88;100;12;0;;False

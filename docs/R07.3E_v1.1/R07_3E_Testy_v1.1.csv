@@ -1,0 +1,136 @@
+﻿ID;Reguły;Dane i operacja;Oczekiwany rezultat;Weryfikacja
+T001;D05;G07 → Dodaj G07 → Anuluj, Wstecz, Escape (osobne próby);Pytanie o drugi raz, 8:00 ruchu i 8:20 razem. Po rezygnacji jedno UID i 4:10, bez historii zmiany.;Do wykonania w E.3
+T002;D05 E03;G07 → ponów → akceptuj → zapisz → Cofnij w edycji;Dwa UID, 480 s biegu, 500 s planu, jedno pytanie za powtórzenie. Cofnięcie w roboczej kopii przywraca 250 s.;Do wykonania w E.3
+T003;D05 E04;G07 → T2 z ulubionych → potwierdź;6:00 biegu, 6:20 razem. To ten sam ruch mimo dawki. Na 360 s bez E04.;Do wykonania w E.3
+T004;D05 E03 E02;Dwa G07 → trzeci → czwarty;Dwa kolejne pytania. Po zgodach 16:00 biegu i 16:40 planu. Ostrzeżenie E02 i przegląd E04, bez zakazu.;Do wykonania w E.3
+T005;D05;A01 + P3, następnie M01 × 2;Pytania odpowiednio o 18 półprzysiadów oraz po 12 na nogę, 24 razem. Nie przedstawiaj jako sekundy.;Do wykonania w E.3
+T006;D05;Dwa własne identyczne ruchy pod innymi nazwami i UID, ten sam wzorzec wykonania;Przed dodaniem komunikat o powtórzeniu. Po zgodzie obie dawki liczone. Nie usuwaj pierwszego.;Do wykonania w E.3
+T007;D05;Dwie identyczne nazwy, inna potwierdzona technika i inne źródło;Brak fałszywego pytania o duplikat wyłącznie po tytule. Nadal E09/E10.;Do wykonania w E.3
+T008;D05;G07 + M01, zaznacz T2 + M01 + A01;Dwie osobne zgody na powtórki. Anulowanie jednej pozostawia cały plan. Po obu zgodach jeden zapis i jedno Cofnij.;Do wykonania w E.3
+T009;D06 D04;Dwuklik, przytrzymanie Enter, dotyk i syntetyczne kliknięcie, ponowienie transakcji po opóźnieniu;Jeden efekt. Zdarzenie otwierające okno nie akceptuje go. Druga świadoma próba pyta od nowa.;Do wykonania w E.3
+T010;D04;Dwie karty przeglądarki. A otwiera potwierdzenie, B zmienia dawkę lub sprzęt i zapisuje, A akceptuje;Bez nadpisania B. Nowe obliczenie i osobna akceptacja z aktualnymi liczbami.;Do wykonania w E.3
+T011;D05;Zamień jedyny G07 na T2, potem zamień inny ruch na T10;Pierwsza operacja wyłącznie podgląd zamiany. Druga obejmuje również potwierdzenie powtórzenia.;Do wykonania w E.3
+T012;D05 E05 E07;F02 F06 F08 → 30 s pauzy → drugi F08;Wskaż obecność, pytanie o drugą serię. Po zgodzie cztery próby, wykonanie możliwe.;Do wykonania w E.3
+T013;D05 E03;Stary G03 i G08 o różnych czasach, import i edycja;Zachowaj oba skrypty i czasy. Jeden klucz przy ocenie, bez automatycznego scalenia. Wybór G08 po raz kolejny pyta.;Do wykonania w E.3
+T014;D05;W10 i W12, M07 i A02, F03 i F09, K3 i M05;Cztery odrębne pary technik. Żadna nie powoduje D05. Porównaj E09 i E10.;Do wykonania w E.3
+T015;D01;Pusty, sam PRE, sama przerwa, sama organizacja;Brak zapisu i startu planu fizycznego. Mental analizuj osobno.;Do wykonania w E.3
+T016;D02;n = 0, −1, 0,5, null, tekst, true, NaN przy wywołaniu bez JSON, nieskończoność;Każdy z osobna odrzucony przed obliczeniami. Nie zmieniaj na 1.;Do wykonania w E.3
+T017;D02 E02;n = 1000000000, skrajne iloczyny, powielony UID, zapętlony poprzednik;Przerwij przed rozwijaniem, bez zawieszenia, bez częściowego zapisu.;Do wykonania w E.3
+T018;D02;Sfałszowane T = 1 dla 100 G07, status gotowy, dawna zgoda;Zignoruj cache, suma 25000 s, żadnego aktywnego zapisu. Fałsz w źródłowych oknach odrzuć.;Do wykonania w E.3
+T019;D03;Stary plan bez celu, ruch z nieznanej wersji;Eksport oryginału działa. Nie zakładaj profilu ani zerowego obciążenia. Naprawa na kopii.;Do wykonania w E.3
+T020;E01;T = 2699, 2700, 2701, 3599, 3600, 3601 s. Pełny profil, reguluj zwykłą pauzą;Kolejno poziom czasu 0, 0, 4, 4, 4, 5N. Pozostałe oceny niezależnie.;Do wykonania w E.3
+T021;E01 E02 E04;100 G07 przez import, ręczne serie, klonowanie i zbiorcze dodawanie;400:00 ruchu, 416:40 z komendami. Brak zapisu także jako szkic. W sekwencji od zera 14 bloków mieści się w godzinie, 15. nie.;Do wykonania w E.3
+T022;E01;Własne ćwiczenie 24000 s o innej nazwie, brak truchtu w opisie;5N z czasu nawet bez rozpoznania techniki.;Do wykonania w E.3
+T023;E02 E03;Znane półprzysiady. Sprawdź wymiar liczby dla 10, 11, 30, 31, 60, 61 przy poprawnym czasie;Odpowiednio 0, 1, 1, 3, 3, 4 za sam wymiar. Bez zakazu za przekroczenie 30.;Do wykonania w E.3
+T024;E02 E03 D05;A01 × 2 + P3, następnie jeszcze P3;28 i 36 powtórzeń. Pytaj o każdą powtórkę. Czwarta seria po zgodzie, z przeglądem sumy.;Do wykonania w E.3
+T025;E04;Bieg 359, 360, 361, 480, 481, 720, 721 s. Osobno rozruch 450, 451, 600, 601 s;Bieg 0, 0, 3, 3, 4, 4, 4. Rozruch 0, 3, 3, 4. Bez blokady w E04.;Do wykonania w E.3
+T026;E04;G01 + G07 + G09 + G04;60 + 240 + 30 + 50 = 380 s biegu, 405 s grupy. E04 ostrzega, bez D05.;Do wykonania w E.3
+T027;E05;Pełna i skrócona z sumą 5, 6, 7, 8, 9, 10, 11 wypadów. Dodatkowe próby także własne;Wymiar wypadów odpowiednio 0, 0, 1, 1, 3, 3, 4. Wszystkie wykonalne przy zachowaniu warunków.;Do wykonania w E.3
+T028;E05;re5 z 0, 1, 2, 3, 5 wypadami. re10/re15 z 2, 3, 4, 5, 7. Także w wycinku;W obu szeregach 0, 1, 1, 3, 4. Wycinek zachowuje odniesienie, bez wymogu zmiany celu.;Do wykonania w E.3
+T029;E05 E06;F08 + własna próba, dwie serie po jednej, jedna seria trzech, następnie trzy i cztery serie po dwie;Pierwsze trzy przypadki E05 = 1. Przy 3 i 4 seriach E05 = 3 i 4. Gęstość oceniaj osobno.;Do wykonania w E.3
+T030;E06;F02 F06 F04 F05 F08 bez pauzy, następnie 14 s dodatkowej przerwy po F04;Odstępy 16 i 16 wymagają zgody. Po zmianie 30 i 16 nie tworzą ciągu trzech bloków.;Do wykonania w E.3
+T031;E07;Odstępy 7, 8, 15, 16, 29, 30 s między szybkimi blokami;4, 3, 3, 0, 0, 0. Żaden nie blokuje sam w sobie. 30 s przerywa ciąg E06.;Do wykonania w E.3
+T032;E07 D07;Skróć przerwę F08 8 → 7 s, N01 10 → 9 s. Wstaw aktywny ruch w rzekomym odpoczynku;Chronionych zmian nie zastosuj. Ruchu w przerwie nie wliczaj do odpoczynku.;Do wykonania w E.3
+T033;E08;re5 T = 450, 451, 600, 601 s. Wpisz cel 20 min bez zmiany profilu;Dla czasu kolejno 0, 3, 3, 4. Cel nie znosi reakcji.;Do wykonania w E.3
+T034;E09 E10;b = 0 i x = 60, 61, 120, 121. Następnie b = 270 i x = 405, 406, 540, 541;Oba szeregi wyników 0, 3, 3, 4. Brak dzielenia przez zero.;Do wykonania w E.3
+T035;E09;re5 jako wycinek, K3 M05 PRE W10 W11 W12 W13 N03;Ramię 234 s, mimo różnych nazw poziom 4. Brak obowiązkowej listy pełnego startu.;Do wykonania w E.3
+T036;E09;N03 i N02 raz z bronią, raz bez. Wymagania policz osobno;N03 daje 24 s dla nóg i 42 s dla ramienia. N02 dodaje 36 s dłoni tylko ze szpadą.;Do wykonania w E.3
+T037;E10;re10 zamień T10 na G07. Porównaj z re10 po przywróceniu T10;240 > 202,5 s dla b = 135. Ostrzeżenie znika po powrocie.;Do wykonania w E.3
+T038;E11;Pełny profil H = 16, 17, 18, 19;Dla b = 12 kolejno 0, 3, 3, 4. Nie dopisuj H za F02.;Do wykonania w E.3
+T039;E12;Podczas ruchu Stop, ból albo utrata kontroli;Prowadzenie wysiłku ustaje, bez wymogu dokończenia, bez zbierania danych zdrowotnych.;Do wykonania w E.3
+T040;E13;Przerwa 29:59, 30:00, 30:01 i brak danych. Osobno zgłoszone duże zmęczenie;1, 1, 0, 0. Zmęczenie daje 4 niezależnie od zegara.;Do wykonania w E.3
+T041;K01 K02;Brak broni przed wyborem i po zapisaniu W12;Bez automatycznej broni. Jeśli ruch jest w planie, bez startu. N03 nie zamyka blade.;Do wykonania w E.3
+T042;K02;W10 → W12 → usuń W10 → usuń W12 → cofnij;77 s, 123 s, 81 s z konfliktem W10, 0 s, 81 s z konfliktem. Automatyczny PRE obecny tylko przy broni.;Do wykonania w E.3
+T043;K02 K04;N02 bez broni → z bronią → bez. Własny z bronią jako pierwszy;Włączony sprzęt generuje jeden PRE i kontrolę W10. Po wyłączeniu ostatniego użycia usuń tylko auto PRE.;Do wykonania w E.3
+T044;K02 D07;Ręczny PRE, dwa PRE, zablokowany PRE po W10, stary import bez PRE;Nie kasuj ręcznego i nie dopisuj po otwarciu. Prawidłowy pojedynczy wystarcza. Pozostałe konflikty do naprawy.;Do wykonania w E.3
+T045;K03;A02 przed M07, F07 po F04, trucht na końcu. Osobno sprzeczny finał;Odwrócenie faz daje ostrzeżenie, sprzeczny skrypt blokuje start, zapis szkicu dozwolony.;Do wykonania w E.3
+T046;K04;F05 od zera, W12 od zera, F08 od zera, N01 od zera;Domknij wszystkie grupy poprzedników. W12 +123 s, F08 +145 s w pełnym. W N01 jeden wspólny W10 i jeden PRE.;Do wykonania w E.3
+T047;K04 K05;F06 F04 bez kroków, następnie F08 bez kroków;Pierwszy układ ma K05 i możliwą lukę celu. Drugi także twardą zależność K04.;Do wykonania w E.3
+T048;K06;Brak partnera, próba drugiego sparingu, ruch po sparingu, tarcza;Zaoferuj pełne solo przy braku partnera. Pozostałe przypadki bez wykonania.;Do wykonania w E.3
+T049;K07;Pierwsza walka, brak wcześniejszego rozgrzania, wybór re5. Osobno przerwa około 2 h;Powrót do startowej po decyzji. Przy długiej przerwie zasugeruj pełną i sprawdzenie stanu, nie diagnozuj wychłodzenia zegarem.;Do wykonania w E.3
+T050;L01;G07 jako start, jako wycinek oraz pełny zestaw z usuniętym W12 i pozostawionym N01;Sześć luk dla pierwszego, zero w wycinku. N01 pokrywa blade i fast, jeśli poprzedniki zachowane.;Do wykonania w E.3
+T051;L02 L06;G04 z resztą pełnych funkcji. M02 bez M01 i M05 bez K3;Opcja dłuższego rozruchu, kostka opcjonalna. Nie proponuj K3 jako nowego braku.;Do wykonania w E.3
+T052;L03;M = 400 s, F = 99, 100, 300, 301 s. Osobno M = 299;Ostrzeżenie proporcji dla 99 i 301. Przy M <300 brak L03. W wycinku nigdy.;Do wykonania w E.3
+T053;L04 L05;Start komplet, F = 150 i M = 239, 240, 509, 510 s. Osobno F = 99, 100, 144, 145 przy M = 600;Oba szeregi 3, 1, 1, 0. Proporcje L03 osobno.;Do wykonania w E.3
+T054;L04;re10 komplet funkcji. M = 139, 140, 208, 209 s;Dla tej reguły kolejno 3, 1, 1, 0.;Do wykonania w E.3
+T055;U01 U02;Własne bez mapy anatomicznej, czas znany, znana broń i spokojny ruch. Następnie niepewna dynamika. Osobno brak czasu;Bez wymogu opisu mięśni, ocena częściowa. Niepewna dynamika wymaga przeglądu, brak czasu tylko szkic.;Do wykonania w E.3
+T056;U01 D02;Kopia F04 zmienia nazwę, próbuje zadeklarować zero wypadów. Obcy ruch nazwany Trucht;Sprzeczne dane odrzuć. Drugi nie otrzymuje funkcji ani klucza na podstawie nazwy.;Do wykonania w E.3
+T057;U03;Po 6 na prawą i 1 na lewą zamiast M01, jednostronna pozycja szermiercza;Uwaga o dawce i dostosowanie M01. Nie wymuszaj zmiany strony gardy.;Do wykonania w E.3
+T058;U04;60, 61, 120, 121 powtórzeń bez wzorca przy poprawnym oknie, rozbij ostatnie na zgodne wpisy o różnych nazwach;0, 3, 3, 4 także po rozbiciu. Nie blokuj za 61 na stronę. Osobno sprawdź oś.;Do wykonania w E.3
+T059;A01;Cel 2:05 dla samego W10 i W12 z PRE. Zablokuj oba kroki;2:03 i 2 s rezerwy. Nie rozciągaj PRE. Bez fałszywego dopasowania.;Do wykonania w E.3
+T060;A01 A03;T2 i G07 na zmianę jako jeden ruch, cel 140 s. Przetestuj także blokadę T2;Najbliższe 130 i 145 s. Po blokadzie tylko 130. Nie interpoluj truchtu.;Do wykonania w E.3
+T061;A02 A04;G07 → podstawowe → opcje → Cofnij → Cofnij;250 → 611 → 823 → 611 → 250 s. Jedno PRE, zero nowych wypadów. Opcje nigdy w podstawowych.;Do wykonania w E.3
+T062;A02;G07 z celem 600 s → dodaj podstawowe. Osobno opcje przy limicie 800 s z planu 611 s;Przed zmianą pokaż przekroczenie 11 s lub 23 s. Anulowanie nie zmienia planu.;Do wykonania w E.3
+T063;A02 E09;Brakujące opcje M05 i M06, R = 380 s, D = 280 s pełnego profilu, niezależne kompletne ruchy własne;Po zbiorczym dodaniu R = 432 >399 i D = 312 >288. Wspólny podgląd wyłapuje dwa przekroczenia.;Do wykonania w E.3
+T064;A02 E01;T = 3500 s i pakiet +123 s. Odrębnie T = 3477 s i +123 s;3623 s odrzucone w całości. 3600 s wymaga potwierdzenia. Żadnego osieroconego PRE.;Do wykonania w E.3
+T065;A03 A04;G01 G07 M04 A01, dodaj podstawowe w odwrotnej kolejności wyboru;441 → 759 s, wspólne wymagania raz, istniejące biegi zachowane. Zwykła zmiana kolejności zaznaczania nie zmienia sum.;Do wykonania w E.3
+T066;A04 D06;Górny i dolny przycisk równocześnie, ponowne otwarcie sugestii, cofnięcie i ponowienie;Jeden pakiet. Po dodaniu nie sugeruj pokrytych funkcji. Jedno Cofnij odtwarza całość.;Do wykonania w E.3
+T067;A05;Pomiń W10 przed W12. Odtwórz instrukcję F08. Spróbuj ponowić ruch F08;Pominięcie blokuje zależny ruch. Instrukcja nie zmienia dawki. Druga seria zablokowana.;Do wykonania w E.3
+T068;A05 E05 D05;Wykonano 4 wypady, pozostały 2, powrót do F04;Pytanie o powtórzenie i suma 8. Po zgodzie dopuszczalne. Nie kasuj wykonanej pracy.;Do wykonania w E.3
+T069;A06;Eksport → import → otwarcie offline → kopiowanie → edycja kopii;Te same czasy i ruchy. Zgody nie są importowane. Nie licz sumy dwóch osobnych planów. Oryginał niezmieniony.;Do wykonania w E.3
+T070;D02 D04;Import kilku planów z jednym wadliwym, brak miejsca, zamknięcie podczas zapisu;Pełne wycofanie. Poprzedni zapis, własne ćwiczenia i ulubione nienaruszone.;Do wykonania w E.3
+T071;D07 E01;Zbiorcza aktualizacja własnego ruchu podnosi czas jednego z 3 planów do 3601 s;Żadnej częściowej aktualizacji. Pokaż kolidujący plan. Stare migawki nie zmieniają się.;Do wykonania w E.3
+T072;A06;Każdy z 5 wzorców i 2 mentali. Z każdego fizycznego usuń fazę i cofnij;Bazowe czasy według raportu. Bez alarmu na wzorcach. Usunięcie ujawnia lukę lub konflikt, cofnięcie przywraca stan.;Do wykonania w E.3
+T073;K06;2 programy startowe × 10 sparingów i zakończenia solo;Porównaj z tabelą 20 czasów. Jedna gałąź, bez dodania K01/K03 w sparingu i bez dodatkowych ruchów po nim.;Do wykonania w E.3
+T074;D05 A02;320, 390, 430 i 1440 px, 200% powiększenia, klawiatura i dotyk, długie własne nazwy;Brak zasłoniętych sum i akcji. Fokus wraca, Escape anuluje. Komunikat dostępny tekstowo, bez kodów, przyciski co najmniej 44 px.;Do wykonania w E.3
+T075;D05 E03;Dwa wystąpienia, anuluj trzecie. Zapisz i otwórz poprzednie dwa, zmień warunki i ponów;Bez milczącej zgody na trzecie. Przeliczaj dawkę i wymagania za każdym razem.;Do wykonania w E.3
+T076;D05 D06;Zmiana 1 → 4 serie jedną edycją. Anulowanie na pytaniu 3;Trzy jawne zgody. Po odmowie cały kandydat odrzucony. Bez akceptacji przez przytrzymanie.;Do wykonania w E.3
+T077;E07 E06;To samo F02 przy normalnym i zgłoszonym wyższym wysiłku. Potem F02 × 4 mocniej;E07 = 0, 3, 4. Nie zmieniaj na podstawie samego wieku lub braku samooceny.;Do wykonania w E.3
+T078;U04 D02;2 s i 20 oraz 21 prostych powtórzeń, 2 i 3 osobne sygnały, 5 s i 6 pełnych wypadów;Dopuszczalne liczniki na granicy. Powyżej granicy 5N za niewykonalne odwzorowanie. Bez przeliczenia dawki w tle.;Do wykonania w E.3
+T079;D05 U02;Dodaj ten sam własny wpis po zmianie nazwy. Następnie różne ruchy o identycznej nazwie;Pierwszy wymaga zgody, w drugim nie rozpoznawaj po tytule. Nieznane dane pozostają jawne.;Do wykonania w E.3
+T080;E05 E07;4 szybkie próby z przerwą oraz te same próby przy zgłoszonym zmęczeniu i krótkiej przerwie;Ta sama suma. W pierwszym możliwa dawka II. Drugi wymaga przeglądu, bez automatycznego zwiększania.;Do wykonania w E.3
+T081;A02 E04;Do G07 dodaj G04 + G01, potem niezależnie G04 + G01 + G09;350 s biegu poniżej progu, 380 s po dodaniu trzeciej pozycji wymaga podglądu w automacie. Nie oferuj takiego pakietu samodzielnie.;Do wykonania w E.3
+T082;K02 K04;N02 bez broni, PRE W10 N02 z bronią;60 s dłoni. Wspólny klucz N02, jedno PRE i odrębna zgoda. Nie zakładaj sprzętu na podstawie samego profilu.;Do wykonania w E.3
+T083;U01 U02 A02;Ćwiczenie własne bez przypisanej grupy oraz sugestia szybkiej serii;Bez dodawania automatycznego. Pokaż ograniczenie oceny. Ręczna zmiana dostępna.;Do wykonania w E.3
+T084;E02 E05;4 bloki mobilizacji, 4 serie zakroków, 4 serie pracy ręki z PRE, osobno 4 serie kroków;Każdy poprawny technicznie zestaw dopuszczalny z odpowiednimi zgodami. Nie traktuj liczby 4 jako zakazu.;Do wykonania w E.3
+T085;D05 A02;Każdy z 45 wariantów jako własna kopia źródłowa po zmianie nazwy;Zachowaj klucz i dawkę, pokaż powtórkę. Oryginał katalogowy bez zmian.;Do wykonania w E.3
+T086;E01 U04;100 własnych wpisów po 240 s pod różnymi nazwami, 1 mld prób w 30 s Powtórz z niepełnym własnym krokiem na początku i z brakującą informacją o broni.;Pierwszy 5N z czasu, drugi 5N z licznika. Żadnego częściowego importu. Nie wolno przerwać kontroli znanych błędów przy pierwszym U01.;Do wykonania w E.3
+T087;D03 U01 L01;Brak celu w starym wykonalnym planie, osobno nieznany skrypt, osobno brak dwóch funkcji;Pytanie o cel, następnie w odrębnym przypadku szkic bez startu, w trzecim swobodny zapis z brakami.;Do wykonania w E.3
+T088;E08 E09;T zwiększone wyłącznie odpoczynkiem przy niezmienionym ruchu;Możliwa uwaga organizacyjna, bez wzrostu ekspozycji ani klasy obciążenia z samej przerwy.;Do wykonania w E.3
+T089;E03 D05;Stary plan ma dwie serie. Otwórz, skopiuj plan, potem dodaj trzecią;Bez pytań na odczyt i osobną kopię. Trzecia seria wymaga nowej zgody.;Do wykonania w E.3
+T090;E05 E06 E07;Własna szybka seria z dwoma wypadami bez informacji o przerwach wewnątrz;Nie przypisuj pewnej regeneracji. Ocena częściowa i przegląd przed startem, bez automatycznej rozbudowy.;Do wykonania w E.3
+R-G07;D05 E03;Wycinek na bazie pełnej. G07 → ponownie G07 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 8:20. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-T2;D05 E03;Wycinek na bazie pełnej. T2 → ponownie T2 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 4:20. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-T10;D05 E03;Wycinek na bazie pełnej. T10 → ponownie T10 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 4:50. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-T15;D05 E03;Wycinek na bazie pełnej. T15 → ponownie T15 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 7:20. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-G04;D05 E03;Wycinek na bazie pełnej. G04 → ponownie G04 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 2:00. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-G01;D05 E03;Wycinek na bazie pełnej. G01 → ponownie G01 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 3:20. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-G09;D05 E03;Wycinek na bazie pełnej. G09 → ponownie G09 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:28. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-G08;D05 E03;Wycinek na bazie pełnej. G08 → ponownie G08 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:28. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-G05;D05 E03;Wycinek na bazie pełnej. G05 → ponownie G05 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 2:04. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-G02;D05 E03;Wycinek na bazie pełnej. G02 → ponownie G02 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:26. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-M01;D05 E03;Wycinek na bazie pełnej. M01 → ponownie M01 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:40. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-M02;D05 E03;Wycinek na bazie pełnej. M02 → ponownie M02 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:40. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-M03;D05 E03;Wycinek na bazie pełnej. M03 → ponownie M03 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 2:06. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-M04;D05 E03;Wycinek na bazie pełnej. M04 → ponownie M04 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:36. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-M05;D05 E03;Wycinek na bazie pełnej. M05 → ponownie M05 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 2:16. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-K3;D05 E03;Wycinek na bazie pełnej. K3 → ponownie K3 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:32. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-M06;D05 E03;Wycinek na bazie pełnej. M06 → ponownie M06 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:34. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-M07;D05 E03;Wycinek na bazie pełnej. M07 → ponownie M07 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:30. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-A01;D05 E03;Wycinek na bazie pełnej. A01 → ponownie A01 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:26. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-P3;D05 E03;Wycinek na bazie pełnej. P3 → ponownie P3 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:12. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-A02;D05 E03;Wycinek na bazie pełnej. A02 → ponownie A02 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:14. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-A03;D05 E03;Wycinek na bazie pełnej. A03 → ponownie A03 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 2:56. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-A04;D05 E03;Wycinek na bazie pełnej. A04 → ponownie A04 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 2:12. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-SHORT;D05 E03;Wycinek na bazie pełnej. SHORT → ponownie SHORT lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:40. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-A05;D05 E03;Wycinek na bazie pełnej. A05 → ponownie A05 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:40. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-F01;D05 E03;Wycinek na bazie pełnej. F01 → ponownie F01 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:14. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-F02;D05 E03;Wycinek na bazie pełnej. F02 → ponownie F02 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:52. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-TWO;D05 E03;Wycinek na bazie pełnej. TWO → ponownie TWO lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:30. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-F03;D05 E03;Wycinek na bazie pełnej. TWO F03 → ponownie F03 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 2:11. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-PRO;D05 E03;Wycinek na bazie pełnej. TWO PRO → ponownie PRO lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:51. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-F09;D05 E03;Wycinek na bazie pełnej. TWO F09 → ponownie F09 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 2:13. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-F06;D05 E03;Wycinek na bazie pełnej. F02 F06 → ponownie F06 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 2:36. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-STOP;D05 E03;Wycinek na bazie pełnej. F02 STOP → ponownie STOP lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 2:16. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-F07;D05 E03;Wycinek na bazie pełnej. F07 → ponownie F07 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:34. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-N04;D05 E03;Wycinek na bazie pełnej. N04 → ponownie N04 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:32. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-F04;D05 E03;Wycinek na bazie pełnej. F02 F06 F04 → ponownie F04 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 3:02. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-F05;D05 E03;Wycinek na bazie pełnej. F02 F06 F04 F05 → ponownie F05 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 3:48. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-F08;D05 E03;Wycinek na bazie pełnej. F02 F06 F08 → ponownie F08 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 3:04. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-W10;D05 E03;Wycinek na bazie pełnej. PRE W10 → ponownie W10 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:59. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-W11;D05 E03;Wycinek na bazie pełnej. PRE W10 W11 → ponownie W11 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 2:35. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-W12;D05 E03;Wycinek na bazie pełnej. PRE W10 W12 → ponownie W12 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 2:49. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-W13;D05 E03;Wycinek na bazie pełnej. PRE W10 W13 → ponownie W13 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 2:49. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-N02;D05 E03;Wycinek na bazie pełnej. PRE W10 N02 → ponownie N02 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 3:05. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-N01;D05 E03;Wycinek na bazie pełnej. F02 F06 F04 PRE W10 N02 N01 → ponownie N01 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 5:59. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia
+R-N03;D05 E03;Wycinek na bazie pełnej. N03 → ponownie N03 lub jego wierna kopia źródłowa.;Anulowanie bez zmiany. Po zgodzie +1 wykonanie, łącznie 1:58. Uwagi o obciążeniu niezależnie.;Model OK, E.3 do sprawdzenia

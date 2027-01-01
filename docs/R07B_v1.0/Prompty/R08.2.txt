@@ -1,0 +1,25 @@
+FENCING MIND • R08.2 • Prowadzenie sesji
+Model zalecany: GPT-6 Sol. Rozumowanie: wysokie.
+Wątek: kontynuacja wątku po R08.1.
+
+Cel
+Połącz ekran odtwarzania i stany aplikacji z gotowym torem audio.
+
+Materiały
+Odczytaj AGENTS.md i tylko aktualny stan prac związany z modułem. Odszukaj rozpakowany pakiet R07B_v1.0 pod docs lub w dołączonych materiałach. Wiążące są Dane/R07B.json i odpowiednie części Dokumentacja, w tym 01_Funkcje.md §§2–5, 03_Lektor_i_final.md i 04_Stany.md. Nie ładuj całości PDF, ZIP ani historii. Wybieraj potrzebne pola danych skryptem. Pliki źródłowe służą wyłącznie do porównań. Przy rzeczywistym konflikcie nie nadpisuj nowszej decyzji właściciela.
+
+Zakres
+1. Podepnij „Przygotuj” dla braków, „Start” dla gotowych ścieżek, odsłuch przed zapisem myśli, stan przygotowania i ponawianie. Pokaż rzeczywisty czas razem z finałem. Bez uruchamiania na próbę starej wersji po zmianie.
+2. Prowadź kroki i oba liczniki pozycją jednego odtwarzacza. Obsłuż pauzę, wznowienie, zmianę zadania, sterowanie podkładem i głośnością, synchronizację po powrocie i przerwanie. Zachowaj dotykowy styl aplikacji. Prowadzenie domyślne bez patrzenia na ekran.
+3. Dodaj stan „Zakończenie” po zerze. Wypowiedziany finał i wyciszenie są w pliku. Ukończenie dopiero po naturalnym końcu. Nie dodawaj osobnej syntezy w tle, powtórzeń ani wyzerowania przez odmontowanie widoku. Pauza i zmiana miksu nie mogą uruchamiać końca starego odtwarzacza. Odróżnij przerwanie i przekazanie do sparingu.
+4. Zintegruj lokalne przechowywanie podkładów i gotowych nagrań z PWA. Przy utracie połączenia i brakach pokaż konkretny stan. Utrzymaj wybór muzyki, wyłączenie i oba poziomy, także zero. Przetestuj aktualizację samego modułu oraz izolowany powrót do przygotowanej sesji. Zostaw próby sprzętowe na R09.
+
+Ograniczenia
+Pracuj tylko nad R08.2. Zachowaj zatwierdzony wygląd, inne moduły, prywatne dane, ćwiczenia, teksty i technologię. Bez innych głosów, płatnych usług, publicznej dystrybucji, push i zmian zapory. Nie wykonuj ponownie audytu naukowego ani zaliczonych eksperymentów R06.
+
+Odbiór i wymagane testy
+Przyjmij, jeśli jeden tor prowadzi także w czasie końcówki, powrót do ekranu jest spójny i nic nie ogłasza sukcesu podczas przerwania.
+W Testy/Odbior.csv wybierz wiersze z etapem R08.2, od O01 do O06. Wykonaj dostępne testy, użyj izolowanych danych i zachowaj wyniki. Przestrzegaj wymaganych kontroli repozytorium. Ogranicz dodatkowe przebiegi do zmienionej funkcji. Nie uznawaj symulacji za pomiar telefonu.
+
+Raport
+Wykonaj dostępne prace teraz. Krótko podaj zmienione pliki, testy według ID, wynik i dowód, błędy lub blokady, niewykonane próby i stan gotowości. Uzupełnij dokumenty wymagane przez AGENTS.md oraz punkt wznowienia w HANDOFF.md, jeśli jest stosowany. Zakończ na tym etapie.

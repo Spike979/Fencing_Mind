@@ -1,0 +1,131 @@
+{
+  "format": "fm.warmup/1",
+  "baza": "R07B-1.0",
+  "ustawienia": {
+    "muzyka": false,
+    "podkład": "bed1",
+    "głośność_lektora": 0.7,
+    "głośność_muzyki": 0,
+    "preferowany": "user.plan1",
+    "ulubione": [
+      "start_distance"
+    ],
+    "role": {
+      "presja": "presja",
+      "walka": "walka",
+      "prowadzenie": "prowadzenie"
+    },
+    "aktywne": [
+      "presja",
+      "walka",
+      "prowadzenie"
+    ]
+  },
+  "kategorie": [
+    "Moje zadania"
+  ],
+  "myśli": [
+    {
+      "id": "user.m1",
+      "nazwa": "Moja pierwsza decyzja",
+      "zdanie": "Skupiam się na dobrej decyzji, nie na zdobyciu pierwszego trafienia. Po moim kroku sprawdzam, jak reaguje rywalka.",
+      "kategoria": "Moje zadania",
+      "kiedy_stosować": "",
+      "co_ci_to_daje": ""
+    }
+  ],
+  "ćwiczenia": [],
+  "plany": [
+    {
+      "id": "user.plan1",
+      "nazwa": "Moje dogrzanie",
+      "rodzaj": "dogrzewanie",
+      "szablon": "re5",
+      "rewizja": 1,
+      "budżet_s": 300,
+      "kroki": [
+        {
+          "uid": "user.plan1.re5.01",
+          "źródło": "fabryczne",
+          "id": "INR",
+          "czas_s": 10,
+          "blokada": false,
+          "przerwa_po_s": 0,
+          "serie": 1,
+          "wersja": "R07B-1.0",
+          "migawka": null
+        },
+        {
+          "uid": "user.plan1.re5.02",
+          "źródło": "fabryczne",
+          "id": "G05",
+          "czas_s": 75,
+          "blokada": false,
+          "przerwa_po_s": 0,
+          "serie": 1,
+          "wersja": "R07B-1.0",
+          "migawka": null
+        },
+        {
+          "uid": "user.plan1.re5.03",
+          "źródło": "fabryczne",
+          "id": "M01",
+          "czas_s": 50,
+          "blokada": false,
+          "przerwa_po_s": 0,
+          "serie": 1,
+          "wersja": "R07B-1.0",
+          "migawka": null
+        },
+        {
+          "uid": "user.plan1.re5.04",
+          "źródło": "fabryczne",
+          "id": "F02",
+          "czas_s": 55,
+          "blokada": false,
+          "przerwa_po_s": 0,
+          "serie": 1,
+          "wersja": "R07B-1.0",
+          "migawka": null
+        },
+        {
+          "uid": "user.plan1.re5.05",
+          "źródło": "fabryczne",
+          "id": "F06",
+          "czas_s": 55,
+          "blokada": false,
+          "przerwa_po_s": 0,
+          "serie": 1,
+          "wersja": "R07B-1.0",
+          "migawka": null
+        },
+        {
+          "uid": "user.plan1.re5.06",
+          "źródło": "fabryczne",
+          "id": "F08",
+          "czas_s": 45,
+          "blokada": false,
+          "przerwa_po_s": 0,
+          "serie": 1,
+          "wersja": "R07B-1.0",
+          "migawka": null
+        },
+        {
+          "uid": "user.plan1.re5.07",
+          "źródło": "fabryczne",
+          "id": "FIN",
+          "czas_s": 10,
+          "blokada": false,
+          "przerwa_po_s": 0,
+          "serie": 1,
+          "wersja": "R07B-1.0",
+          "migawka": null
+        }
+      ],
+      "sparing": null,
+      "notatka": "",
+      "własne_zmiany": []
+    }
+  ],
+  "pliki": []
+}

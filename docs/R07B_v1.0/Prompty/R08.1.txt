@@ -1,0 +1,26 @@
+FENCING MIND • R08.1 • Synteza, pamięć i montaż
+Model zalecany: GPT-6 Sol. Rozumowanie: wysokie.
+Wątek: kontynuacja wątku po R07.2.
+
+Cel
+Zbuduj lokalną ścieżkę audio z danych R07B na sprawdzonych mechanizmach R06F.5.
+
+Materiały
+Odczytaj AGENTS.md i tylko aktualny stan prac związany z modułem. Odszukaj rozpakowany pakiet R07B_v1.0 pod docs lub w dołączonych materiałach. Wiążące są Dane/R07B.json i odpowiednie części Dokumentacja, w tym 03_Lektor_i_final.md, 01_Funkcje.md §4 oraz 02_Kreator_i_dane.md §1. Nie ładuj całości PDF, ZIP ani historii. Wybieraj potrzebne pola danych skryptem. Pliki źródłowe służą wyłącznie do porównań. Przy rzeczywistym konflikcie nie nadpisuj nowszej decyzji właściciela.
+
+Zakres
+1. Odszukaj w lokalnym repozytorium prototyp R06F.5 i dokumentację. Zweryfikuj konkretne zasoby, klucze i licencje przed ich użyciem. Zachowaj źródło prototypu. Jeżeli czegoś brakuje, wskaż plik, ukończ niezależne testy kontraktu i nie podstawiaj innego modelu.
+2. Zachowaj male_voxcpm_2, Edge v2 INT8, WASM, 2 kroki ODE, konfigurację streaming, korektę „trz”, bez Auto. Synteza nowych lub zmienionych wypowiedzi lokalnie. Pamięć tekstów, WAV i miksu rozdzielona. Bez inicjalizacji TTS przy komplecie. Bez podwójnego głosu. Nie przenoś panelu diagnostycznego.
+3. Ułóż jedną ścieżkę metodą B na czas rzeczywisty z próbek. Chroń ruch, sygnały, okna po zdaniu o szpadzie i po pytaniach w mentalu. Zrealizuj wybór myśli, jedno wywołanie na tę samą treść. Mowa i muzyka mają korzystać z ustawień zatwierdzonego prototypu. Zachowaj pełne teksty v1.4.
+4. Za podstawą dodaj dokładnie jeden finał zależny od rodzaju, z naturalnym odliczaniem, pauzą, pełnym zdaniem i płynnym wyciszeniem. Koniec zegara nie kończy WAV. Osobny wariant przed sparingiem z ciszą od kontaktu. Nie dopisuj komunikatu po sparingu. Nie montuj gotowych programów z archiwalnych plików Auto.
+5. Użyj Testy/Wektory.json i Dane/Os_solo.csv jako kontroli. Testuj montaż na podanych długościach i kontrolowanych danych. Dla realnego połączenia z prototypem wystarczy krótki test nowego finału, bez powtarzania porównań głosów. Nie uruchamiaj masowej syntezy wszystkich planów ani prac nad ekranami R08.2.
+
+Ograniczenia
+Pracuj tylko nad R08.1. Zachowaj zatwierdzony wygląd, inne moduły, prywatne dane, ćwiczenia, teksty i technologię. Bez innych głosów, płatnych usług, publicznej dystrybucji, push i zmian zapory. Nie wykonuj ponownie audytu naukowego ani zaliczonych eksperymentów R06.
+
+Odbiór i wymagane testy
+Przyjmij, jeśli montaż obejmuje każde wymagane zdarzenie, nie ucina końca, a ponowne przygotowanie nie ładuje silnika. Podaj oddzielnie wyniki na danych testowych i na rzeczywistym pliku.
+W Testy/Odbior.csv wybierz wiersze z etapem R08.1, od M01 do M08. Wykonaj dostępne testy, użyj izolowanych danych i zachowaj wyniki. Przestrzegaj wymaganych kontroli repozytorium. Ogranicz dodatkowe przebiegi do zmienionej funkcji. Nie uznawaj symulacji za pomiar telefonu.
+
+Raport
+Wykonaj dostępne prace teraz. Krótko podaj zmienione pliki, testy według ID, wynik i dowód, błędy lub blokady, niewykonane próby i stan gotowości. Uzupełnij dokumenty wymagane przez AGENTS.md oraz punkt wznowienia w HANDOFF.md, jeśli jest stosowany. Zakończ na tym etapie.

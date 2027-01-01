@@ -1,0 +1,848 @@
+{
+  "stage": "R08.1E.1–E.2",
+  "version": "1.0-propozycja",
+  "status": "do akceptacji właściciela, nie wdrożono",
+  "source": {
+    "v14_sha256": "034101278b3b9388c4021f89e206335b73950255c1f12333d9ad07799dd1a17a",
+    "r07b_sha256": "2beeb77ba8b77715fc8c56463d31e79d1bcb0d8a62492587832f8e6013842131"
+  },
+  "audio": {
+    "profile": "mental B, istniejące parametry z R08.1D.1/D.2",
+    "tts": "Matcha Edge v2 INT8 WASM male_voxcpm_2, ODE 2",
+    "default_voice_pct": 70,
+    "default_music_pct": 40,
+    "music": "dotychczasowe dwa ambienty, zachowaj wybór i głośność",
+    "fade_s": 1.2,
+    "estimate_words_per_minute": 110,
+    "estimated_sentence_gap_s": 1.0,
+    "timing": "Pauza jest minimalnym czasem bez mowy po ostatniej słyszalnej próbce, nie po rozpoczęciu poprzedniego klipu. Wbudowany w B odstęp końcowy zalicza się do pauzy; nie dublować. Pomiary PCM po syntezie zastępują szacunki. Interakcje rzeczywiste, nie zegar."
+  },
+  "defaults_review": {
+    "presja": {
+      "name": "Uwolnienie od presji",
+      "female": "Nie muszę nikomu niczego udowadniać. Każda walka zaczyna się od zera. Niezależnie od tego, z kim walczę, skupiam się na swoim zadaniu.",
+      "male": "Nie muszę nikomu niczego udowadniać. Każda walka zaczyna się od zera. Niezależnie od tego, z kim walczę, skupiam się na swoim zadaniu."
+    },
+    "walka": {
+      "name": "Kontrola przebiegu walki",
+      "female": "Walczę akcja po akcji. Obserwuję rywalkę, kontroluję dystans i sama wybieram moment działania.",
+      "male": "Walczę akcja po akcji. Obserwuję rywala, kontroluję dystans i sam wybieram moment działania."
+    },
+    "prowadzenie": {
+      "name": "Kontrola prowadzenia",
+      "female": "Kiedy prowadzę, nie muszę przyspieszać ani kończyć walki na siłę. Nadal kontroluję dystans, obserwuję rywalkę i wykorzystuję odpowiedni moment.",
+      "male": "Kiedy prowadzę, nie muszę przyspieszać ani kończyć walki na siłę. Nadal kontroluję dystans, obserwuję rywala i wykorzystuję odpowiedni moment."
+    }
+  },
+  "personalization": {
+    "authoritative": "R07B mental + istniejące LANG-01, bez nadpisywania",
+    "primary": "walka",
+    "role_blocks": {
+      "presja": "P02",
+      "walka": "P03",
+      "prowadzenie": "P06"
+    },
+    "default_order": [
+      "presja",
+      "walka",
+      "prowadzenie"
+    ],
+    "skeleton": [
+      "S00",
+      "P01",
+      "slot_1",
+      "slot_2",
+      "P04",
+      "slot_3",
+      "P05"
+    ],
+    "vectors": [
+      {
+        "roles": [
+          "walka"
+        ],
+        "blocks": [
+          "S00",
+          "P01",
+          "P03",
+          "P04",
+          "P05"
+        ]
+      },
+      {
+        "roles": [
+          "presja",
+          "walka"
+        ],
+        "blocks": [
+          "S00",
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05"
+        ]
+      },
+      {
+        "roles": [
+          "walka",
+          "presja"
+        ],
+        "blocks": [
+          "S00",
+          "P01",
+          "P03",
+          "P02",
+          "P04",
+          "P05"
+        ]
+      },
+      {
+        "roles": [
+          "walka",
+          "prowadzenie"
+        ],
+        "blocks": [
+          "S00",
+          "P01",
+          "P03",
+          "P06",
+          "P04",
+          "P05"
+        ]
+      },
+      {
+        "roles": [
+          "prowadzenie",
+          "walka"
+        ],
+        "blocks": [
+          "S00",
+          "P01",
+          "P06",
+          "P03",
+          "P04",
+          "P05"
+        ]
+      },
+      {
+        "roles": [
+          "presja",
+          "walka",
+          "prowadzenie"
+        ],
+        "blocks": [
+          "S00",
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P06",
+          "P05"
+        ]
+      },
+      {
+        "roles": [
+          "presja",
+          "prowadzenie",
+          "walka"
+        ],
+        "blocks": [
+          "S00",
+          "P01",
+          "P02",
+          "P06",
+          "P04",
+          "P03",
+          "P05"
+        ]
+      },
+      {
+        "roles": [
+          "walka",
+          "presja",
+          "prowadzenie"
+        ],
+        "blocks": [
+          "S00",
+          "P01",
+          "P03",
+          "P02",
+          "P04",
+          "P06",
+          "P05"
+        ]
+      },
+      {
+        "roles": [
+          "walka",
+          "prowadzenie",
+          "presja"
+        ],
+        "blocks": [
+          "S00",
+          "P01",
+          "P03",
+          "P06",
+          "P04",
+          "P02",
+          "P05"
+        ]
+      },
+      {
+        "roles": [
+          "prowadzenie",
+          "presja",
+          "walka"
+        ],
+        "blocks": [
+          "S00",
+          "P01",
+          "P06",
+          "P02",
+          "P04",
+          "P03",
+          "P05"
+        ]
+      },
+      {
+        "roles": [
+          "prowadzenie",
+          "walka",
+          "presja"
+        ],
+        "blocks": [
+          "S00",
+          "P01",
+          "P06",
+          "P03",
+          "P04",
+          "P02",
+          "P05"
+        ]
+      }
+    ],
+    "dynamic_text": "resolve selected text from saved role snapshot and LANG-01, custom literal; review defaults male compare with current map; conflicts use existing context warning and resolve before start",
+    "main_repetition": "same role and audio key in P05",
+    "immutable_catalog_ids": [
+      "start_first_touch",
+      "pressure_expect",
+      "trail_plan",
+      "pressure_breath",
+      "start_distance",
+      "lost_next",
+      "lost_read",
+      "start_rhythm",
+      "trail_one",
+      "opp_own_rhythm",
+      "opp_read",
+      "pressure_own",
+      "trail_reset",
+      "lead_patience",
+      "lead_active",
+      "lead_no_force",
+      "endgame_attention",
+      "endgame_quality"
+    ]
+  },
+  "programs": {
+    "mind": {
+      "name": "Mental przed walką",
+      "blocks": {
+        "S00": {
+          "id": "S00",
+          "name": "Tablica Schultego — trzy próby",
+          "events": [
+            {
+              "kind": "speech",
+              "female": "Zacznijmy od trzech tablic Schultego. Na każdej wybieraj liczby od jednego do dwudziestu pięciu, w kolejności.",
+              "male": "Zacznijmy od trzech tablic Schultego. Na każdej wybieraj liczby od jednego do dwudziestu pięciu, w kolejności."
+            },
+            {
+              "kind": "pause",
+              "seconds": 2,
+              "purpose": "zrozumienie polecenia"
+            },
+            {
+              "kind": "speech",
+              "female": "Skup się na kolejnej liczbie. Pracuj w swoim tempie. Po ukończeniu trzeciej tablicy przejdziemy do spokojnego oddechu.",
+              "male": "Skup się na kolejnej liczbie. Pracuj w swoim tempie. Po ukończeniu trzeciej tablicy przejdziemy do spokojnego oddechu."
+            },
+            {
+              "kind": "pause",
+              "seconds": 2,
+              "purpose": "przygotowanie do ekranu"
+            },
+            {
+              "kind": "interactive",
+              "module": "schulte",
+              "grid": 5,
+              "trial": 1,
+              "completion": "actual_module_success"
+            },
+            {
+              "kind": "speech",
+              "female": "Pierwsza próba zakończona. Za chwilę druga.",
+              "male": "Pierwsza próba zakończona. Za chwilę druga."
+            },
+            {
+              "kind": "pause",
+              "seconds": 3,
+              "purpose": "przejście"
+            },
+            {
+              "kind": "interactive",
+              "module": "schulte",
+              "grid": 5,
+              "trial": 2,
+              "completion": "actual_module_success"
+            },
+            {
+              "kind": "speech",
+              "female": "Druga próba zakończona. Została ostatnia.",
+              "male": "Druga próba zakończona. Została ostatnia."
+            },
+            {
+              "kind": "pause",
+              "seconds": 3,
+              "purpose": "przejście"
+            },
+            {
+              "kind": "interactive",
+              "module": "schulte",
+              "grid": 5,
+              "trial": 3,
+              "completion": "actual_module_success"
+            },
+            {
+              "kind": "speech",
+              "female": "Dobrze. Odłóż teraz telefon. Dalej wystarczy, że będziesz słuchać.",
+              "male": "Dobrze. Odłóż teraz telefon. Dalej wystarczy, że będziesz słuchać."
+            },
+            {
+              "kind": "pause",
+              "seconds": 4,
+              "purpose": "odłożenie telefonu"
+            }
+          ]
+        },
+        "P01": {
+          "id": "P01",
+          "name": "Spokojny oddech",
+          "events": [
+            {
+              "kind": "speech",
+              "female": "Stań lub usiądź wygodnie. Poczuj obie stopy na podłodze.",
+              "male": "Stań lub usiądź wygodnie. Poczuj obie stopy na podłodze."
+            },
+            {
+              "kind": "pause",
+              "seconds": 3,
+              "purpose": "ustawienie"
+            },
+            {
+              "kind": "speech",
+              "female": "Zrób swobodny wdech. Przy spokojnym wydechu opuść barki.",
+              "male": "Zrób swobodny wdech. Przy spokojnym wydechu opuść barki."
+            },
+            {
+              "kind": "pause",
+              "seconds": 7,
+              "purpose": "swobodny cykl oddechu"
+            },
+            {
+              "kind": "speech",
+              "female": "Oddychaj dalej w swoim tempie. Nie musisz pozbywać się całego napięcia.",
+              "male": "Oddychaj dalej w swoim tempie. Nie musisz pozbywać się całego napięcia."
+            },
+            {
+              "kind": "pause",
+              "seconds": 12,
+              "purpose": "kilka naturalnych oddechów"
+            }
+          ]
+        },
+        "P02": {
+          "id": "P02",
+          "name": "Początek bez presji",
+          "events": [
+            {
+              "kind": "speech",
+              "female": "Początek bez presji. Posłuchaj swojej myśli.",
+              "male": "Początek bez presji. Posłuchaj swojej myśli."
+            },
+            {
+              "kind": "pause",
+              "seconds": 2,
+              "purpose": "przejście"
+            },
+            {
+              "kind": "thought",
+              "role": "presja"
+            },
+            {
+              "kind": "pause",
+              "seconds": 4,
+              "purpose": "przyswojenie myśli"
+            },
+            {
+              "kind": "speech",
+              "female": "Wyobraź sobie wejście na planszę. Bez względu na to, z kim walczysz, wróć do własnego zadania.",
+              "male": "Wyobraź sobie wejście na planszę. Bez względu na to, z kim walczysz, wróć do własnego zadania."
+            },
+            {
+              "kind": "pause",
+              "seconds": 12,
+              "purpose": "wyobrażenie"
+            }
+          ]
+        },
+        "P03": {
+          "id": "P03",
+          "name": "Pierwsza akcja",
+          "events": [
+            {
+              "kind": "speech",
+              "female": "Pierwsza akcja. Wyobraź sobie, że stoisz na planszy i słyszysz komendę do rozpoczęcia walki.",
+              "male": "Pierwsza akcja. Wyobraź sobie, że stoisz na planszy i słyszysz komendę do rozpoczęcia walki."
+            },
+            {
+              "kind": "pause",
+              "seconds": 3,
+              "purpose": "wyobrażenie sytuacji"
+            },
+            {
+              "kind": "thought",
+              "role": "walka"
+            },
+            {
+              "kind": "pause",
+              "seconds": 4,
+              "purpose": "przyswojenie myśli"
+            },
+            {
+              "kind": "speech",
+              "female": "Zobacz swój pierwszy krok. Czy przeciwniczka zbliża się, zatrzymuje czy cofa?",
+              "male": "Zobacz swój pierwszy krok. Czy przeciwnik zbliża się, zatrzymuje czy cofa?"
+            },
+            {
+              "kind": "pause",
+              "seconds": 12,
+              "purpose": "obserwacja w wyobraźni"
+            },
+            {
+              "kind": "speech",
+              "female": "Wyobraź sobie, jak wybierasz odpowiedź na ten ruch. Zdecyduj, co zrobisz w odpowiednim dystansie.",
+              "male": "Wyobraź sobie, jak wybierasz odpowiedź na ten ruch. Zdecyduj, co zrobisz w odpowiednim dystansie."
+            },
+            {
+              "kind": "pause",
+              "seconds": 13,
+              "purpose": "wybór odpowiedzi"
+            }
+          ]
+        },
+        "P04": {
+          "id": "P04",
+          "name": "Powrót po stracie",
+          "events": [
+            {
+              "kind": "speech",
+              "female": "Powrót po stracie trafienia. Wyobraź sobie akcję, w której tracisz trafienie.",
+              "male": "Powrót po stracie trafienia. Wyobraź sobie akcję, w której tracisz trafienie."
+            },
+            {
+              "kind": "pause",
+              "seconds": 6,
+              "purpose": "przywołanie akcji"
+            },
+            {
+              "kind": "speech",
+              "female": "Zrób spokojny wydech. Przeanalizuj, co się stało. Spróbuj zauważyć jedną rzecz, która doprowadziła do straty.",
+              "male": "Zrób spokojny wydech. Przeanalizuj, co się stało. Spróbuj zauważyć jedną rzecz, która doprowadziła do straty."
+            },
+            {
+              "kind": "pause",
+              "seconds": 12,
+              "purpose": "analiza"
+            },
+            {
+              "kind": "speech",
+              "female": "Wybierz jedną rzecz, którą zrobisz inaczej po wznowieniu. Jeśli nie wiesz, dlaczego straciłaś trafienie, wróć do kontroli dystansu.",
+              "male": "Wybierz jedną rzecz, którą zrobisz inaczej po wznowieniu. Jeśli nie wiesz, dlaczego straciłeś trafienie, wróć do kontroli dystansu."
+            },
+            {
+              "kind": "pause",
+              "seconds": 3,
+              "purpose": "przejście do wskazówki"
+            },
+            {
+              "kind": "speech",
+              "female": "Po komendzie sprawdź, czy przeciwniczka skraca odległość. Dopasuj do tego swój ruch.",
+              "male": "Po komendzie sprawdź, czy przeciwnik skraca odległość. Dopasuj do tego swój ruch."
+            },
+            {
+              "kind": "pause",
+              "seconds": 10,
+              "purpose": "wybór i wizualizacja następnej akcji"
+            }
+          ]
+        },
+        "P06": {
+          "id": "P06",
+          "name": "Gra z przewagą",
+          "events": [
+            {
+              "kind": "speech",
+              "female": "Gra z przewagą. Wyobraź sobie, że prowadzisz cztery do trzech w walce grupowej. Sprawdź w myślach, ile czasu zostało.",
+              "male": "Gra z przewagą. Wyobraź sobie, że prowadzisz cztery do trzech w walce grupowej. Sprawdź w myślach, ile czasu zostało."
+            },
+            {
+              "kind": "pause",
+              "seconds": 5,
+              "purpose": "osadzenie sytuacji"
+            },
+            {
+              "kind": "thought",
+              "role": "prowadzenie"
+            },
+            {
+              "kind": "pause",
+              "seconds": 4,
+              "purpose": "przyswojenie myśli"
+            },
+            {
+              "kind": "speech",
+              "female": "Przeciwniczka przyspiesza. Wyobraź sobie, jak kontrolujesz odległość i korzystasz z okazji, gdy się pojawia.",
+              "male": "Przeciwnik przyspiesza. Wyobraź sobie, jak kontrolujesz odległość i korzystasz z okazji, gdy się pojawia."
+            },
+            {
+              "kind": "pause",
+              "seconds": 12,
+              "purpose": "wizualizacja aktywnej przewagi"
+            }
+          ]
+        },
+        "P05": {
+          "id": "P05",
+          "name": "Gotowość do walki",
+          "events": [
+            {
+              "kind": "speech",
+              "female": "Na koniec wróć do swojej głównej myśli.",
+              "male": "Na koniec wróć do swojej głównej myśli."
+            },
+            {
+              "kind": "pause",
+              "seconds": 2,
+              "purpose": "przejście"
+            },
+            {
+              "kind": "thought",
+              "role": "walka"
+            },
+            {
+              "kind": "pause",
+              "seconds": 4,
+              "purpose": "przyswojenie"
+            },
+            {
+              "kind": "speech",
+              "female": "Wyobraź sobie jeszcze raz pierwszy krok i reakcję przeciwniczki. Zapamiętaj jedno zadanie na początek walki.",
+              "male": "Wyobraź sobie jeszcze raz pierwszy krok i reakcję przeciwnika. Zapamiętaj jedno zadanie na początek walki."
+            },
+            {
+              "kind": "pause",
+              "seconds": 12,
+              "purpose": "ostatnie zadanie"
+            },
+            {
+              "kind": "speech",
+              "female": "To już koniec przygotowania mentalnego. Skup się na swoim zadaniu. Powodzenia na planszy. Trzymam za ciebie kciuki!",
+              "male": "To już koniec przygotowania mentalnego. Skup się na swoim zadaniu. Powodzenia na planszy. Trzymam za ciebie kciuki!"
+            }
+          ]
+        }
+      },
+      "default_sequence": [
+        "S00",
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P06",
+        "P05"
+      ],
+      "estimated": {
+        "female": {
+          "speech_s": 215.8,
+          "pause_s": 156,
+          "variable_trials": 3,
+          "fixed_with_music_s": 373.0
+        },
+        "male": {
+          "speech_s": 215.8,
+          "pause_s": 156,
+          "variable_trials": 3,
+          "fixed_with_music_s": 373.0
+        }
+      }
+    },
+    "reset": {
+      "name": "Mental po stracie trafienia",
+      "blocks": {
+        "L0": {
+          "id": "L0",
+          "name": "Nauka rutyny",
+          "events": [
+            {
+              "kind": "speech",
+              "female": "Przećwiczymy powrót do planu po stracie trafienia. Zrobimy trzy próby w wyobraźni.",
+              "male": "Przećwiczymy powrót do planu po stracie trafienia. Zrobimy trzy próby w wyobraźni."
+            },
+            {
+              "kind": "pause",
+              "seconds": 2,
+              "purpose": "przejście"
+            },
+            {
+              "kind": "speech",
+              "female": "Na planszy masz na to tylko tyle czasu, ile trwa powrót na linię. Teraz poćwiczymy spokojniej.",
+              "male": "Na planszy masz na to tylko tyle czasu, ile trwa powrót na linię. Teraz poćwiczymy spokojniej."
+            },
+            {
+              "kind": "pause",
+              "seconds": 3,
+              "purpose": "rozróżnienie treningu od walki"
+            },
+            {
+              "kind": "speech",
+              "female": "Najpierw spokojny wydech. Potem zauważ jedną rzecz z poprzedniej akcji. Na koniec wybierz jedno zadanie na wznowienie.",
+              "male": "Najpierw spokojny wydech. Potem zauważ jedną rzecz z poprzedniej akcji. Na koniec wybierz jedno zadanie na wznowienie."
+            },
+            {
+              "kind": "pause",
+              "seconds": 4,
+              "purpose": "zapamiętanie trzech elementów"
+            }
+          ]
+        },
+        "L1": {
+          "id": "L1",
+          "name": "Pierwsze stracone trafienie",
+          "events": [
+            {
+              "kind": "speech",
+              "female": "Pierwsza sytuacja. Przeciwniczka zdobywa pierwsze trafienie. Ruszyłaś za wcześnie i masz ochotę natychmiast wyrównać.",
+              "male": "Pierwsza sytuacja. Przeciwnik zdobywa pierwsze trafienie. Ruszyłeś za wcześnie i masz ochotę natychmiast wyrównać."
+            },
+            {
+              "kind": "pause",
+              "seconds": 5,
+              "purpose": "wyobrażenie akcji"
+            },
+            {
+              "kind": "speech",
+              "female": "Wyobraź sobie powrót na linię. Zrób spokojny wydech.",
+              "male": "Wyobraź sobie powrót na linię. Zrób spokojny wydech."
+            },
+            {
+              "kind": "pause",
+              "seconds": 6,
+              "purpose": "oddech"
+            },
+            {
+              "kind": "speech",
+              "female": "Przeanalizuj, co się stało. Wybierz jedną rzecz, którą możesz zmienić przy wznowieniu.",
+              "male": "Przeanalizuj, co się stało. Wybierz jedną rzecz, którą możesz zmienić przy wznowieniu."
+            },
+            {
+              "kind": "pause",
+              "seconds": 15,
+              "purpose": "samodzielna odpowiedź przed przykładem"
+            },
+            {
+              "kind": "speech",
+              "female": "Przykładowa myśl. Ruszyłam za wcześnie. Po pierwszym kroku sprawdzę, jak zareaguje przeciwniczka.",
+              "male": "Przykładowa myśl. Ruszyłem za wcześnie. Po pierwszym kroku sprawdzę, jak zareaguje przeciwnik."
+            },
+            {
+              "kind": "pause",
+              "seconds": 3,
+              "purpose": "przyswojenie przykładu"
+            },
+            {
+              "kind": "speech",
+              "female": "Teraz wyobraź sobie całą krótką rutynę, aż do komendy sędziego. Zastosuj swoją decyzję.",
+              "male": "Teraz wyobraź sobie całą krótką rutynę, aż do komendy sędziego. Zastosuj swoją decyzję."
+            },
+            {
+              "kind": "pause",
+              "seconds": 12,
+              "purpose": "pełna próba w wyobraźni"
+            }
+          ]
+        },
+        "L2": {
+          "id": "L2",
+          "name": "Nadal prowadzisz",
+          "events": [
+            {
+              "kind": "speech",
+              "female": "Druga sytuacja. Prowadzisz cztery do jednego. Po trafieniu przeciwniczki jest cztery do dwóch. Chcesz szybko zakończyć walkę.",
+              "male": "Druga sytuacja. Prowadzisz cztery do jednego. Po trafieniu przeciwnika jest cztery do dwóch. Chcesz szybko zakończyć walkę."
+            },
+            {
+              "kind": "pause",
+              "seconds": 5,
+              "purpose": "wyobrażenie akcji i wyniku"
+            },
+            {
+              "kind": "speech",
+              "female": "Wyobraź sobie powrót na linię. Zrób swoją rutynę. Zastanów się, jak utrzymasz kontrolę przy następnym wznowieniu.",
+              "male": "Wyobraź sobie powrót na linię. Zrób swoją rutynę. Zastanów się, jak utrzymasz kontrolę przy następnym wznowieniu."
+            },
+            {
+              "kind": "pause",
+              "seconds": 20,
+              "purpose": "samodzielna próba z mniejszą pomocą"
+            },
+            {
+              "kind": "speech",
+              "female": "Przykładowa myśl. Prowadzę, nie muszę się spieszyć. Sprawdzam dystans i czas. Wybieram moment działania.",
+              "male": "Przykładowa myśl. Prowadzę, nie muszę się spieszyć. Sprawdzam dystans i czas. Wybieram moment działania."
+            },
+            {
+              "kind": "pause",
+              "seconds": 4,
+              "purpose": "przyswojenie przykładu"
+            },
+            {
+              "kind": "speech",
+              "female": "Wyobraź sobie wznowienie walki. Zachowaj czujność i wykorzystaj dobrą okazję, jeśli się pojawi.",
+              "male": "Wyobraź sobie wznowienie walki. Zachowaj czujność i wykorzystaj dobrą okazję, jeśli się pojawi."
+            },
+            {
+              "kind": "pause",
+              "seconds": 12,
+              "purpose": "przeniesienie do działania"
+            }
+          ]
+        },
+        "L3": {
+          "id": "L3",
+          "name": "Nie wiesz, co się stało",
+          "events": [
+            {
+              "kind": "speech",
+              "female": "Trzecia sytuacja. Przeciwniczka trafia, a ty nie wiesz, jak zdołała cię dosięgnąć.",
+              "male": "Trzecia sytuacja. Przeciwnik trafia, a ty nie wiesz, jak zdołał cię dosięgnąć."
+            },
+            {
+              "kind": "pause",
+              "seconds": 5,
+              "purpose": "wyobrażenie akcji"
+            },
+            {
+              "kind": "speech",
+              "female": "Wyobraź sobie powrót na linię. Samodzielnie wykonaj całą rutynę i wybierz, na czym skupisz się po komendzie.",
+              "male": "Wyobraź sobie powrót na linię. Samodzielnie wykonaj całą rutynę i wybierz, na czym skupisz się po komendzie."
+            },
+            {
+              "kind": "pause",
+              "seconds": 20,
+              "purpose": "samodzielna pełna próba bez rozpisywania kroków"
+            },
+            {
+              "kind": "speech",
+              "female": "Jeśli nie wiesz, dlaczego straciłaś trafienie, nie szukaj na siłę wyjaśnienia. Wybierz kontrolę dystansu.",
+              "male": "Jeśli nie wiesz, dlaczego straciłeś trafienie, nie szukaj na siłę wyjaśnienia. Wybierz kontrolę dystansu."
+            },
+            {
+              "kind": "pause",
+              "seconds": 3,
+              "purpose": "przyswojenie wskazówki"
+            },
+            {
+              "kind": "speech",
+              "female": "Na przykład. Po moim kroku sprawdzę, czy przeciwniczka się zbliża, i dopasuję swój ruch.",
+              "male": "Na przykład. Po moim kroku sprawdzę, czy przeciwnik się zbliża, i dopasuję swój ruch."
+            },
+            {
+              "kind": "pause",
+              "seconds": 4,
+              "purpose": "przyswojenie przykładu"
+            },
+            {
+              "kind": "speech",
+              "female": "Wyobraź sobie tę decyzję po wznowieniu.",
+              "male": "Wyobraź sobie tę decyzję po wznowieniu."
+            },
+            {
+              "kind": "pause",
+              "seconds": 10,
+              "purpose": "wizualizacja"
+            }
+          ]
+        },
+        "L4": {
+          "id": "L4",
+          "name": "Na planszy",
+          "events": [
+            {
+              "kind": "speech",
+              "female": "Na planszy wykonaj rutynę raz, w drodze na linię. Wydech. Jedna obserwacja. Jedna decyzja.",
+              "male": "Na planszy wykonaj rutynę raz, w drodze na linię. Wydech. Jedna obserwacja. Jedna decyzja."
+            },
+            {
+              "kind": "pause",
+              "seconds": 3,
+              "purpose": "utrwalenie"
+            },
+            {
+              "kind": "speech",
+              "female": "Jeżeli nie ma czasu na analizę, skup się od razu na dystansie. Gdy sędzia daje komendę, wróć do walki.",
+              "male": "Jeżeli nie ma czasu na analizę, skup się od razu na dystansie. Gdy sędzia daje komendę, wróć do walki."
+            },
+            {
+              "kind": "pause",
+              "seconds": 3,
+              "purpose": "utrwalenie"
+            },
+            {
+              "kind": "speech",
+              "female": "Trening mentalny dobiegł końca. Przećwicz tę rutynę na najbliższym sparingu. Powodzenia! Trzymam za ciebie kciuki!",
+              "male": "Trening mentalny dobiegł końca. Przećwicz tę rutynę na najbliższym sparingu. Powodzenia! Trzymam za ciebie kciuki!"
+            }
+          ]
+        }
+      },
+      "default_sequence": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "estimated": {
+        "female": {
+          "speech_s": 180.8,
+          "pause_s": 139,
+          "variable_trials": 0,
+          "fixed_with_music_s": 321.0
+        },
+        "male": {
+          "speech_s": 180.8,
+          "pause_s": 139,
+          "variable_trials": 0,
+          "fixed_with_music_s": 321.0
+        }
+      }
+    }
+  },
+  "integration": {
+    "schulte": "complete each trial by actual module success; 3 independent trials; no auto success, no artificial deadline, pause/stop, explicit early end not completed; preview can simulate only with label; no new ranking/record side effects, preserve standalone module behavior",
+    "player": "wait at interaction; resume continuation only once per trial; separate pre-rendered segments around interactive gates; no UI interaction during guided audio; completion after final speech and fade; no countdown",
+    "reset_live": "no phone, audio, clock on piste; obey referee, shorten to one task if time tight; guided pauses not real bout time"
+  }
+}

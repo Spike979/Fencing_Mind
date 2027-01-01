@@ -1,0 +1,6 @@
+OK • 67 bloków / 7 programów / 111 kroków / 530 zdarzeń / 7 finałów
+OK • 3 role / 18 kart / 7 sytuacji / 20 przebiegów z przekazaniem do sparingu
+OK • wektory kontrolne, 5 promptów, 39 testów do późniejszego odbioru
+OK • technologia w opisie, słownik zakończeń, treści widoków, 8 okien i protokół
+OK • przykładowa kopia i odrzucenie braku roli głównej
+Kontrole dotyczą plików. Nie zastępują testów integracji ani odsłuchu.

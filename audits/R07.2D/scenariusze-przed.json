@@ -1,0 +1,47 @@
+{
+  "catalogSha256": "aa7d9dd014e5cf5f1ce90751d348ab32c11bd303ba376b6b08a987c7bbbe327e",
+  "programs": {
+    "full_weapon": {
+      "seconds": 1780,
+      "occurrences": 35,
+      "events": 191,
+      "sha256": "029c6e9e2cc972e55b8a82b9a2bb2c302e7edc5bcc7f11934438379831741f9c"
+    },
+    "short_weapon": {
+      "seconds": 1275,
+      "occurrences": 29,
+      "events": 136,
+      "sha256": "64f4891b5a90b5a964425ef8191a821d9c3275beee55ef8d9ef7b524cce7578e"
+    },
+    "re5": {
+      "seconds": 300,
+      "occurrences": 7,
+      "events": 30,
+      "sha256": "029e7df5cc533d60505f1e4bea47e24832ec438e4515523dbc27cc6264fbec0e"
+    },
+    "re10": {
+      "seconds": 600,
+      "occurrences": 12,
+      "events": 56,
+      "sha256": "f5b9c7c980584edd9021dac02426e8dd65c741812b96ea1bf8df56175fe8aebc"
+    },
+    "re15": {
+      "seconds": 900,
+      "occurrences": 17,
+      "events": 81,
+      "sha256": "629478821d7becc0db961c8dcc6644dbb9f1a340b83f864642dc7935a8aa169c"
+    },
+    "mind": {
+      "seconds": 180,
+      "occurrences": 6,
+      "events": 22,
+      "sha256": "38a01e52bc758f8c978fc6b9e9265a5e62adbdd11c3579c23831e271455ff315"
+    },
+    "reset": {
+      "seconds": 100,
+      "occurrences": 5,
+      "events": 14,
+      "sha256": "3f62d371a9352d789dedb880a6c9df5b7bc38c29fd8d53ee59cfb9da25fa8268"
+    }
+  }
+}

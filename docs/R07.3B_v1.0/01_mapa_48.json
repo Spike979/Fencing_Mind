@@ -1,0 +1,723 @@
+{
+  "G07": {
+    "nazwa": "Trucht",
+    "karta": "trucht",
+    "faza": "Rozgrzanie",
+    "rola": [
+      "rozruch"
+    ],
+    "nowy_id": "G07",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 250,
+    "dawka": "240 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "G08": {
+    "nazwa": "Krok odstawno-dostawny w bok",
+    "karta": "bok",
+    "faza": "Rozgrzanie",
+    "rola": [
+      "lekki"
+    ],
+    "nowy_id": "G08",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 44,
+    "dawka": "15 s w prawo + 15 s w lewo",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "G09": {
+    "nazwa": "Trucht z unoszeniem kolan",
+    "karta": "trucht",
+    "faza": "Rozgrzanie",
+    "rola": [
+      "lekki"
+    ],
+    "nowy_id": "G09",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 44,
+    "dawka": "30 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "M01": {
+    "nazwa": "Mobilizacja stawu skokowego w wykroku",
+    "karta": "skokowy",
+    "faza": "Mobilizacja",
+    "rola": [
+      "kostka"
+    ],
+    "nowy_id": "M01",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 50,
+    "dawka": "Po 6 na każdą nogę",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "M02": {
+    "nazwa": "Otwieranie bioder",
+    "karta": "biodra",
+    "faza": "Mobilizacja",
+    "rola": [
+      "biodro"
+    ],
+    "nowy_id": "M02",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 50,
+    "dawka": "Po 6 na każdą nogę",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "M04": {
+    "nazwa": "Skręty tułowia",
+    "karta": "skrety",
+    "faza": "Mobilizacja",
+    "rola": [
+      "tułów"
+    ],
+    "nowy_id": "M04",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 48,
+    "dawka": "Po 8 w każdą stronę",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "M05": {
+    "nazwa": "Krążenia barków i sięganie w przód",
+    "karta": "barki",
+    "faza": "Mobilizacja",
+    "rola": [
+      "bark"
+    ],
+    "nowy_id": "M05",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 68,
+    "dawka": "8 w przód + 8 w tył + 8 sięgnięć",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "M06": {
+    "nazwa": "Zginanie nadgarstków i rozkładanie palców",
+    "karta": "dlonie",
+    "faza": "Mobilizacja",
+    "rola": [
+      "dłoń"
+    ],
+    "nowy_id": "M06",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 47,
+    "dawka": "8 zgięć i wyprostów + 8 otwarć dłoni",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "A01": {
+    "nazwa": "Półprzysiady",
+    "karta": "przysiady",
+    "faza": "Aktywacja",
+    "rola": [
+      "nogi"
+    ],
+    "nowy_id": "A01",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 43,
+    "dawka": "10 powtórzeń",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "A02": {
+    "nazwa": "Wspięcia na palce",
+    "karta": "lydki",
+    "faza": "Aktywacja",
+    "rola": [
+      "łydka"
+    ],
+    "nowy_id": "A02",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 37,
+    "dawka": "10 powtórzeń",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "A04": {
+    "nazwa": "Zakroki",
+    "karta": "zakroki",
+    "faza": "Aktywacja",
+    "rola": [
+      "nogi"
+    ],
+    "nowy_id": "A04",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 66,
+    "dawka": "Po 6 na każdą nogę",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "A05": {
+    "nazwa": "Przenoszenie ciężaru w bok",
+    "karta": "ciezar",
+    "faza": "Aktywacja",
+    "rola": [
+      "nogi"
+    ],
+    "nowy_id": "A05",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 50,
+    "dawka": "Po 8 na każdą stronę",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "F01": {
+    "nazwa": "Praca w pozycji szermierczej",
+    "karta": "pozycja",
+    "faza": "Praca nóg",
+    "rola": [
+      "pozycja"
+    ],
+    "nowy_id": "F01",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 37,
+    "dawka": "25 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "F02": {
+    "nazwa": "Kroki szermiercze w przód i w tył",
+    "karta": "kroki",
+    "faza": "Praca nóg",
+    "rola": [
+      "kroki"
+    ],
+    "nowy_id": "F02",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 56,
+    "dawka": "40 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "F03": {
+    "nazwa": "Zmiana tempa kroków",
+    "karta": "tempo",
+    "faza": "Praca nóg",
+    "rola": [
+      "tempo"
+    ],
+    "nowy_id": "F03",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 43,
+    "dawka": "30 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "F06": {
+    "nazwa": "Hamowanie po dwóch krokach",
+    "karta": "hamowanie",
+    "faza": "Praca nóg",
+    "rola": [
+      "hamowanie"
+    ],
+    "nowy_id": "F06",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 50,
+    "dawka": "4 próby (ostatnie 2 z odwrotem)",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "F04": {
+    "nazwa": "Wypady z pozycji szermierczej",
+    "karta": "wypad",
+    "faza": "Dynamika",
+    "rola": [
+      "dynamika"
+    ],
+    "nowy_id": "F04",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 38,
+    "dawka": "2 wypady",
+    "wypady": 2,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "F07": {
+    "nazwa": "Kontrola dystansu",
+    "karta": "dystans",
+    "faza": "Praca nóg",
+    "rola": [
+      "dystans"
+    ],
+    "nowy_id": "F07",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 47,
+    "dawka": "30 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "F05": {
+    "nazwa": "Wypady po kroku w przód",
+    "karta": "wypad_krok",
+    "faza": "Dynamika",
+    "rola": [
+      "dynamika"
+    ],
+    "nowy_id": "F05",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 42,
+    "dawka": "2 wypady",
+    "wypady": 2,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "F08": {
+    "nazwa": "Przyspieszenia w pozycji szermierczej",
+    "karta": "przyspieszenia",
+    "faza": "Dynamika",
+    "rola": [
+      "dynamika"
+    ],
+    "nowy_id": "F08",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 39,
+    "dawka": "2 szybkie próby",
+    "wypady": 0,
+    "serie_F08": 1,
+    "sprzęt": "bez sprzętu"
+  },
+  "W10": {
+    "nazwa": "Wyprost ręki ze szpadą",
+    "karta": "reka",
+    "faza": "Praca ręki i dystans",
+    "rola": [
+      "wyprost"
+    ],
+    "nowy_id": "W10",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 42,
+    "dawka": "8 wyprostów",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "szpada"
+  },
+  "W11": {
+    "nazwa": "Prowadzenie sztychu palcami",
+    "karta": "sztych",
+    "faza": "Praca ręki i dystans",
+    "rola": [
+      "sztych"
+    ],
+    "nowy_id": "W11",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 39,
+    "dawka": "6 cykli góra–dół",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "szpada"
+  },
+  "W12": {
+    "nazwa": "Krok z wyprostem ręki",
+    "karta": "reka",
+    "faza": "Praca ręki i dystans",
+    "rola": [
+      "ręka_krok"
+    ],
+    "nowy_id": "W12",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 46,
+    "dawka": "6 prób",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "szpada"
+  },
+  "W13": {
+    "nazwa": "Zasłona i odpowiedź",
+    "karta": "zaslona",
+    "faza": "Praca ręki i dystans",
+    "rola": [
+      "zasłona"
+    ],
+    "nowy_id": "W13",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 46,
+    "dawka": "6 prób",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "szpada"
+  },
+  "N02": {
+    "nazwa": "Krok próbny i kontrola dystansu",
+    "karta": "proba_dystans",
+    "faza": "Praca ręki i dystans",
+    "rola": [
+      "dystans"
+    ],
+    "nowy_id": "N02",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 54,
+    "dawka": "6 prób (3 + 3)",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "zależnie od planu"
+  },
+  "N01": {
+    "nazwa": "Wypady ze szpadą",
+    "karta": "wypad_szpada",
+    "faza": "Praca ręki i dystans",
+    "rola": [
+      "dynamika",
+      "ręka_krok"
+    ],
+    "nowy_id": "N01",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 42,
+    "dawka": "2 wypady",
+    "wypady": 2,
+    "serie_F08": 0,
+    "sprzęt": "szpada"
+  },
+  "K01": {
+    "nazwa": "Pierwszy krok i reakcja rywalki",
+    "karta": "koniec_proba",
+    "faza": "Zakończenie solo",
+    "rola": [
+      "finał"
+    ],
+    "nowy_id": "K01",
+    "do_wyboru": false,
+    "czas_z_komendami_s": 37,
+    "dawka": "2 sytuacje, bez wypadu",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "N03": {
+    "nazwa": "Wyprost ręki z miejsca i z krokiem bez szpady",
+    "karta": "reka",
+    "faza": "Praca ręki i dystans",
+    "rola": [
+      "bez_broni"
+    ],
+    "nowy_id": "N03",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 59,
+    "dawka": "6 z miejsca + 6 z krokiem",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "N04": {
+    "nazwa": "Odejście i odzyskanie dystansu",
+    "karta": "dystans",
+    "faza": "Praca nóg",
+    "rola": [
+      "dystans"
+    ],
+    "nowy_id": "N04",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 46,
+    "dawka": "30 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "G05": {
+    "nazwa": "Marsz w miejscu",
+    "karta": "marsz",
+    "faza": "Rozgrzanie",
+    "rola": [
+      "lekki"
+    ],
+    "nowy_id": "G05",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 62,
+    "dawka": "50 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "G01": {
+    "nazwa": "Marsz i trucht",
+    "karta": "marsz_trucht",
+    "faza": "Rozgrzanie",
+    "rola": [
+      "rozruch"
+    ],
+    "nowy_id": "G01",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 100,
+    "dawka": "25 s marszu + 60 s truchtu",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "G02": {
+    "nazwa": "Marsz z unoszeniem kolan",
+    "karta": "marsz",
+    "faza": "Rozgrzanie",
+    "rola": [
+      "lekki"
+    ],
+    "nowy_id": "G02",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 43,
+    "dawka": "30 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "G03": {
+    "nazwa": "Krok odstawno-dostawny w bok",
+    "karta": "bok",
+    "faza": "Rozgrzanie",
+    "rola": [
+      "lekki"
+    ],
+    "nowy_id": "G08",
+    "do_wyboru": false,
+    "czas_z_komendami_s": 44,
+    "dawka": "15 s w prawo + 15 s w lewo",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "G04": {
+    "nazwa": "Trucht w miejscu",
+    "karta": "trucht",
+    "faza": "Rozgrzanie",
+    "rola": [
+      "rozruch"
+    ],
+    "nowy_id": "G04",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 60,
+    "dawka": "50 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "M03": {
+    "nazwa": "Wymachy nóg w przód i w tył",
+    "karta": "wymachy",
+    "faza": "Mobilizacja",
+    "rola": [
+      "biodro"
+    ],
+    "nowy_id": "M03",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 63,
+    "dawka": "Po 8 na każdą nogę",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu; ściana opcjonalnie do podparcia"
+  },
+  "M07": {
+    "nazwa": "Unoszenie pięt i palców",
+    "karta": "lydki",
+    "faza": "Mobilizacja",
+    "rola": [
+      "ruch_stopy"
+    ],
+    "nowy_id": "M07",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 45,
+    "dawka": "10 par ruchów",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "A03": {
+    "nazwa": "Stanie na jednej nodze",
+    "karta": "rownowaga",
+    "faza": "Aktywacja",
+    "rola": [
+      "równowaga"
+    ],
+    "nowy_id": "A03",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 88,
+    "dawka": "2 × 15 s na każdą nogę",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu; ściana opcjonalnie do podparcia"
+  },
+  "F09": {
+    "nazwa": "Zmiana tempa w odwrocie",
+    "karta": "tempo",
+    "faza": "Praca nóg",
+    "rola": [
+      "tempo"
+    ],
+    "nowy_id": "F09",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 44,
+    "dawka": "30 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "K3": {
+    "nazwa": "Krążenia barków",
+    "karta": "barki",
+    "faza": "Mobilizacja",
+    "rola": [
+      "bark"
+    ],
+    "nowy_id": "K3",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 46,
+    "dawka": "8 w przód + 8 w tył",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "P3": {
+    "nazwa": "Półprzysiady",
+    "karta": "przysiady",
+    "faza": "Aktywacja",
+    "rola": [
+      "nogi"
+    ],
+    "nowy_id": "P3",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 36,
+    "dawka": "8 powtórzeń",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "T2": {
+    "nazwa": "Trucht",
+    "karta": "trucht",
+    "faza": "Rozgrzanie",
+    "rola": [
+      "rozruch"
+    ],
+    "nowy_id": "T2",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 130,
+    "dawka": "120 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "T10": {
+    "nazwa": "Trucht",
+    "karta": "trucht",
+    "faza": "Rozgrzanie",
+    "rola": [
+      "rozruch"
+    ],
+    "nowy_id": "T10",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 145,
+    "dawka": "135 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "T15": {
+    "nazwa": "Trucht",
+    "karta": "trucht",
+    "faza": "Rozgrzanie",
+    "rola": [
+      "rozruch"
+    ],
+    "nowy_id": "T15",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 220,
+    "dawka": "210 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "SHORT": {
+    "nazwa": "Zakroki",
+    "karta": "zakroki",
+    "faza": "Aktywacja",
+    "rola": [
+      "nogi"
+    ],
+    "nowy_id": "SHORT",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 50,
+    "dawka": "Po 4 na każdą nogę",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "TWO": {
+    "nazwa": "Kroki szermiercze w przód i w tył",
+    "karta": "kroki",
+    "faza": "Praca nóg",
+    "rola": [
+      "kroki"
+    ],
+    "nowy_id": "TWO",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 45,
+    "dawka": "30 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "STOP": {
+    "nazwa": "Hamowanie po dwóch krokach",
+    "karta": "hamowanie",
+    "faza": "Praca nóg",
+    "rola": [
+      "hamowanie"
+    ],
+    "nowy_id": "STOP",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 40,
+    "dawka": "3 próby (ostatnia z odwrotem)",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "PRO": {
+    "nazwa": "Zmiana tempa kroków",
+    "karta": "tempo",
+    "faza": "Praca nóg",
+    "rola": [
+      "tempo"
+    ],
+    "nowy_id": "PRO",
+    "do_wyboru": true,
+    "czas_z_komendami_s": 33,
+    "dawka": "20 s",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  },
+  "K03": {
+    "nazwa": "Wznowienie i powrót do pozycji",
+    "karta": "koniec_wznowienie",
+    "faza": "Zakończenie solo",
+    "rola": [
+      "finał"
+    ],
+    "nowy_id": "K03",
+    "do_wyboru": false,
+    "czas_z_komendami_s": 26,
+    "dawka": "1 spokojna sekwencja",
+    "wypady": 0,
+    "serie_F08": 0,
+    "sprzęt": "bez sprzętu"
+  }
+}

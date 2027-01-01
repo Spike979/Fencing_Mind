@@ -1,0 +1,68 @@
+﻿blok;nazwa;grupa;cel;warunki;czas_s;dawka;intensywność;wypady;zasada;programy
+IN;Pełna rozgrzewka;Organizacja;Zapowiedź pełnej rozgrzewki.;bez sprzętu;10;00:10;;0;;Pełna rozgrzewka – około 30 minut
+IS;Skrócona rozgrzewka;Organizacja;Zapowiedź skróconej rozgrzewki.;bez sprzętu;10;00:10;;0;;Skrócona rozgrzewka – około 20 minut
+INR;Dogrzanie;Organizacja;Zapowiedź dogrzania.;bez sprzętu;10;00:10;;0;;Dogrzanie na 5 minut, Dogrzanie na 10 minut, Dogrzanie na 15 minut
+G07;Trucht;Rozgrzanie;Podniesienie temperatury w biegu bez pracy na zmęczenie;bez sprzętu;200;180 s truchtu od sygnału do zwolnienia;2–3;0;;Pełna rozgrzewka – około 30 minut
+G08;Bieg bokiem krokiem odstawno-dostawnym;Rozgrzanie;Przygotowanie przywodzicieli i bocznego przenoszenia obciążenia;bez sprzętu;55;15 s w prawo i 15 s w lewo, bez przerwy;3–4;0;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut
+G09;Trucht z unoszeniem kolan;Rozgrzanie;Koordynacja naprzemienna i ruch biodra podczas truchtu;bez sprzętu;50;30 s bez przerwy;3–4;0;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut
+M01;Mobilizacja stawu skokowego w wykroku;Mobilizacja;Sprawdzenie zgięcia grzbietowego przy stabilnej pięcie;bez sprzętu;50;3 przesunięcia na stronę;2;0;Kolano nogi z przodu przesuwa się nad stopą w kierunku palców. Pięta tej stopy zostaje na podłodze. Tylna noga pomaga utrzymać równowagę.;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut, Dogrzanie na 5 minut, Dogrzanie na 10 minut, Dogrzanie na 15 minut
+M02;Otwieranie bioder;Mobilizacja;Kontrolowany ruch biodra przy podporze jednonóż;bez sprzętu;45;2 otwarcia na stronę;2;0;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut, Dogrzanie na 15 minut
+M04;Skręty tułowia;Mobilizacja;Swobodna rotacja odcinka piersiowego;bez sprzętu;45;1 skręt na stronę, potem 2 na każdą stronę;2;0;;Pełna rozgrzewka – około 30 minut
+M05;Krążenia barków i sięganie w przód;Mobilizacja;Swoboda barku przed prowadzeniem szpady;bez sprzętu;65;3 koła w przód, 3 w tył i 3 sięgnięcia;2;0;Dłonie są przy udach tylko podczas kół. Do sięgania unieś ręce przed siebie. Nie unoś przy tym barków do uszu.;Pełna rozgrzewka – około 30 minut, Dogrzanie na 10 minut, Dogrzanie na 15 minut
+M06;Zginanie nadgarstków i rozkładanie palców;Mobilizacja;Czucie dłoni i swoboda nadgarstków;bez sprzętu;45;4 zgięcia i wyprosty, 4 rozsunięcia i złączenia;1–2;0;Dwa różne ruchy. Najpierw dłonie poruszają się w nadgarstkach. Potem rozkładasz i łączysz wyprostowane palce.;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut, Dogrzanie na 15 minut
+A01;Półprzysiady;Aktywacja;Kontrola osi kończyn i obustronnego obciążenia;bez sprzętu;50;5 półprzysiadów;3;0;Pięty i przód stóp pozostają na podłodze. Przerwij, gdy pojawi się ból.;Pełna rozgrzewka – około 30 minut, Dogrzanie na 15 minut
+A02;Wspięcia na palce;Aktywacja;Przygotowanie łydki do odbicia;bez sprzętu;35;5 wspięć;3;0;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut, Dogrzanie na 10 minut, Dogrzanie na 15 minut
+A04;Zakroki;Aktywacja;Kontrola podporu wykrocznego i powrotu;bez sprzętu;90;3 zakroki na stronę;3–4;0;Stopa z przodu nie przesuwa się. Po ugięciu nóg stopa, którą cofnęłaś, wraca do pozycji wyjściowej.;Pełna rozgrzewka – około 30 minut
+A05;Przenoszenie ciężaru w bok;Aktywacja;Przeniesienie obciążenia między nogami;bez sprzętu;40;2 przeniesienia na stronę;3;0;;Pełna rozgrzewka – około 30 minut
+PAU;Przerwa;Organizacja;Przejście do kolejnej części pracy nóg.;bez sprzętu;30;00:30;;0;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut, Dogrzanie na 15 minut
+F01;Praca w pozycji szermierczej;Praca nóg;Powrót do własnego ustawienia i gotowość odbicia;bez sprzętu;35;Przenoś ciężar od sygnału do komendy wyprostu;3;0;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut, Dogrzanie na 10 minut, Dogrzanie na 15 minut
+F02;Kroki szermiercze w przód i w tył;Praca nóg;Odtworzenie rozstawu i rytmu przemieszczania;bez sprzętu;55;2 serie po 2 sekwencje;3–4;0;;Pełna rozgrzewka – około 30 minut, Dogrzanie na 5 minut, Dogrzanie na 10 minut, Dogrzanie na 15 minut
+F03;Zmiana tempa kroków;Praca nóg;Zmiana tempa bez przedwczesnego wejścia;bez sprzętu;55;3 próby zmiany tempa;4–5;0;;Pełna rozgrzewka – około 30 minut
+F06;Hamowanie po dwóch krokach;Praca nóg;Wytracanie prędkości i kontrola odwrotu;bez sprzętu;55;3 próby, 2 ostatnie z krokiem w tył;4–5;0;;Pełna rozgrzewka – około 30 minut, Dogrzanie na 5 minut, Dogrzanie na 10 minut, Dogrzanie na 15 minut
+F04;Wypady z pozycji szermierczej;Dynamika;Odbicie tylnej nogi, przejęcie ciężaru i powrót;bez sprzętu;50;2 wypady, drugi nieco szybciej;4–5;2;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut, Dogrzanie na 10 minut, Dogrzanie na 15 minut
+F07;Kontrola dystansu;Praca nóg;Wyobrażenie zmiany odległości;bez sprzętu;55;Dwie kolejności zmiany dystansu;3–4;0;;Pełna rozgrzewka – około 30 minut
+F05;Wypady po kroku w przód;Dynamika;Połączenie wejścia i zakończenia akcji;bez sprzętu;55;2 wypady po kroku;5–6;2;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut
+F08;Przyspieszenia w pozycji szermierczej;Dynamika;Pobudzenie szybkości odbicia;bez sprzętu;45;1 seria, 2 przyspieszenia;5–6;0;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut, Dogrzanie na 5 minut, Dogrzanie na 10 minut, Dogrzanie na 15 minut
+PRE;Przygotowanie szpady;Organizacja;Czas na przygotowanie szpady.;szpada;35;00:35;;0;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut
+W10;Wyprost ręki ze szpadą;Praca ręki i dystans;Swoboda wyprostu i sprawdzenie chwytu;szpada;45;4 wyprosty z miejsca;2–3;0;Chwyt lekki, ale pewny. Kciuk i palec wskazujący wspierają precyzję, pozostałe palce stabilizują. Nacisk zmienia się wraz z akcją.;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut
+W11;Prowadzenie sztychu palcami;Praca ręki i dystans;Mała zmiana linii i kontrola sztychu;szpada;45;3 powtórzenia ruchu sztychem;2–3;0;;Pełna rozgrzewka – około 30 minut
+W12;Krok z wyprostem ręki;Praca ręki i dystans;Połączenie ręki i kroku;szpada;55;3 próby z krokiem;4;0;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut
+W13;Zasłona i odpowiedź;Praca ręki i dystans;Przypomnienie małego toru zasłony i odpowiedzi;szpada;55;3 próby na znaną linię;3–4;0;;Pełna rozgrzewka – około 30 minut
+N02;Krok próbny i kontrola dystansu;Praca ręki i dystans;Dopasowanie dystansu po kroku próbnym.;zależnie od planu;70;2 sytuacje i 1 powtórzenie wybranej;4–5;0;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut, Dogrzanie na 15 minut
+N01;Wypady ze szpadą;Praca ręki i dystans;Wypad z prowadzeniem sztychu i powrót do gardy.;szpada;60;2 wypady ze szpadą;5–6;2;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut
+WYB_B;Zakończenie indywidualne lub sparing;Organizacja;Przejście do zaplanowanego zakończenia.;bez sprzętu;30;00:30;;0;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut
+K01;Pierwszy krok i reakcja rywalki;Zakończenie solo;Rozpoznanie dwóch możliwych reakcji po pierwszym kroku.;bez sprzętu;60;2 sytuacje bez broni, bez wypadu;;0;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut
+END;Koniec rozgrzewki;Organizacja;Swobodny oddech i przypomnienie zadania na walkę.;bez sprzętu;20;00:20;;0;;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut
+FIN;Koniec dogrzania;Organizacja;Powrót uwagi do zadania po dogrzaniu.;bez sprzętu;10;00:10;;0;;Dogrzanie na 5 minut, Dogrzanie na 10 minut, Dogrzanie na 15 minut
+N03;Wyprost ręki z miejsca i z krokiem;Praca ręki i dystans;Koordynacja bez dostępu do strefy broni;bez sprzętu;65;3 wyprosty z miejsca i 2 z krokiem;3–4;0;;Dogrzanie na 10 minut, Dogrzanie na 15 minut
+N04;Odejście i odzyskanie dystansu;Praca nóg;Wyjście spod presji i odbudowanie pozycji;bez sprzętu;45;2 próby;3–4;0;;Dodatkowe solo
+G05;Marsz w miejscu;Rozgrzanie;Podtrzymanie ruchu na małej powierzchni;bez sprzętu;75;Od sygnału do zwolnienia;2–3;0;;Dogrzanie na 5 minut
+G01;Marsz i trucht;Rozgrzanie;Podniesienie temperatury i kontrola oddechu;bez sprzętu;95;Marsz i trucht według sygnałów;2–3;0;;Dodatkowe solo
+G02;Marsz z unoszeniem kolan;Rozgrzanie;Rytm miednicy i przeciwstronna praca ramion;bez sprzętu;45;6 razy na każdą nogę;2–3;0;;Dodatkowe solo
+G03;Krok odstawno-dostawny w bok;Rozgrzanie;Zmiana podporu w płaszczyźnie czołowej;bez sprzętu;55;15 s w prawo i 15 s w lewo;3;0;;Dodatkowe solo
+G04;Trucht w miejscu;Rozgrzanie;Krótki bodziec sprężysty dla stóp;bez sprzętu;45;30 s truchtu w miejscu;3–4;0;;Dodatkowe solo
+M03;Wymachy nogi w przód i w tył;Mobilizacja;Dynamiczna kontrola zakresu biodra w przód i w tył;ściana do podparcia;55;4 wymachy na stronę;2–3;0;;Dodatkowe solo
+M07;Unoszenie pięt i palców;Mobilizacja;Przejście od obciążenia pięty do przodostopia;bez sprzętu;45;5 par ruchów;2;0;;Dodatkowe solo
+A03;Stanie na jednej nodze;Aktywacja;Sprawdzenie równowagi w pojedynczym podporze;ściana do podparcia;65;15 s na każdą nogę;2;0;Ściana jest z boku. Stoisz na podłodze. Gdy tracisz równowagę, odstaw stopę od razu. Nie czekaj na komendę.;Dodatkowe solo
+F09;Zmiana tempa w odwrocie;Praca nóg;Powrót do świadomego tempa po przyspieszeniu;bez sprzętu;55;2 próby zmiany tempa;4–5;0;;Dodatkowe solo
+P01;Spokojny oddech;Mental przed walką;Swobodny oddech i rozluźnienie barków.;bez sprzętu;20;00:20;1;0;Początek w indywidualnym rytmie.;Mental przed walką
+P02;Początek bez presji;Mental przed walką;Skierowanie uwagi na własne zadanie.;bez sprzętu;25;00:25;1;0;Bez oceniania rywalki i przewidywania wyniku.;Mental przed walką
+P03;Pierwsza akcja;Mental przed walką;Obserwacja reakcji rywalki i świadomy wybór momentu.;bez sprzętu;40;00:40;1–2;0;Próba w myślach, bez nakazu ataku.;Mental przed walką
+P04;Powrót po stracie;Mental przed walką;Szybkie rozpoznanie sytuacji i powrót do planu.;bez sprzętu;20;00:20;1–2;0;Próba poza walką. W trakcie walki bez audio i odmierzania czasu. Wydech w drodze na linię, jedna obserwacja i jedna decyzja. Jeśli brakuje czasu, pomiń analizę i skup się na dystansie. Pierwszeństwo mają komendy sędziego.;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut, Mental przed walką
+P05;Gotowość do walki;Mental przed walką;Powrót do myśli o przebiegu walki.;bez sprzętu;35;00:35;1;0;Powtórz tylko myśl główną. Pozostałe wskazówki nie są ponownie odczytywane.;Mental przed walką
+K3;Krążenia barków;Mobilizacja;Uruchomienie obręczy barkowej.;bez sprzętu;40;3 koła w przód i 3 w tył;2;0;Dłonie blisko ud, małe koła samymi barkami.;Skrócona rozgrzewka – około 20 minut
+P3;Półprzysiady;Aktywacja;Kontrola osi kończyn i obustronnego obciążenia;bez sprzętu;35;3 półprzysiady;3;0;Pięty i przód stóp pozostają na podłodze. Przerwij, gdy pojawi się ból.;Skrócona rozgrzewka – około 20 minut
+T2;Trucht;Rozgrzanie;Podniesienie temperatury w biegu bez pracy na zmęczenie;bez sprzętu;95;77 s od sygnału do zwolnienia;2–3;0;;Skrócona rozgrzewka – około 20 minut
+T10;Trucht;Rozgrzanie;Podniesienie temperatury w biegu bez pracy na zmęczenie;bez sprzętu;125;107 s od sygnału do zwolnienia;2–3;0;;Dogrzanie na 10 minut
+T15;Trucht;Rozgrzanie;Podniesienie temperatury w biegu bez pracy na zmęczenie;bez sprzętu;185;167 s od sygnału do zwolnienia;2–3;0;;Dogrzanie na 15 minut
+SHORT;Zakroki;Aktywacja;Kontrola podporu wykrocznego i powrotu;bez sprzętu;55;1 zakrok na stronę;3–4;0;Stopa z przodu nie przesuwa się. Po ugięciu nóg stopa, którą cofnęłaś, wraca do pozycji wyjściowej.;Skrócona rozgrzewka – około 20 minut
+TWO;Kroki szermiercze w przód i w tył;Praca nóg;Odtworzenie rozstawu i rytmu przemieszczania;bez sprzętu;35;2 sekwencje;3–4;0;;Skrócona rozgrzewka – około 20 minut
+STOP;Hamowanie po dwóch krokach;Praca nóg;Wytracanie prędkości i kontrola odwrotu;bez sprzętu;40;2 próby, druga z krokiem w tył;4–5;0;;Skrócona rozgrzewka – około 20 minut
+PRO;Zmiana tempa kroków;Praca nóg;Zmiana tempa bez przedwczesnego wejścia;bez sprzętu;35;2 próby;4–5;0;;Skrócona rozgrzewka – około 20 minut
+L0;Mental po stracie trafienia;Mental po stracie trafienia;Nauka jednej rutyny przed użyciem w sparingu.;bez sprzętu;18;00:18;1–2;0;Trzy próby poza walką. W trakcie walki bez audio i odmierzania czasu.;Mental po stracie trafienia
+L1;Pierwsze trafienie dla rywalki;Mental po stracie trafienia;Zatrzymanie odruchu natychmiastowego wyrównania.;bez sprzętu;26;00:26;1–2;0;Pełne prowadzenie. Najpierw własna odpowiedź, później przykład.;Mental po stracie trafienia
+L2;Nadal prowadzisz;Mental po stracie trafienia;Spokojne wykorzystanie przewagi bez rezygnacji z inicjatywy.;bez sprzętu;23;00:23;1–2;0;Mniej podpowiedzi. Nie narzucaj wycofania ani pasywności.;Mental po stracie trafienia
+L3;Nie wiesz, co się stało;Mental po stracie trafienia;Powrót uwagi do dystansu przy niepewności.;bez sprzętu;21;00:21;1–2;0;Samodzielna próba po krótkim opisie.;Mental po stracie trafienia
+L4;Na planszy;Mental po stracie trafienia;Przeniesienie rutyny do sparingu.;bez sprzętu;12;00:12;1–2;0;Zakończenie lekcji, bez kolejnej próby.;Mental po stracie trafienia
+P06;Gra z przewagą;Mental przed walką;Świadomy wybór tempa podczas prowadzenia w grupie i w pucharach.;bez sprzętu;40;00:40;1–2;0;Wyobrażenie, bez odczytu wyniku i bez zmiany sparingów.;Mental przed walką
+K03;Wznowienie i powrót do pozycji;Zakończenie solo;Krok bez natychmiastowego ataku i powrót po wyhamowaniu.;bez sprzętu;40;Krok i hamowanie, potem powrót na sygnał;;0;Dalsza część drugiego zadania bez sparingu. To już praca nóg. Sygnał w ćwiczeniu zastępuje wyobrażoną komendę.;Pełna rozgrzewka – około 30 minut, Skrócona rozgrzewka – około 20 minut

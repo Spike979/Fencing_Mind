@@ -1,0 +1,25 @@
+FENCING MIND • R09 • Odbiór zintegrowanego modułu
+Model zalecany: GPT-6 Sol. Rozumowanie: średnie.
+Wątek: kontynuacja wątku po R08.2.
+
+Cel
+Przygotuj odbiór lokalny i uzupełnij protokół tylko o faktyczne obserwacje.
+
+Materiały
+Odczytaj AGENTS.md i tylko aktualny stan prac związany z modułem. Odszukaj rozpakowany pakiet R07B_v1.0 pod docs lub w dołączonych materiałach. Wiążące są Dane/R07B.json i odpowiednie części Dokumentacja, w tym 03_Lektor_i_final.md §§1, 4–5 i Testy/Odbior.csv, tylko H01–H06. Nie ładuj całości PDF, ZIP ani historii. Wybieraj potrzebne pola danych skryptem. Pliki źródłowe służą wyłącznie do porównań. Przy rzeczywistym konflikcie nie nadpisuj nowszej decyzji właściciela.
+
+Zakres
+1. Zbierz istniejące wyniki wcześniejszych etapów. Wykonaj brakujące kontrole integracyjne dotyczące pełnych ścieżek na oddzielnym profilu. Nie powtarzaj porównań głosów ani pięciominutowego prototypu R06. Nie uznawaj testu danych za odsłuch. Zanotuj czasy pierwszego i ponownego przygotowania, liczbę syntez i tam, gdzie możliwe, pamięć.
+2. Uruchom właściwą aplikację z nowym modułem w istniejącym środowisku testowym HTTPS LAN. Ustal bieżący adres, zweryfikuj serwer i zaufanie certyfikatu dostępnymi środkami. Nie zakładaj starej ścieżki, adresu IP ani portu prototypu. Nie wyłączaj zabezpieczeń, nie publikuj. Podaj działający link i zachowaj dostęp na czas testu właściciela, jeśli środowisko pozwala.
+3. Przygotuj krótkie kroki z Testy/Odbior.csv i zapisz wyniki w roboczej kopii Testy/Protokol_R09.csv. Rozdziel iPhone, Android i trening. W szczególności pełny i skrócony plan, odblokowanie oraz ostatnie „jeden”, pauza, całe zdanie i wyciszenie przy zablokowanym ekranie. Po pierwszym przebiegu nie powtarzaj bez przyczyny. Brak telefonu oznacz „oczekuje na właściciela”. Nie zgłaszaj wtedy pełnego odbioru.
+4. Po otrzymaniu wyników w tym samym wątku wpisz je do raportu. Przy usterce popraw tylko wskazany mechanizm i sprawdź jego regresję. Nie modyfikuj treści. Nie zaczynaj kolejnego modułu.
+
+Ograniczenia
+Pracuj tylko nad R09. Zachowaj zatwierdzony wygląd, inne moduły, prywatne dane, ćwiczenia, teksty i technologię. Bez innych głosów, płatnych usług, publicznej dystrybucji, push i zmian zapory. Nie wykonuj ponownie audytu naukowego ani zaliczonych eksperymentów R06.
+
+Odbiór i wymagane testy
+Zamknij odbiór dopiero po rzeczywistych wynikach. W razie ograniczeń podaj konkretne niepotwierdzone kryteria. Zastrzeżenia licencyjne przed dystrybucją pozostają oddzielne.
+W Testy/Odbior.csv wybierz wiersze z etapem R09, od H01 do H06. Wykonaj dostępne testy, użyj izolowanych danych i zachowaj wyniki. Przestrzegaj wymaganych kontroli repozytorium. Ogranicz dodatkowe przebiegi do zmienionej funkcji. Nie uznawaj symulacji za pomiar telefonu.
+
+Raport
+Wykonaj dostępne prace teraz. Krótko podaj zmienione pliki, testy według ID, wynik i dowód, błędy lub blokady, niewykonane próby i stan gotowości. Uzupełnij dokumenty wymagane przez AGENTS.md oraz punkt wznowienia w HANDOFF.md, jeśli jest stosowany. Zakończ na tym etapie.

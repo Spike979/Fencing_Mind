@@ -1,0 +1,136 @@
+{
+  "full_weapon": {
+    "nazwa": "Pełna rozgrzewka – około 30 minut",
+    "stary_czas_s": 1780,
+    "nowy_czas_s": 1719,
+    "okna_ruchu_s": 1057,
+    "pozostałe_s": 662,
+    "stare_jawne_odcinki_s_niepełne": 240,
+    "wypady": 6,
+    "kroki": 36,
+    "sparing": {
+      "B10": {
+        "koniec_audio_plan_s": 1616,
+        "czas_z_zebraniem_i_zejściem_s": 1756
+      },
+      "B01": {
+        "koniec_audio_plan_s": 1616,
+        "czas_z_zebraniem_i_zejściem_s": 1876
+      },
+      "B02": {
+        "koniec_audio_plan_s": 1616,
+        "czas_z_zebraniem_i_zejściem_s": 1756
+      },
+      "B03": {
+        "koniec_audio_plan_s": 1616,
+        "czas_z_zebraniem_i_zejściem_s": 1786
+      },
+      "B04": {
+        "koniec_audio_plan_s": 1616,
+        "czas_z_zebraniem_i_zejściem_s": 1786
+      },
+      "B05": {
+        "koniec_audio_plan_s": 1616,
+        "czas_z_zebraniem_i_zejściem_s": 1756
+      },
+      "B06": {
+        "koniec_audio_plan_s": 1616,
+        "czas_z_zebraniem_i_zejściem_s": 1726
+      },
+      "B07": {
+        "koniec_audio_plan_s": 1616,
+        "czas_z_zebraniem_i_zejściem_s": 1756
+      },
+      "B08": {
+        "koniec_audio_plan_s": 1616,
+        "czas_z_zebraniem_i_zejściem_s": 1756
+      },
+      "B09": {
+        "koniec_audio_plan_s": 1616,
+        "czas_z_zebraniem_i_zejściem_s": 1726
+      }
+    }
+  },
+  "short_weapon": {
+    "nazwa": "Skrócona rozgrzewka – około 20 minut",
+    "stary_czas_s": 1275,
+    "nowy_czas_s": 1200,
+    "okna_ruchu_s": 683,
+    "pozostałe_s": 517,
+    "stare_jawne_odcinki_s_niepełne": 137,
+    "wypady": 6,
+    "kroki": 29,
+    "sparing": {
+      "B10": {
+        "koniec_audio_plan_s": 1097,
+        "czas_z_zebraniem_i_zejściem_s": 1237
+      },
+      "B01": {
+        "koniec_audio_plan_s": 1097,
+        "czas_z_zebraniem_i_zejściem_s": 1357
+      },
+      "B02": {
+        "koniec_audio_plan_s": 1097,
+        "czas_z_zebraniem_i_zejściem_s": 1237
+      },
+      "B03": {
+        "koniec_audio_plan_s": 1097,
+        "czas_z_zebraniem_i_zejściem_s": 1267
+      },
+      "B04": {
+        "koniec_audio_plan_s": 1097,
+        "czas_z_zebraniem_i_zejściem_s": 1267
+      },
+      "B05": {
+        "koniec_audio_plan_s": 1097,
+        "czas_z_zebraniem_i_zejściem_s": 1237
+      },
+      "B06": {
+        "koniec_audio_plan_s": 1097,
+        "czas_z_zebraniem_i_zejściem_s": 1207
+      },
+      "B07": {
+        "koniec_audio_plan_s": 1097,
+        "czas_z_zebraniem_i_zejściem_s": 1237
+      },
+      "B08": {
+        "koniec_audio_plan_s": 1097,
+        "czas_z_zebraniem_i_zejściem_s": 1237
+      },
+      "B09": {
+        "koniec_audio_plan_s": 1097,
+        "czas_z_zebraniem_i_zejściem_s": 1207
+      }
+    }
+  },
+  "re5": {
+    "nazwa": "Dogrzanie na 5 minut",
+    "stary_czas_s": 300,
+    "nowy_czas_s": 298,
+    "okna_ruchu_s": 186,
+    "pozostałe_s": 112,
+    "stare_jawne_odcinki_s_niepełne": 0,
+    "wypady": 0,
+    "kroki": 8
+  },
+  "re10": {
+    "nazwa": "Dogrzanie na 10 minut",
+    "stary_czas_s": 600,
+    "nowy_czas_s": 599,
+    "okna_ruchu_s": 418,
+    "pozostałe_s": 181,
+    "stare_jawne_odcinki_s_niepełne": 107,
+    "wypady": 2,
+    "kroki": 12
+  },
+  "re15": {
+    "nazwa": "Dogrzanie na 15 minut",
+    "stary_czas_s": 900,
+    "nowy_czas_s": 898,
+    "okna_ruchu_s": 627,
+    "pozostałe_s": 271,
+    "stare_jawne_odcinki_s_niepełne": 167,
+    "wypady": 2,
+    "kroki": 17
+  }
+}
